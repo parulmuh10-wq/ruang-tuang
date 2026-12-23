@@ -1,5 +1,5 @@
 // Nomor WhatsApp admin Ruang Tuang (format internasional 628...).
-export const WHATSAPP_ADMIN_NUMBER = '6289507830561'
+export const WHATSAPP_ADMIN_NUMBER = '6283172383537'
 export const PROMO_DEMO_CODE = 'RUANGTUANG'
 export const PROMO_DEMO_DISCOUNT = 10000
 

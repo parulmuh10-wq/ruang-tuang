@@ -73,7 +73,13 @@ export default function CheckoutModal({
   const [copiedCode, setCopiedCode] = useState(false)
 
   // Order status check state
-  const [lookupInput, setLookupInput] = useState('')
+  const [lookupInput, setLookupInput] = useState(() => {
+    try {
+      return localStorage.getItem('rt_last_order_code') || ''
+    } catch {
+      return ''
+    }
+  })
   const [lookupLoading, setLookupLoading] = useState(false)
   const [lookupError, setLookupError] = useState('')
   const [lookupResult, setLookupResult] = useState(null)
@@ -167,6 +173,11 @@ export default function CheckoutModal({
       setSubmittedOrderCode(orderCode)
       setSubmittedProofUrl(proofUrl)
       setLookupInput(orderCode)
+      try {
+        localStorage.setItem('rt_last_order_code', orderCode)
+      } catch {
+        // ignore
+      }
       setLookupResult({ orderCode, status: 'pending', cardSlug: null, shareUrl: null })
       handleClearProof()
       setView('submitted')
@@ -471,12 +482,27 @@ export default function CheckoutModal({
                   id="checkout-modal-title"
                   className="mt-4 font-display text-2xl font-bold uppercase tracking-[-0.02em] sm:text-3xl"
                 >
-                  Menunggu Konfirmasi Admin
+                  {waPopupBlocked
+                    ? '1 Langkah Lagi: Kirim ke WA Admin'
+                    : 'Menunggu Konfirmasi Admin'}
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-white/70">
-                  Bukti pembayaran QRIS kamu sudah terkirim! Demi keamanan,{' '}
-                  <strong className="text-white">Link &amp; QR Love masih terkunci</strong> dan baru
-                  bisa dibuka setelah pembayaran dikonfirmasi admin.
+                  {waPopupBlocked ? (
+                    <>
+                      Bukti pembayaran sudah masuk ke sistem, namun browser HP menahan tab otomatis.{' '}
+                      <strong className="text-white">
+                        Ketuk tombol hijau di bawah untuk mengirim pesan konfirmasi ke WhatsApp{' '}
+                        {adminWaDisplay}
+                      </strong>{' '}
+                      agar pesanan segera diproses.
+                    </>
+                  ) : (
+                    <>
+                      Bukti pembayaran QRIS kamu sudah terkirim! Demi keamanan,{' '}
+                      <strong className="text-white">Link &amp; QR Love masih terkunci</strong> dan
+                      baru bisa dibuka setelah pembayaran dikonfirmasi admin.
+                    </>
+                  )}
                 </p>
 
                 {/* Order Code Box */}
