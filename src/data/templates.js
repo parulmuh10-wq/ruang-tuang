@@ -1,5 +1,5 @@
-// Nomor WhatsApp placeholder — ganti dengan nomor admin asli sebelum rilis produksi.
-export const WHATSAPP_ADMIN_NUMBER = '6281234567890'
+// Nomor WhatsApp admin Ruang Tuang (format internasional 628...).
+export const WHATSAPP_ADMIN_NUMBER = '6289507830561'
 export const PROMO_DEMO_CODE = 'RUANGTUANG'
 export const PROMO_DEMO_DISCOUNT = 10000
 
