@@ -18,13 +18,12 @@ import {
   X,
   Check,
   Gift,
-  MessageCircle,
   Trash2,
-  Send,
   ArrowLeft,
 } from 'lucide-react'
 import { audioEngine } from '../../utils/audioEngine'
 import { MUSIC_TRACKS } from '../../data/templates'
+import ReplySummaryCard from '../ReplySummaryCard'
 
 const DEFAULT_FALLBACK_TRACKS = [
   {
@@ -139,14 +138,26 @@ export default function SpotifyCard({
   const [elapsed, setElapsed] = useState(0)
   const [likedIds, setLikedIds] = useState([])
   const [lyricsExpanded, setLyricsExpanded] = useState(false)
-  const [claimedMap, setClaimedMap] = useState({})
+  const storageSuffix = data.slug ? `_${data.slug}` : ''
+  const replyStorageKey = `rt_spotify_replies${storageSuffix}`
+  const claimStorageKey = data.slug ? `rt_spotify_claims_${data.slug}` : ''
+
+  const [claimedMap, setClaimedMap] = useState(() => {
+    if (!claimStorageKey) return {}
+    try {
+      const raw = localStorage.getItem(claimStorageKey)
+      return raw ? JSON.parse(raw) : {}
+    } catch {
+      return {}
+    }
+  })
   const [confettiPieces, setConfettiPieces] = useState([])
   const [toast, setToast] = useState(null)
   const [audioError, setAudioError] = useState('')
   const [replyText, setReplyText] = useState('')
   const [savedReplies, setSavedReplies] = useState(() => {
     try {
-      const raw = localStorage.getItem('rt_spotify_replies')
+      const raw = localStorage.getItem(replyStorageKey)
       return raw ? JSON.parse(raw) : []
     } catch {
       return []
@@ -155,6 +166,7 @@ export default function SpotifyCard({
 
   const mountedRef = useRef(true)
   const toastTimerRef = useRef(null)
+  const replyCardRef = useRef(null)
   const safeIdx = trackIndex < tracks.length ? trackIndex : 0
   const activeTrack = tracks[safeIdx] || tracks[0]
   const duration = activeTrack.durationSec || 48
@@ -313,6 +325,15 @@ export default function SpotifyCard({
     setElapsed(Math.floor((idx / lyricLines.length) * duration))
   }
 
+  const persistClaims = (nextMap) => {
+    if (!claimStorageKey) return
+    try {
+      localStorage.setItem(claimStorageKey, JSON.stringify(nextMap))
+    } catch {
+      // ignore
+    }
+  }
+
   const handleClaimVoucher = (voucher) => {
     if (claimedMap[voucher.id]) return
     const dateShort = new Intl.DateTimeFormat('id-ID', {
@@ -320,7 +341,9 @@ export default function SpotifyCard({
       month: 'short',
     }).format(new Date())
 
-    setClaimedMap((prev) => ({ ...prev, [voucher.id]: dateShort }))
+    const nextMap = { ...claimedMap, [voucher.id]: dateShort }
+    setClaimedMap(nextMap)
+    persistClaims(nextMap)
     const burst = Array.from({ length: 18 }).map((_, i) => ({
       id: `${Date.now()}-${i}`,
       x: Math.round((Math.random() * 2 - 1) * 140),
@@ -331,10 +354,11 @@ export default function SpotifyCard({
     setConfettiPieces(burst)
     setTimeout(() => setConfettiPieces([]), 1200)
 
-    showToast(`Voucher "${voucher.title}" berhasil diklaim!`, () => {
+    showToast(`Voucher "${voucher.title}" masuk ke Kartu Balasan!`, () => {
       setClaimedMap((prev) => {
         const copy = { ...prev }
         delete copy[voucher.id]
+        persistClaims(copy)
         return copy
       })
       setToast(null)
@@ -358,37 +382,35 @@ export default function SpotifyCard({
     const updated = [entry, ...savedReplies].slice(0, 10)
     setSavedReplies(updated)
     try {
-      localStorage.setItem('rt_spotify_replies', JSON.stringify(updated))
+      localStorage.setItem(replyStorageKey, JSON.stringify(updated))
     } catch {
       // ignore
     }
     return true
   }
 
-  const handleSaveReply = () => {
-    if (!saveReplyEntry(replyText)) return
-    showToast('Catatan tersimpan! Tekan tombol hijau di atas untuk kirim ke WhatsApp.')
-  }
-
-  const handleSendWaReply = () => {
-    if (replyText.trim()) {
-      saveReplyEntry(replyText)
-      showToast('Membuka WhatsApp untuk mengirim balasanmu...')
-    }
-  }
-
   const handleDeleteReply = (id) => {
     const updated = savedReplies.filter((item) => item.id !== id)
     setSavedReplies(updated)
     try {
-      localStorage.setItem('rt_spotify_replies', JSON.stringify(updated))
+      localStorage.setItem(replyStorageKey, JSON.stringify(updated))
     } catch {
       // ignore
     }
   }
 
   const progressPct = Math.min(100, Math.max(0, (elapsed / Math.max(1, duration)) * 100))
-  const claimedCount = vouchers.filter((v) => claimedMap[v.id]).length
+  const claimedVouchers = useMemo(
+    () =>
+      vouchers
+        .filter((v) => claimedMap[v.id])
+        .map((v) => ({
+          ...v,
+          claimedDate: claimedMap[v.id],
+        })),
+    [vouchers, claimedMap]
+  )
+  const claimedCount = claimedVouchers.length
   const resolvedActiveAudio = resolveAudioSource(activeTrack)
   const activeMusicTrack = MUSIC_TRACKS.find((m) => m.id === resolvedActiveAudio.musicId)
   const activeAudioLabel =
@@ -398,10 +420,25 @@ export default function SpotifyCard({
 
   const waTarget = normalizeWaPhone(extra.whatsappNumber)
   const activeReply = replyText.trim()
-  const waMessage = activeReply
-    ? `Hai ${data.sender || ''}! Aku baru buka playlist "${extra.playlistTitle || 'Our Story'}".\n\nBalasanku: ${activeReply}`
-    : `Hai ${data.sender || ''}! Aku baru aja dengerin playlist "${extra.playlistTitle || 'Our Story'}", terharu banget!`
-  const waHref = `https://wa.me/${waTarget}?text=${encodeURIComponent(waMessage)}`
+  const waLines = [
+    `Hai ${data.sender || ''}! Aku baru buka playlist "${extra.playlistTitle || 'Our Story'}".`,
+  ]
+  if (activeReply) {
+    waLines.push('', 'Balasanku:', activeReply)
+  }
+  if (claimedVouchers.length > 0) {
+    waLines.push(
+      '',
+      `Voucher Kencan yang Kuklaim (${claimedVouchers.length}/${vouchers.length}):`,
+      ...claimedVouchers.map(
+        (vc) => `- ${vc.tag ? `[${vc.tag}] ` : ''}${vc.title} (Diklaim ${vc.claimedDate})`
+      )
+    )
+  }
+  if (!activeReply && claimedVouchers.length === 0) {
+    waLines.push('Terharu banget!')
+  }
+  const waHref = `https://wa.me/${waTarget}?text=${encodeURIComponent(waLines.join('\n'))}`
 
   const ambientBgStyle = {
     backgroundColor: activeTrack.ambientFrom || '#1d523d',
@@ -943,6 +980,31 @@ export default function SpotifyCard({
                   )
                 })}
               </div>
+
+              {claimedCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('wrapped')
+                    setTimeout(() => {
+                      replyCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                    }, 220)
+                  }}
+                  className="focus-ember mt-4 flex w-full items-center justify-between gap-3 rounded-2xl border border-[#5CEB8B]/40 bg-[#1DB954]/15 px-4 py-3 text-left transition-colors hover:bg-[#1DB954]/25"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#5CEB8B]">
+                      {claimedCount} voucher terklaim siap masuk ke Kartu Balasan!
+                    </p>
+                    <p className="text-[11px] text-white/75">
+                      Lanjut ke tab Wrapped untuk menulis balasan &amp; kirim kartunya.
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-[#1DB954] px-3 py-1.5 text-[11px] font-bold text-[#07110A]">
+                    Lihat Kartu →
+                  </span>
+                </button>
+              )}
             </div>
           )}
         </motion.div>
@@ -1101,31 +1163,23 @@ export default function SpotifyCard({
                 {replyText.length}/500
               </p>
 
-              <div className="mt-2.5 flex flex-col gap-2">
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleSendWaReply}
-                  className="focus-ember inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1DB954] px-4 py-2.5 text-xs font-bold text-[#0A0A0A] hover:bg-[#1ED760]"
-                >
-                  <MessageCircle size={14} />
-                  Kirim Balasan ke WhatsApp
-                </a>
-                <button
-                  type="button"
-                  onClick={handleSaveReply}
-                  disabled={!replyText.trim()}
-                  className="focus-ember inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/20 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10 disabled:opacity-40"
-                >
-                  <Send size={13} />
-                  Simpan Catatan di HP Ini
-                </button>
-                <p className="pt-0.5 text-center text-[11px] text-white/50">
-                  {waTarget
-                    ? `Balasan langsung membuka chat WhatsApp ke ${data.sender || 'pengirim'}.`
-                    : `Akan membuka WhatsApp — pilih kontak ${data.sender || 'pengirim'} untuk mengirim.`}
-                </p>
+              <div ref={replyCardRef} className="mt-3">
+                <ReplySummaryCard
+                  sender={data.sender || 'Aku'}
+                  recipient={data.recipient || 'Kamu'}
+                  playlistTitle={extra.playlistTitle || 'Our Story'}
+                  photoUrl={data.photoUrl || tracks[0]?.cover || './images/tpl-anniversary.jpg'}
+                  replyText={replyText}
+                  claimedVouchers={claimedVouchers}
+                  totalVouchers={vouchers.length}
+                  waHref={waHref}
+                  waTarget={waTarget}
+                  onBeforeSend={() => {
+                    if (replyText.trim()) saveReplyEntry(replyText)
+                  }}
+                  onGoToVouchers={() => setActiveTab('playlist')}
+                  onToast={(msg) => showToast(msg)}
+                />
               </div>
 
               {savedReplies.length > 0 && (
