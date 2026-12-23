@@ -974,9 +974,12 @@ export default function StudioSection({
                               type="text"
                               value={extra.whatsappNumber || ''}
                               onChange={(e) => updateExtraField('whatsappNumber', e.target.value)}
-                              placeholder="6281234567890"
+                              placeholder="Contoh: 081234567890 atau 6281234567890"
                               className={inputClass}
                             />
+                            <p className="mt-1 text-[11px] text-white/45">
+                              Isi nomor WA kamu agar balasan pasangan di tab Wrapped langsung masuk ke WhatsApp-mu.
+                            </p>
                           </div>
 
                           <div className="space-y-2.5 border-t border-white/10 pt-3">

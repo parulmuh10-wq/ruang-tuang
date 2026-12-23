@@ -55,6 +55,13 @@ function formatTime(sec) {
   return `${m}:${String(s).padStart(2, '0')}`
 }
 
+function normalizeWaPhone(raw = '') {
+  const digits = String(raw).replace(/[^0-9]/g, '')
+  if (!digits || digits === '6281234567890') return ''
+  if (digits.startsWith('0')) return `62${digits.slice(1)}`
+  return digits
+}
+
 function calcSinceStats(sinceDate) {
   const fallback = { days: 365, months: 12, hours: 8760, label: 'Sejak hari pertama kita' }
   if (!sinceDate) return fallback
@@ -334,9 +341,10 @@ export default function SpotifyCard({
     })
   }
 
-  const handleSaveReply = () => {
-    const clean = replyText.trim()
-    if (!clean) return
+  const saveReplyEntry = (text) => {
+    const clean = text.trim()
+    if (!clean) return false
+    if (savedReplies[0]?.text === clean) return true
     const entry = {
       id: Date.now().toString(36),
       text: clean,
@@ -349,13 +357,24 @@ export default function SpotifyCard({
     }
     const updated = [entry, ...savedReplies].slice(0, 10)
     setSavedReplies(updated)
-    setReplyText('')
     try {
       localStorage.setItem('rt_spotify_replies', JSON.stringify(updated))
     } catch {
       // ignore
     }
-    showToast('Balasanmu berhasil disimpan!')
+    return true
+  }
+
+  const handleSaveReply = () => {
+    if (!saveReplyEntry(replyText)) return
+    showToast('Catatan tersimpan! Tekan tombol hijau di atas untuk kirim ke WhatsApp.')
+  }
+
+  const handleSendWaReply = () => {
+    if (replyText.trim()) {
+      saveReplyEntry(replyText)
+      showToast('Membuka WhatsApp untuk mengirim balasanmu...')
+    }
   }
 
   const handleDeleteReply = (id) => {
@@ -377,9 +396,10 @@ export default function SpotifyCard({
       ? activeTrack.customAudioName || data.customMusicName || 'Audio Pilihan'
       : activeMusicTrack?.name || 'Lo-fi Synth'
 
-  const waTarget = (extra.whatsappNumber || '').replace(/[^0-9]/g, '')
-  const waMessage = replyText.trim()
-    ? `Hai ${data.sender || ''}! Aku baru buka playlist "${extra.playlistTitle || 'Our Story'}".\n\nBalasanku: ${replyText.trim()}`
+  const waTarget = normalizeWaPhone(extra.whatsappNumber)
+  const activeReply = replyText.trim()
+  const waMessage = activeReply
+    ? `Hai ${data.sender || ''}! Aku baru buka playlist "${extra.playlistTitle || 'Our Story'}".\n\nBalasanku: ${activeReply}`
     : `Hai ${data.sender || ''}! Aku baru aja dengerin playlist "${extra.playlistTitle || 'Our Story'}", terharu banget!`
   const waHref = `https://wa.me/${waTarget}?text=${encodeURIComponent(waMessage)}`
 
@@ -1082,24 +1102,30 @@ export default function SpotifyCard({
               </p>
 
               <div className="mt-2.5 flex flex-col gap-2">
-                <button
-                  type="button"
-                  onClick={handleSaveReply}
-                  disabled={!replyText.trim()}
-                  className="focus-ember inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1DB954] px-4 py-2.5 text-xs font-bold text-[#0A0A0A] disabled:opacity-45"
-                >
-                  <Send size={13} />
-                  Simpan Balasan
-                </button>
                 <a
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ember inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/20 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10"
+                  onClick={handleSendWaReply}
+                  className="focus-ember inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1DB954] px-4 py-2.5 text-xs font-bold text-[#0A0A0A] hover:bg-[#1ED760]"
                 >
                   <MessageCircle size={14} />
                   Kirim Balasan ke WhatsApp
                 </a>
+                <button
+                  type="button"
+                  onClick={handleSaveReply}
+                  disabled={!replyText.trim()}
+                  className="focus-ember inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/20 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10 disabled:opacity-40"
+                >
+                  <Send size={13} />
+                  Simpan Catatan di HP Ini
+                </button>
+                <p className="pt-0.5 text-center text-[11px] text-white/50">
+                  {waTarget
+                    ? `Balasan langsung membuka chat WhatsApp ke ${data.sender || 'pengirim'}.`
+                    : `Akan membuka WhatsApp — pilih kontak ${data.sender || 'pengirim'} untuk mengirim.`}
+                </p>
               </div>
 
               {savedReplies.length > 0 && (
@@ -1291,7 +1317,7 @@ export default function SpotifyCard({
       {/* Main Layout: Left Sidebar (Desktop Laptop FullApp) + Main Scrollable Stage */}
       <div
         className={`relative z-10 flex min-h-0 flex-1 ${
-          fullApp ? 'pb-16 lg:pb-[84px]' : ''
+          fullApp ? 'pb-24 lg:pb-[96px]' : ''
         }`}
       >
         {/* Desktop Left Sidebar (Laptop >= 1024px) */}
@@ -1440,10 +1466,10 @@ export default function SpotifyCard({
       {/* Mobile Bottom 3-Tab Nav (< lg on fullApp, or always inside Studio/Modal preview) */}
       <nav
         aria-label="Navigasi Spotify Ucapan"
-        className={`z-20 grid h-16 shrink-0 grid-cols-3 border-t border-white/10 bg-[#121212]/95 backdrop-blur-xl ${
+        className={`z-20 grid shrink-0 grid-cols-3 border-t border-white/10 bg-[#121212]/95 backdrop-blur-xl ${
           fullApp
-            ? 'fixed inset-x-0 bottom-0 pb-[env(safe-area-inset-bottom)] lg:hidden'
-            : 'relative'
+            ? 'fixed inset-x-0 bottom-0 min-h-16 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden'
+            : 'relative h-16'
         }`}
       >
         {navItems.map((navItem) => {

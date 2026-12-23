@@ -175,7 +175,7 @@ export const TEMPLATES = [
         playlistTitle: 'Our Story',
         playlistDesc: 'Empat track kecil berisi cerita, terima kasih, dan hal-hal sederhana yang paling aku jaga tentang kita.',
         sinceDate: '2025-02-14',
-        whatsappNumber: '6281234567890',
+        whatsappNumber: '',
         topMood: 'Tenang & Nyaman',
         topActivity: 'Ngobrol Random Tengah Malam',
         introEyebrow: 'Special Wrapped • 2026',
