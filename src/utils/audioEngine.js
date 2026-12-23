@@ -229,7 +229,10 @@ class RuangTuangAudio {
     if (trackId === 'custom') {
       const trimmed = (customUrl || '').trim()
       if (!trimmed) {
-        return { ok: false, error: 'Masukkan link audio/MP3 terlebih dahulu.' }
+        return {
+          ok: false,
+          error: 'Unggah file MP3/audio atau masukkan link lagu terlebih dahulu.',
+        }
       }
       try {
         const audio = new Audio(trimmed)

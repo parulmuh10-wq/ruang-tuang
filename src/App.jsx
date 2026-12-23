@@ -34,6 +34,7 @@ function makeCardDataFromTemplate(tpl) {
     ...tpl.defaults,
     ...(clonedExtra ? { extra: clonedExtra } : {}),
     customMusicUrl: '',
+    customMusicName: '',
   }
 }
 

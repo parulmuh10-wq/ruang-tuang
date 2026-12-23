@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, Eye, PenLine, X, Music2, Sparkles, Check, Volume2 } from 'lucide-react'
 import SectionBadge from './ui/SectionBadge'
 import PillButton from './ui/PillButton'
-import { MUSIC_TRACKS, TEMPLATES } from '../data/templates'
+import { TEMPLATES } from '../data/templates'
 import { formatIDR } from '../utils/shareLink'
 import CatalogCardPreview from './templates/CatalogCardPreview'
 import CardRenderer from './CardRenderer'
@@ -13,7 +13,6 @@ const ease = [0.22, 1, 0.36, 1]
 export default function CatalogSection({ onEditTemplate, onPreviewRecipient }) {
   const [modalTemplate, setModalTemplate] = useState(null)
   const tpl = TEMPLATES[0]
-  const track = MUSIC_TRACKS.find((m) => m.id === tpl.defaults.musicId)
 
   return (
     <section id="katalog" className="px-4 py-16 sm:px-6 lg:py-24">
@@ -116,7 +115,7 @@ export default function CatalogSection({ onEditTemplate, onPreviewRecipient }) {
                 </p>
                 <p className="flex items-center gap-1 text-xs text-white/60">
                   <Music2 size={12} />
-                  {track ? track.name : 'Musik Kustom'} · Siap bagikan lewat link
+                  Upload MP3 sendiri · Siap bagikan lewat link
                 </p>
               </div>
 

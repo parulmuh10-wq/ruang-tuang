@@ -24,7 +24,6 @@ import CardRenderer from './CardRenderer'
 import {
   TEMPLATES,
   MOOD_THEMES,
-  MUSIC_TRACKS,
   MESSAGE_INSPIRATIONS,
 } from '../data/templates'
 import {
@@ -244,22 +243,24 @@ export default function StudioSection({
   }
 
   const handleApplyMusicToAllTracks = () => {
-    const selectedMusicId = cardData.musicId || 'senja-akustik'
+    setAudioError('')
+    const globalUrl = (cardData.customMusicUrl || '').trim()
+    if (!globalUrl) {
+      setAudioError('Unggah file MP3/audio atau masukkan link lagu utama terlebih dahulu.')
+      return
+    }
     onChangeCardData((prev) => {
       const list = Array.isArray(prev.extra?.tracks)
         ? prev.extra.tracks.map((tr) => ({
             ...tr,
-            musicId: selectedMusicId,
-            ...(selectedMusicId === 'custom'
-              ? {
-                  customAudioUrl: prev.customMusicUrl || '',
-                  customAudioName: prev.customMusicName || 'Audio Kustom',
-                }
-              : { customAudioUrl: '', customAudioName: '' }),
+            musicId: 'custom',
+            customAudioUrl: prev.customMusicUrl || '',
+            customAudioName: prev.customMusicName || 'Audio Pilihan',
           }))
         : []
       return {
         ...prev,
+        musicId: 'custom',
         extra: { ...(prev.extra || {}), tracks: list },
       }
     })
@@ -269,6 +270,7 @@ export default function StudioSection({
 
   const handleAuditionSpotifyTrack = async (idx) => {
     setAudioError('')
+    setTrackUploadMsg('')
     if (playingSpotifyIdx === idx) {
       audioEngine.stop()
       setPlayingSpotifyIdx(null)
@@ -276,11 +278,10 @@ export default function StudioSection({
     }
     const tr = extra.tracks?.[idx]
     if (!tr) return
-    const mId = tr.musicId || cardData.musicId || 'senja-akustik'
-    const cUrl = mId === 'custom' ? tr.customAudioUrl || cardData.customMusicUrl || '' : ''
-    const res = await audioEngine.play(mId, cUrl)
+    const cUrl = (tr.customAudioUrl || cardData.customMusicUrl || '').trim()
+    const res = await audioEngine.play('custom', cUrl)
     if (!res.ok) {
-      setAudioError(res.error || 'Lagu tidak dapat diputar.')
+      setAudioError(res.error || 'Unggah file MP3/audio untuk track ini terlebih dahulu.')
       setPlayingSpotifyIdx(null)
       return
     }
@@ -349,22 +350,23 @@ export default function StudioSection({
     }))
   }
 
-  const handleToggleTrackPlay = async (trackId) => {
+  const handleToggleTrackPlay = async () => {
     setAudioError('')
-    if (playingTrackId === trackId) {
+    if (playingTrackId === 'custom') {
       audioEngine.stop()
       setPlayingTrackId(null)
       return
     }
-    const res = await audioEngine.play(trackId, cardData.customMusicUrl)
+    const res = await audioEngine.play('custom', cardData.customMusicUrl)
     if (!res.ok) {
       setAudioError(res.error || 'Tidak dapat memutar audio.')
       setPlayingTrackId(null)
       return
     }
     audioEngine.setVolume(volume)
-    setPlayingTrackId(trackId)
-    updateField('musicId', trackId)
+    setPlayingSpotifyIdx(null)
+    setPlayingTrackId('custom')
+    updateField('musicId', 'custom')
   }
 
   const handleVolumeChange = (nextVal) => {
@@ -759,11 +761,11 @@ export default function StudioSection({
                                 className={`${inputClass} resize-y`}
                               />
 
-                              {/* Pilihan Lagu Per Track */}
-                              <div className="space-y-2 rounded-xl border border-white/10 bg-black/40 p-2.5">
+                              {/* Upload Lagu Track Ini (Langsung dari File Pembeli) */}
+                              <div className="space-y-2.5 rounded-xl border border-white/10 bg-black/40 p-3">
                                 <div className="flex items-center justify-between gap-2">
                                   <span className="font-display text-[10px] font-bold uppercase tracking-[0.1em] text-[#6EE294]">
-                                    Lagu Track {spotifyTrackIdx + 1}
+                                    Lagu Track {spotifyTrackIdx + 1} (Upload MP3)
                                   </span>
                                   <button
                                     type="button"
@@ -779,100 +781,114 @@ export default function StudioSection({
                                   </button>
                                 </div>
 
-                                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                                  <select
-                                    value={extra.tracks[spotifyTrackIdx].musicId || 'senja-akustik'}
-                                    onChange={(e) => {
-                                      setPlayingSpotifyIdx(null)
-                                      audioEngine.stop()
-                                      updateSpotifyTrack(spotifyTrackIdx, 'musicId', e.target.value)
-                                    }}
-                                    aria-label="Pilih lagu untuk track ini"
-                                    className="rounded-xl border border-white/12 bg-black/60 px-3 py-2 text-xs text-white focus:border-[#1DB954] focus:outline-none sm:col-span-2"
-                                  >
-                                    {MUSIC_TRACKS.map((m) => (
-                                      <option key={m.id} value={m.id} className="bg-[#111111]">
-                                        {m.name} — {m.mood}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <input
-                                    type="number"
-                                    min={15}
-                                    max={600}
-                                    value={extra.tracks[spotifyTrackIdx].durationSec || 48}
-                                    onChange={(e) =>
-                                      updateSpotifyTrack(
-                                        spotifyTrackIdx,
-                                        'durationSec',
-                                        Number(e.target.value) || 48
-                                      )
-                                    }
-                                    placeholder="Detik"
-                                    aria-label="Durasi track detik"
-                                    className="rounded-xl border border-white/12 bg-black/60 px-3 py-2 text-xs text-white focus:border-[#1DB954] focus:outline-none"
-                                  />
-                                </div>
+                                <input
+                                  ref={trackAudioInputRef}
+                                  type="file"
+                                  accept="audio/*,.mp3,.m4a,.wav,.ogg"
+                                  className="sr-only"
+                                  onChange={(e) => {
+                                    handleTrackAudioUpload(spotifyTrackIdx, e.target.files?.[0])
+                                    e.target.value = ''
+                                  }}
+                                />
 
-                                {extra.tracks[spotifyTrackIdx].musicId === 'custom' && (
-                                  <div className="space-y-2 pt-1">
-                                    <input
-                                      ref={trackAudioInputRef}
-                                      type="file"
-                                      accept="audio/*,.mp3,.m4a,.wav,.ogg"
-                                      className="sr-only"
-                                      onChange={(e) => {
-                                        handleTrackAudioUpload(spotifyTrackIdx, e.target.files?.[0])
-                                        e.target.value = ''
-                                      }}
-                                    />
-                                    <div className="flex flex-wrap items-center gap-2">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <button
+                                      type="button"
+                                      disabled={isUploadingAudio}
+                                      onClick={() => trackAudioInputRef.current?.click()}
+                                      className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-[#1DB954]/60 bg-[#1DB954]/15 px-3 py-1.5 text-[10px] font-bold text-[#6EE294] hover:bg-[#1DB954] hover:text-[#0A0A0A] disabled:opacity-60"
+                                    >
+                                      {isUploadingAudio ? (
+                                        <Loader2 size={11} className="animate-spin" />
+                                      ) : (
+                                        <Upload size={11} />
+                                      )}
+                                      {isUploadingAudio ? 'Mengunggah...' : 'Upload MP3 / Audio'}
+                                    </button>
+                                    {extra.tracks[spotifyTrackIdx].customAudioName && (
+                                      <span className="max-w-[140px] truncate text-[10px] text-white/75">
+                                        {extra.tracks[spotifyTrackIdx].customAudioName}
+                                      </span>
+                                    )}
+                                    {extra.tracks[spotifyTrackIdx].customAudioUrl && (
                                       <button
                                         type="button"
-                                        disabled={isUploadingAudio}
-                                        onClick={() => trackAudioInputRef.current?.click()}
-                                        className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-[#1DB954]/60 bg-[#1DB954]/15 px-3 py-1.5 text-[10px] font-bold text-[#6EE294] hover:bg-[#1DB954] hover:text-[#0A0A0A] disabled:opacity-60"
+                                        onClick={() => {
+                                          if (playingSpotifyIdx === spotifyTrackIdx) {
+                                            audioEngine.stop()
+                                            setPlayingSpotifyIdx(null)
+                                          }
+                                          updateSpotifyTrackMulti(spotifyTrackIdx, {
+                                            musicId: 'custom',
+                                            customAudioUrl: '',
+                                            customAudioName: '',
+                                          })
+                                          setTrackUploadMsg('')
+                                        }}
+                                        aria-label="Hapus audio track ini"
+                                        className="rounded-full bg-white/10 p-1 text-white/55 hover:bg-red-500/20 hover:text-red-300"
                                       >
-                                        {isUploadingAudio ? (
-                                          <Loader2 size={11} className="animate-spin" />
-                                        ) : (
-                                          <Music2 size={11} />
-                                        )}
-                                        {isUploadingAudio ? 'Mengunggah...' : 'Upload MP3 / Audio'}
+                                        <Trash2 size={11} />
                                       </button>
-                                      {extra.tracks[spotifyTrackIdx].customAudioName && (
-                                        <span className="max-w-[160px] truncate text-[10px] text-white/70">
-                                          {extra.tracks[spotifyTrackIdx].customAudioName}
-                                        </span>
-                                      )}
-                                    </div>
-                                    <input
-                                      type="url"
-                                      value={
-                                        extra.tracks[spotifyTrackIdx].customAudioUrl?.startsWith('blob:')
-                                          ? ''
-                                          : extra.tracks[spotifyTrackIdx].customAudioUrl || ''
-                                      }
-                                      onChange={(e) =>
-                                        updateSpotifyTrackMulti(spotifyTrackIdx, {
-                                          customAudioUrl: e.target.value,
-                                          customAudioName: e.target.value ? 'Audio URL' : '',
-                                        })
-                                      }
-                                      placeholder="Atau link langsung https://.../lagu.mp3"
-                                      aria-label="URL audio track kustom"
-                                      className="w-full rounded-xl border border-white/12 bg-black/50 px-3 py-2 text-xs text-white placeholder:text-white/35 focus:border-[#1DB954] focus:outline-none"
-                                    />
-                                    <p className="text-[10px] leading-relaxed text-white/50">
-                                      File MP3/M4A/WAV/OGG (maks 15 MB) langsung terunggah ke cloud sehingga otomatis berbunyi di HP penerima tanpa URL tambahan.
-                                    </p>
+                                    )}
                                   </div>
-                                )}
+
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-[10px] text-white/50">Durasi (dtk):</span>
+                                    <input
+                                      type="number"
+                                      min={15}
+                                      max={600}
+                                      value={extra.tracks[spotifyTrackIdx].durationSec || 48}
+                                      onChange={(e) =>
+                                        updateSpotifyTrack(
+                                          spotifyTrackIdx,
+                                          'durationSec',
+                                          Number(e.target.value) || 48
+                                        )
+                                      }
+                                      placeholder="48"
+                                      aria-label="Durasi track detik"
+                                      className="w-16 rounded-xl border border-white/12 bg-black/60 px-2.5 py-1.5 text-center text-xs text-white focus:border-[#1DB954] focus:outline-none"
+                                    />
+                                  </div>
+                                </div>
+
+                                <input
+                                  type="url"
+                                  value={
+                                    extra.tracks[spotifyTrackIdx].customAudioUrl?.startsWith('blob:')
+                                      ? ''
+                                      : extra.tracks[spotifyTrackIdx].customAudioUrl || ''
+                                  }
+                                  onChange={(e) =>
+                                    updateSpotifyTrackMulti(spotifyTrackIdx, {
+                                      musicId: 'custom',
+                                      customAudioUrl: e.target.value,
+                                      customAudioName: e.target.value ? 'Audio URL' : '',
+                                    })
+                                  }
+                                  placeholder="Atau link langsung https://.../lagu.mp3"
+                                  aria-label="URL audio track kustom"
+                                  className="w-full rounded-xl border border-white/12 bg-black/50 px-3 py-2 text-xs text-white placeholder:text-white/35 focus:border-[#1DB954] focus:outline-none"
+                                />
+                                <p className="text-[10px] leading-relaxed text-white/50">
+                                  Upload langsung file MP3/M4A/WAV/OGG (maks 15 MB) — otomatis ikut berbunyi di HP penerima.
+                                </p>
                               </div>
 
                               {trackUploadMsg && (
                                 <p className="rounded-xl border border-[#1DB954]/30 bg-[#1DB954]/10 px-3 py-2 text-[11px] text-[#9BF0B4]">
                                   {trackUploadMsg}
+                                </p>
+                              )}
+
+                              {audioError && (
+                                <p className="flex items-start gap-2 rounded-xl border border-red-400/35 bg-red-500/10 px-3 py-2 text-[11px] text-red-200">
+                                  <AlertCircle size={13} className="mt-0.5 shrink-0" />
+                                  <span>{audioError}</span>
                                 </p>
                               )}
                             </div>
@@ -1218,7 +1234,7 @@ export default function StudioSection({
                   <div>
                     <div className="mb-2 flex items-center justify-between">
                       <span className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65">
-                        Instrumen Bawaan &amp; Audio
+                        Upload Lagu Utama (MP3 / Audio)
                       </span>
                       <span className="flex items-center gap-1.5 text-[11px] text-white/55 tabular-nums">
                         <Volume2 size={13} />
@@ -1237,81 +1253,92 @@ export default function StudioSection({
                       className="ember-range mb-4 w-full"
                     />
 
-                    <div className="space-y-2.5">
-                      {MUSIC_TRACKS.map((track) => {
-                        const isSelected = cardData.musicId === track.id
-                        const isPlaying = playingTrackId === track.id
-                        return (
-                          <div
-                            key={track.id}
-                            className={`flex items-center justify-between gap-3 rounded-2xl border p-3 transition-colors ${
-                              isSelected
-                                ? 'border-[#1DB954] bg-[#1DB954]/15'
-                                : 'border-white/12 bg-black/35 hover:border-white/25'
-                            }`}
-                          >
-                            <button
-                              type="button"
-                              onClick={() => updateField('musicId', track.id)}
-                              className="focus-ember min-w-0 flex-1 rounded-xl text-left"
-                            >
-                              <p className="truncate font-display text-sm font-semibold text-white">
-                                {track.name}
-                              </p>
-                              <p className="truncate text-xs text-white/55">{track.mood}</p>
-                            </button>
+                    <div className="space-y-3 rounded-2xl border border-[#1DB954]/35 bg-black/35 p-4">
+                      <input
+                        ref={globalAudioInputRef}
+                        type="file"
+                        accept="audio/*,.mp3,.m4a,.wav,.ogg"
+                        className="sr-only"
+                        onChange={(e) => {
+                          handleGlobalAudioUpload(e.target.files?.[0])
+                          e.target.value = ''
+                        }}
+                      />
 
-                            <button
-                              type="button"
-                              onClick={() => handleToggleTrackPlay(track.id)}
-                              aria-label={isPlaying ? `Hentikan ${track.name}` : `Putar ${track.name}`}
-                              className={`focus-ember flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
-                                isPlaying
-                                  ? 'bg-[#1DB954] text-[#07110A]'
-                                  : 'bg-white/12 text-white hover:bg-white hover:text-[#0A0A0A]'
-                              }`}
-                            >
-                              {isPlaying ? <Pause size={15} /> : <Play size={15} className="ml-0.5" />}
-                            </button>
-                          </div>
-                        )
-                      })}
-                    </div>
+                      <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/45 p-3">
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate font-display text-sm font-semibold text-white">
+                            {cardData.customMusicName ||
+                              (cardData.customMusicUrl
+                                ? 'Lagu Kustom Aktif'
+                                : 'Belum ada lagu diunggah')}
+                          </p>
+                          <p className="truncate text-xs text-white/55">
+                            {cardData.customMusicUrl
+                              ? 'Siap diputar & dibagikan ke penerima'
+                              : 'Unggah file MP3/M4A/WAV/OGG milikmu sendiri'}
+                          </p>
+                        </div>
 
-                    {cardData.musicId === 'custom' && (
-                      <div className="mt-4 space-y-2.5 rounded-2xl border border-[#1DB954]/30 bg-black/35 p-3.5">
-                        <input
-                          ref={globalAudioInputRef}
-                          type="file"
-                          accept="audio/*,.mp3,.m4a,.wav,.ogg"
-                          className="sr-only"
-                          onChange={(e) => {
-                            handleGlobalAudioUpload(e.target.files?.[0])
-                            e.target.value = ''
-                          }}
-                        />
-                        <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={handleToggleTrackPlay}
+                          aria-label={
+                            playingTrackId === 'custom' ? 'Hentikan lagu utama' : 'Putar lagu utama'
+                          }
+                          className={`focus-ember flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
+                            playingTrackId === 'custom'
+                              ? 'bg-[#1DB954] text-[#07110A]'
+                              : 'bg-white/12 text-white hover:bg-white hover:text-[#0A0A0A]'
+                          }`}
+                        >
+                          {playingTrackId === 'custom' ? (
+                            <Pause size={15} />
+                          ) : (
+                            <Play size={15} className="ml-0.5" />
+                          )}
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={isUploadingAudio}
+                          onClick={() => globalAudioInputRef.current?.click()}
+                          className="focus-brand inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-[#07110A] hover:bg-[#1ED760] disabled:opacity-60"
+                        >
+                          {isUploadingAudio ? (
+                            <Loader2 size={12} className="animate-spin" />
+                          ) : (
+                            <Upload size={12} />
+                          )}
+                          {isUploadingAudio ? 'Mengunggah...' : 'Upload MP3 / Audio'}
+                        </button>
+                        {cardData.customMusicUrl && (
                           <button
                             type="button"
-                            disabled={isUploadingAudio}
-                            onClick={() => globalAudioInputRef.current?.click()}
-                            className="focus-brand inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-[#07110A] hover:bg-[#1ED760] disabled:opacity-60"
+                            onClick={() => {
+                              audioEngine.stop()
+                              setPlayingTrackId(null)
+                              onChangeCardData((prev) => ({
+                                ...prev,
+                                musicId: 'custom',
+                                customMusicUrl: '',
+                                customMusicName: '',
+                              }))
+                              setApplyAllMsg('')
+                            }}
+                            className="focus-ember inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-semibold text-white/70 hover:border-red-400/40 hover:text-red-300"
                           >
-                            {isUploadingAudio ? (
-                              <Loader2 size={12} className="animate-spin" />
-                            ) : (
-                              <Upload size={12} />
-                            )}
-                            {isUploadingAudio ? 'Mengunggah...' : 'Upload MP3 / Audio'}
+                            <Trash2 size={11} />
+                            Hapus Lagu
                           </button>
-                          {cardData.customMusicName && (
-                            <span className="max-w-[180px] truncate text-xs text-[#5CEB8B]">
-                              {cardData.customMusicName}
-                            </span>
-                          )}
-                        </div>
+                        )}
+                      </div>
+
+                      <div>
                         <label htmlFor="field-custom-music" className={labelClass}>
-                          Atau Link Audio / MP3 Kustom
+                          Atau Link Audio / MP3 Langsung
                         </label>
                         <input
                           id="field-custom-music"
@@ -1320,6 +1347,7 @@ export default function StudioSection({
                           onChange={(e) =>
                             onChangeCardData((prev) => ({
                               ...prev,
+                              musicId: 'custom',
                               customMusicUrl: e.target.value,
                               customMusicName: e.target.value ? 'Audio URL' : '',
                             }))
@@ -1327,11 +1355,12 @@ export default function StudioSection({
                           placeholder="https://contoh.com/lagu-favorit.mp3"
                           className={inputClass}
                         />
-                        <p className="text-[11px] text-white/50">
-                          File MP3/M4A/WAV/OGG (maks 15 MB) langsung disimpan ke cloud &amp; otomatis ikut terkirim ke penerima link tanpa perlu menempel URL.
-                        </p>
                       </div>
-                    )}
+
+                      <p className="text-[11px] text-white/50">
+                        File MP3/M4A/WAV/OGG (maks 15 MB) langsung disimpan ke cloud &amp; otomatis ikut terkirim ke penerima link tanpa perlu menempel URL.
+                      </p>
+                    </div>
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
                       <button

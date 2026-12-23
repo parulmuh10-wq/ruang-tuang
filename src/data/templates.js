@@ -108,39 +108,11 @@ export const MOOD_THEMES = [
 
 export const MUSIC_TRACKS = [
   {
-    id: 'senja-akustik',
-    name: 'Senja Akustik',
-    mood: 'Piano Elektrik Hangat',
-    bpm: 72,
-    durationLabel: 'Loop Halus',
-  },
-  {
-    id: 'bintang-malam',
-    name: 'Bintang Malam',
-    mood: 'Kotak Musik & Celesta',
-    bpm: 84,
-    durationLabel: 'Loop Halus',
-  },
-  {
-    id: 'langkah-wisuda',
-    name: 'Langkah Baru',
-    mood: 'Pad Ambient Optimis',
-    bpm: 66,
-    durationLabel: 'Loop Halus',
-  },
-  {
-    id: 'janji-kita',
-    name: 'Janji Kita',
-    mood: 'Felt Piano Intim',
-    bpm: 62,
-    durationLabel: 'Loop Halus',
-  },
-  {
     id: 'custom',
-    name: 'Link Audio Kustom',
-    mood: 'MP3 / URL Eksternal',
+    name: 'Upload MP3 / Audio Sendiri',
+    mood: 'Upload file MP3/M4A/WAV langsung',
     bpm: 0,
-    durationLabel: 'URL Langsung',
+    durationLabel: 'Upload Langsung',
   },
 ]
 
@@ -167,7 +139,8 @@ export const TEMPLATES = [
       message:
         'Sejak pertama kali kita ngobrol sampai larut malam\nEntah kenapa semua lagu pelan mendadak terasa pas\nKamu hadir tanpa suara berisik\nTapi mengubah suasana hari yang paling ramai\nTerima kasih sudah selalu pulang ke sisiku\nPutar ulang terus ya, sampai tua nanti.',
       themeId: 'spotify-dark',
-      musicId: 'senja-akustik',
+      musicId: 'custom',
+      customMusicName: '',
       photoUrl: './images/tpl-anniversary.jpg',
       extra: {
         artistName: '',
@@ -187,7 +160,7 @@ export const TEMPLATES = [
             title: 'Ucapan Utama',
             durationSec: 48,
             cover: './images/tpl-anniversary.jpg',
-            musicId: 'senja-akustik',
+            musicId: 'custom',
             ambientFrom: '#1d523d',
             ambientMid: '#132920',
             lyricsBg: '#1b5e43',
@@ -199,7 +172,7 @@ export const TEMPLATES = [
             title: 'Hal-Hal Kecil yang Aku Suka',
             durationSec: 52,
             cover: './images/tpl-apresiasi.jpg',
-            musicId: 'bintang-malam',
+            musicId: 'custom',
             ambientFrom: '#243b6b',
             ambientMid: '#141d31',
             lyricsBg: '#27447c',
@@ -211,7 +184,7 @@ export const TEMPLATES = [
             title: 'Terima Kasih Sudah Bertahan',
             durationSec: 50,
             cover: './images/tpl-confess.jpg',
-            musicId: 'janji-kita',
+            musicId: 'custom',
             ambientFrom: '#694121',
             ambientMid: '#2b1c11',
             lyricsBg: '#7d4c23',
@@ -223,7 +196,7 @@ export const TEMPLATES = [
             title: 'Harapan Kita ke Depan',
             durationSec: 54,
             cover: './images/hero-envelope.jpg',
-            musicId: 'langkah-wisuda',
+            musicId: 'custom',
             ambientFrom: '#5b294c',
             ambientMid: '#261422',
             lyricsBg: '#6d305b',

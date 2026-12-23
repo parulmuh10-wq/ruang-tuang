@@ -31,7 +31,7 @@ const DEFAULT_FALLBACK_TRACKS = [
     title: 'Ucapan Utama',
     durationSec: 48,
     cover: './images/tpl-anniversary.jpg',
-    musicId: 'senja-akustik',
+    musicId: 'custom',
     ambientFrom: '#1d523d',
     ambientMid: '#132920',
     lyricsBg: '#1b5e43',
@@ -117,7 +117,7 @@ export default function SpotifyCard({
         ...DEFAULT_FALLBACK_TRACKS[0],
         title: data.title || 'Ucapan Utama',
         cover: data.photoUrl || './images/tpl-anniversary.jpg',
-        musicId: data.musicId || 'senja-akustik',
+        musicId: data.musicId || 'custom',
         lyrics: data.message || '',
       },
     ]
@@ -221,15 +221,13 @@ export default function SpotifyCard({
   }, [lyricsExpanded])
 
   const resolveAudioSource = (track) => {
-    const trMusicId = track?.musicId || data.musicId || 'senja-akustik'
-    if (trMusicId === 'custom') {
+    const trMusicId = track?.musicId || data.musicId || 'custom'
+    const candidateUrl = (track?.customAudioUrl || data.customMusicUrl || '').trim()
+    if (trMusicId === 'custom' || candidateUrl) {
       return {
         musicId: 'custom',
-        customUrl: (track?.customAudioUrl || data.customMusicUrl || '').trim(),
+        customUrl: candidateUrl,
       }
-    }
-    if (data.musicId === 'custom' && data.customMusicUrl && !track?.musicId) {
-      return { musicId: 'custom', customUrl: data.customMusicUrl.trim() }
     }
     return { musicId: trMusicId, customUrl: '' }
   }
@@ -415,8 +413,10 @@ export default function SpotifyCard({
   const activeMusicTrack = MUSIC_TRACKS.find((m) => m.id === resolvedActiveAudio.musicId)
   const activeAudioLabel =
     resolvedActiveAudio.musicId === 'custom'
-      ? activeTrack.customAudioName || data.customMusicName || 'Audio Pilihan'
-      : activeMusicTrack?.name || 'Lo-fi Synth'
+      ? activeTrack.customAudioName ||
+        data.customMusicName ||
+        (resolvedActiveAudio.customUrl ? 'Audio Pilihanmu' : 'Belum ada lagu (upload MP3)')
+      : activeMusicTrack?.name || 'Audio Pilihanmu'
 
   const waTarget = normalizeWaPhone(extra.whatsappNumber)
   const activeReply = replyText.trim()
@@ -850,7 +850,13 @@ export default function SpotifyCard({
               {tracks.map((tr, idx) => {
                 const isCurrent = idx === safeIdx
                 const isLiked = likedIds.includes(tr.id)
-                const trAudio = MUSIC_TRACKS.find((m) => m.id === (tr.musicId || data.musicId))
+                const trAudio = MUSIC_TRACKS.find((m) => m.id !== 'custom' && m.id === tr.musicId)
+                const trAudioLabel =
+                  tr.customAudioName ||
+                  (!tr.customAudioUrl && data.customMusicUrl ? data.customMusicName : '') ||
+                  (tr.customAudioUrl || data.customMusicUrl ? 'Audio Pilihanmu' : '') ||
+                  trAudio?.name ||
+                  'Upload MP3 di Studio'
                 return (
                   <button
                     key={tr.id}
@@ -881,10 +887,7 @@ export default function SpotifyCard({
                         {tr.title}
                       </p>
                       <p className="truncate text-[11px] text-[#B3B3B3]">
-                        Track {idx + 1} •{' '}
-                        {tr.musicId === 'custom'
-                          ? tr.customAudioName || 'Audio Kustom'
-                          : trAudio?.name || data.sender || 'Aku'}
+                        Track {idx + 1} • {trAudioLabel}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-3">
