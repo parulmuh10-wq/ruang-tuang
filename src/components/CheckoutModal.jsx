@@ -33,6 +33,26 @@ import {
   fetchOrderStatusByCode,
 } from '../utils/supabaseClient'
 
+function formatWaDisplay(raw = '') {
+  const digits = String(raw).replace(/[^0-9]/g, '')
+  if (!digits) return ''
+  const local = digits.startsWith('62') ? `0${digits.slice(2)}` : digits
+  return local.replace(/(\d{4})(?=\d)/g, '$1-').replace(/-$/, '')
+}
+
+function buildAdminWaConfirmUrl({ orderCode, sender, recipient, buyerContact, proofUrl }) {
+  const cleanCode = String(orderCode || '-').trim().replace(/^#/, '') || '-'
+  const lines = [
+    'Halo Admin Ruang Tuang! Saya sudah membayar Rp 15.000 via QRIS THE PHATURAS dan mengunggah bukti pembayaran.',
+    `• Kode Pesanan: #${cleanCode}`,
+    `• Pengirim → Penerima: ${sender || '-'} → ${recipient || '-'}`,
+    buyerContact ? `• No. WA Pemesan: ${buyerContact}` : null,
+    proofUrl ? `• Link Bukti Bayar: ${proofUrl}` : null,
+    'Mohon bantu konfirmasi agar Link & QR Love saya aktif ya!',
+  ].filter(Boolean)
+  return `https://wa.me/${WHATSAPP_ADMIN_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`
+}
+
 export default function CheckoutModal({
   isOpen,
   onClose,
@@ -48,6 +68,8 @@ export default function CheckoutModal({
   const [submitError, setSubmitError] = useState('')
 
   const [submittedOrderCode, setSubmittedOrderCode] = useState('')
+  const [submittedProofUrl, setSubmittedProofUrl] = useState('')
+  const [waPopupBlocked, setWaPopupBlocked] = useState(false)
   const [copiedCode, setCopiedCode] = useState(false)
 
   // Order status check state
@@ -59,12 +81,14 @@ export default function CheckoutModal({
   const [copiedLink, setCopiedLink] = useState(false)
 
   const proofInputRef = useRef(null)
+  const adminWaDisplay = useMemo(() => formatWaDisplay(WHATSAPP_ADMIN_NUMBER), [])
 
   useEffect(() => {
     if (isOpen) {
       setView(initialTab)
       setSubmitError('')
       setLookupError('')
+      setWaPopupBlocked(false)
     }
   }, [isOpen, initialTab])
 
@@ -141,10 +165,21 @@ export default function CheckoutModal({
       })
 
       setSubmittedOrderCode(orderCode)
+      setSubmittedProofUrl(proofUrl)
       setLookupInput(orderCode)
       setLookupResult({ orderCode, status: 'pending', cardSlug: null, shareUrl: null })
       handleClearProof()
       setView('submitted')
+
+      const waUrl = buildAdminWaConfirmUrl({
+        orderCode,
+        sender: cardData.sender,
+        recipient: cardData.recipient,
+        buyerContact: buyerContact.trim(),
+        proofUrl,
+      })
+      const waWin = window.open(waUrl, '_blank', 'noopener,noreferrer')
+      setWaPopupBlocked(!waWin)
     } catch (err) {
       setSubmitError(err.message || 'Gagal mengirim pesanan. Coba beberapa saat lagi.')
     } finally {
@@ -194,15 +229,20 @@ export default function CheckoutModal({
   }
 
   const waAdminConfirmUrl = useMemo(() => {
-    const code = submittedOrderCode || lookupInput.trim().toUpperCase() || '-'
-    const text = [
-      `Halo admin Ruang Tuang! Saya sudah membayar Rp 15.000 via QRIS dan mengunggah bukti bayar.`,
-      `• Kode Pesanan: ${code}`,
-      `• Pengirim → Penerima: ${cardData.sender || '-'} → ${cardData.recipient || '-'}`,
-      `Mohon bantu konfirmasi agar Link & QR Love saya aktif ya!`,
-    ].join('\n')
-    return `https://wa.me/${WHATSAPP_ADMIN_NUMBER}?text=${encodeURIComponent(text)}`
-  }, [submittedOrderCode, lookupInput, cardData])
+    const activeCode =
+      view === 'check'
+        ? lookupResult?.orderCode || lookupInput.trim().toUpperCase()
+        : submittedOrderCode || lookupInput.trim().toUpperCase()
+    const matchingProof =
+      activeCode && activeCode === submittedOrderCode ? submittedProofUrl : ''
+    return buildAdminWaConfirmUrl({
+      orderCode: activeCode || '-',
+      sender: cardData.sender,
+      recipient: cardData.recipient,
+      buyerContact: buyerContact.trim(),
+      proofUrl: matchingProof,
+    })
+  }, [view, lookupResult, lookupInput, submittedOrderCode, submittedProofUrl, cardData, buyerContact])
 
   const shareToWhatsAppUrl = lookupResult?.shareUrl
     ? `https://wa.me/?text=${encodeURIComponent(
@@ -407,14 +447,14 @@ export default function CheckoutModal({
                     {isSubmitting ? (
                       <span className="inline-flex items-center gap-2">
                         <Loader2 size={15} className="animate-spin" />
-                        Mengirim Bukti Pembayaran...
+                        Mengirim Bukti &amp; Membuka WA...
                       </span>
                     ) : (
-                      'Kirim Bukti Pembayaran'
+                      'Kirim Bukti & Konfirmasi ke WA'
                     )}
                   </PillButton>
                   <p className="text-center text-[11px] text-white/45">
-                    Hanya menerima pembayaran melalui QRIS (tidak tersedia transfer bank).
+                    Hanya menerima QRIS (tanpa transfer bank). Konfirmasi pesanan langsung diteruskan ke WhatsApp Admin ({adminWaDisplay}).
                   </p>
                 </div>
               </>
@@ -466,6 +506,11 @@ export default function CheckoutModal({
                 </div>
 
                 <div className="mt-6 flex flex-col gap-2.5">
+                  <p className="text-xs text-white/60">
+                    {waPopupBlocked
+                      ? `Browser menahan tab otomatis — klik tombol hijau di bawah untuk kirim konfirmasi ke WhatsApp Admin (${adminWaDisplay}).`
+                      : `Tab konfirmasi WhatsApp Admin (${adminWaDisplay}) sudah dibuka. Jika belum muncul, klik tombol di bawah:`}
+                  </p>
                   <a
                     href={waAdminConfirmUrl}
                     target="_blank"
@@ -473,7 +518,7 @@ export default function CheckoutModal({
                     className="focus-brand inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1DB954] px-5 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.08em] text-[#07110A] hover:bg-[#1ED760]"
                   >
                     <MessageCircle size={16} />
-                    Konfirmasi via WhatsApp Admin
+                    Kirim Konfirmasi ke WA ({adminWaDisplay})
                   </a>
                   <button
                     type="button"
@@ -557,7 +602,7 @@ export default function CheckoutModal({
                       className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/25"
                     >
                       <MessageCircle size={14} />
-                      Hubungi Admin WhatsApp
+                      Konfirmasi via WA ({adminWaDisplay})
                     </a>
                   </div>
                 )}
@@ -572,6 +617,15 @@ export default function CheckoutModal({
                       Bukti pembayaran tidak valid atau nominal belum sesuai Rp 15.000. Silakan
                       hubungi admin melalui WhatsApp untuk bantuan.
                     </p>
+                    <a
+                      href={waAdminConfirmUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/25"
+                    >
+                      <MessageCircle size={14} />
+                      Hubungi WA Admin ({adminWaDisplay})
+                    </a>
                   </div>
                 )}
 
