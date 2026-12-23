@@ -170,8 +170,8 @@ export const TEMPLATES = [
       musicId: 'senja-akustik',
       photoUrl: './images/tpl-anniversary.jpg',
       extra: {
-        artistName: 'Raka',
-        albumLabel: 'Untuk Nadia',
+        artistName: '',
+        albumLabel: '',
         playlistTitle: 'Our Story',
         playlistDesc: 'Empat track kecil berisi cerita, terima kasih, dan hal-hal sederhana yang paling aku jaga tentang kita.',
         sinceDate: '2025-02-14',

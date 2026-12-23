@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, Eye, PenLine, X, Music2, Sparkles, Check } from 'lucide-react'
+import { ArrowUpRight, Eye, PenLine, X, Music2, Sparkles, Check, Volume2 } from 'lucide-react'
 import SectionBadge from './ui/SectionBadge'
 import PillButton from './ui/PillButton'
 import { MUSIC_TRACKS, TEMPLATES } from '../data/templates'
@@ -141,6 +141,77 @@ export default function CatalogSection({ onEditTemplate, onPreviewRecipient }) {
             </div>
           </div>
         </motion.article>
+
+        {/* Tutorial Video Bento Card inside Katalog */}
+        <motion.div
+          id="tutorial"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, ease }}
+          className="mt-6 grid grid-cols-1 items-center gap-6 rounded-3xl border border-white/12 bg-[#111111] p-5 sm:p-8 lg:grid-cols-12 lg:gap-10"
+        >
+          {/* Left: Vertical 9:16 Video Player with Sound */}
+          <div className="lg:col-span-5">
+            <div className="mx-auto aspect-[9/16] w-full max-w-[290px] overflow-hidden rounded-3xl border border-[#5CEB8B]/30 bg-black shadow-brand sm:max-w-[310px]">
+              <video
+                src="./videos/tutorial-ruang-tuang.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="Video tutorial lengkap cara membuat kartu ucapan di Ruang Tuang"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Right: Tutorial Guide Summary */}
+          <div className="space-y-5 lg:col-span-7">
+            <SectionBadge label="VIDEO TUTORIAL • ADA SUARA" />
+
+            <h3 className="font-display text-2xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-white sm:text-4xl">
+              Cara edit ucapan &amp; lagu{' '}
+              <span className="font-editorial italic font-semibold lowercase text-[#5CEB8B]">
+                sampai jadi
+              </span>
+            </h3>
+
+            <p className="max-w-xl text-sm leading-relaxed text-white/75 sm:text-[15px]">
+              Tonton panduan lengkap 2 menit ini untuk melihat semua bagian yang bisa kamu ubah
+              sendiri: dari tab Isi Surat, isi Track 1–4 (beda foto cover, lirik, durasi &amp;
+              upload lagu MP3 sendiri), 3 Voucher Kencan, Tema Warna &amp; Wrapped, bayar QRIS Rp
+              15.000, sampai QR Love &amp; Kartu Balasan di HP pasangan.
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {['Surat & 4 Track', 'Upload MP3 & Foto', 'Tema, Voucher & Wrapped', 'QRIS & QR Love'].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/85"
+                  >
+                    {item}
+                  </span>
+                )
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <button
+                type="button"
+                onClick={() => onEditTemplate(tpl)}
+                className="focus-brand inline-flex items-center gap-2 rounded-full bg-[#1DB954] px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.08em] text-[#07110A] shadow-brand transition-colors hover:bg-[#1ED760]"
+              >
+                <PenLine size={14} />
+                Langsung Coba di Studio
+              </button>
+              <span className="inline-flex items-center gap-1.5 text-xs text-white/60">
+                <Volume2 size={14} className="text-[#5CEB8B]" />
+                Nyalakan suara video untuk mendengar narasi panduan
+              </span>
+            </div>
+          </div>
+        </motion.div>
       </div>
 
       {/* Live Preview Modal */}

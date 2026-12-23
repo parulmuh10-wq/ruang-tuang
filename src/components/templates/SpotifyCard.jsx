@@ -483,7 +483,9 @@ export default function SpotifyCard({
                 Playing from playlist
               </p>
               <p className="truncate text-xs font-semibold text-white">
-                {extra.albumLabel || `Untuk ${data.recipient || 'Kamu'}`}
+                {extra.albumLabel && extra.albumLabel !== 'Untuk Nadia'
+                  ? extra.albumLabel
+                  : `Untuk ${data.recipient || 'Kamu'}`}
               </p>
             </div>
 

@@ -302,7 +302,22 @@ export default function StudioSection({
   }
 
   const updateField = (key, value) => {
-    onChangeCardData((prev) => ({ ...prev, [key]: value }))
+    onChangeCardData((prev) => {
+      const next = { ...prev, [key]: value }
+      if (prev.extra) {
+        const extraPatch = {}
+        if (key === 'recipient') {
+          extraPatch.albumLabel = value.trim() ? `Untuk ${value.trim()}` : ''
+        }
+        if (key === 'sender') {
+          extraPatch.artistName = value
+        }
+        if (Object.keys(extraPatch).length > 0) {
+          next.extra = { ...prev.extra, ...extraPatch }
+        }
+      }
+      return next
+    })
   }
 
   const updateExtraField = (key, value) => {
