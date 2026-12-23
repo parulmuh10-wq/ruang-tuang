@@ -154,7 +154,7 @@ export default function CatalogSection({ onEditTemplate, onPreviewRecipient }) {
           <div className="lg:col-span-5">
             <div className="mx-auto aspect-[9/16] w-full max-w-[290px] overflow-hidden rounded-3xl border border-[#5CEB8B]/30 bg-black shadow-brand sm:max-w-[310px]">
               <video
-                src="./videos/tutorial-ruang-tuang.mp4"
+                src="./videos/tutorial-ruang-tuang.mp4?v=3"
                 controls
                 playsInline
                 preload="metadata"
