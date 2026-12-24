@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import {
   Sparkles,
@@ -50,12 +50,18 @@ export default function StudioSection({
   onSelectTemplate,
   cardData,
   onChangeCardData,
+  studioTabRequest,
   onResetTemplate,
   onOpenCheckout,
   onOpenCheckStatus,
   onTestRecipient,
 }) {
   const [activeTab, setActiveTab] = useState('pesan')
+  useEffect(() => {
+    if (studioTabRequest?.tab) {
+      setActiveTab(studioTabRequest.tab)
+    }
+  }, [studioTabRequest])
   const [previewDevice, setPreviewDevice] = useState('desktop')
   const [playingTrackId, setPlayingTrackId] = useState(null)
   const [volume, setVolume] = useState(0.55)
@@ -444,27 +450,27 @@ export default function StudioSection({
     'mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65'
 
   return (
-    <section id="studio" className="px-4 py-8 sm:px-6 sm:py-12">
+    <section id="studio" className="border-t border-[#E4ECE5] bg-[#FAF9F5] px-4 py-12 text-[#14261A] sm:px-6 sm:py-16">
       <div className="mx-auto max-w-7xl">
-        {/* Compact Studio Header */}
-        <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        {/* Clean Editorial Studio Header on Ivory Canvas */}
+        <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Editor Kartu
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#14261A] sm:text-3xl">
+              Editor Kartu Ruang Tuang
             </h2>
-            <p className="mt-1 text-sm text-white/60">
-              Ubah teks, foto &amp; lagu MP3 di kiri, lalu cek pratinjau langsung di kanan.
+            <p className="mt-1 text-sm text-[#4D6354]">
+              Ubah teks, foto &amp; upload MP3 di sebelah kiri — hasil langsung tampil di sebelah kanan.
             </p>
           </div>
-          <span className="text-xs font-semibold tabular-nums text-[#1ED760]">
+          <span className="inline-flex w-fit items-center rounded-full border border-[#BFE2C9] bg-[#E6F4EA] px-3.5 py-1.5 text-xs font-bold tabular-nums text-[#156C35]">
             Harga tetap {formatIDR(selectedTemplate.price)} · Bayar QRIS
           </span>
         </div>
 
         {/* Side-by-Side Editor Grid */}
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          {/* Left Panel: Dark Mode Form */}
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212] lg:col-span-5">
+          {/* Left Panel: Obsidian Spotify Studio Card */}
+          <div className="overflow-hidden rounded-3xl border border-black/10 bg-[#121613] text-white shadow-xl lg:col-span-5">
             {/* Template Badge Strip */}
             <div className="flex items-center justify-between gap-2 border-b border-white/10 p-5">
               <div>
@@ -1421,7 +1427,7 @@ export default function StudioSection({
 
           {/* Right Panel: Sticky Live Preview */}
           <div className="lg:sticky lg:top-20 lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
+            <div className="overflow-hidden rounded-3xl border border-black/10 bg-[#121613] text-white shadow-xl">
               {/* Preview Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#161616] px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2">

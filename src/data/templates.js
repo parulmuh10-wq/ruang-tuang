@@ -328,6 +328,57 @@ export const MESSAGE_INSPIRATIONS = {
   ],
 }
 
+export const MOMENT_CARDS = [
+  {
+    id: 'Anniversary',
+    label: 'Anniversary',
+    subtitle: '4 Track · Romantis',
+    image: './images/tpl-anniversary.jpg',
+    eyebrow: 'Happy Anniversary • 2026',
+    introTitle: 'Happy Anniversary',
+  },
+  {
+    id: 'Ulang Tahun',
+    label: 'Ulang Tahun',
+    subtitle: '4 Track · Meriah',
+    image: './images/tpl-birthday.jpg',
+    eyebrow: 'Happy Birthday • 2026',
+    introTitle: 'Selamat Ulang Tahun',
+  },
+  {
+    id: 'Confess',
+    label: 'Confess',
+    subtitle: '4 Track · Jujur',
+    image: './images/tpl-confess.jpg',
+    eyebrow: 'Buat Kamu • 2026',
+    introTitle: 'Ada yang Mau Kusampaikan',
+  },
+  {
+    id: 'Wisuda',
+    label: 'Wisuda',
+    subtitle: '4 Track · Bangga',
+    image: './images/tpl-graduation.jpg',
+    eyebrow: 'Happy Graduation • 2026',
+    introTitle: 'Selamat Wisuda!',
+  },
+  {
+    id: 'Apresiasi',
+    label: 'Apresiasi',
+    subtitle: '4 Track · Hangat',
+    image: './images/tpl-apresiasi.jpg',
+    eyebrow: 'Terima Kasih • 2026',
+    introTitle: 'Untukmu yang Selalu Ada',
+  },
+  {
+    id: 'Lucu / Meme',
+    label: 'Lucu & Santai',
+    subtitle: '4 Track · Serba Bisa',
+    image: './images/hero-envelope.jpg',
+    eyebrow: 'Edisi Spesial • 2026',
+    introTitle: 'Halo Manusia Spesial',
+  },
+]
+
 export const HERO_STATS = [
   { value: '500+', label: 'Ucapan Terkirim', surface: 'white' },
   { value: '98%', label: 'Pasangan Terharu', surface: 'glass' },

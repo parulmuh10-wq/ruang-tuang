@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
+import MomentSection from './components/MomentSection'
 import CatalogSection from './components/CatalogSection'
 import StudioSection from './components/StudioSection'
 import HowItWorksSection from './components/HowItWorksSection'
@@ -9,7 +10,7 @@ import CheckoutModal from './components/CheckoutModal'
 import RecipientView from './components/RecipientView'
 import AdminPanel from './components/AdminPanel'
 import Footer from './components/Footer'
-import { TEMPLATES } from './data/templates'
+import { MESSAGE_INSPIRATIONS, TEMPLATES } from './data/templates'
 import { parseCardFromHash, parseSlugFromHash } from './utils/shareLink'
 import { fetchCardFromCloud } from './utils/supabaseClient'
 import { audioEngine } from './utils/audioEngine'
@@ -42,6 +43,7 @@ export default function App() {
   const [selectedTemplate, setSelectedTemplate] = useState(TEMPLATES[0])
   const [cardData, setCardData] = useState(() => makeCardDataFromTemplate(TEMPLATES[0]))
   const [activeSection, setActiveSection] = useState('beranda')
+  const [studioTabRequest, setStudioTabRequest] = useState(null)
   const [checkoutOpen, setCheckoutOpen] = useState(false)
   const [checkoutTab, setCheckoutTab] = useState('qris')
   const [adminOpen, setAdminOpen] = useState(() => window.location.hash === '#admin')
@@ -112,7 +114,7 @@ export default function App() {
   // Track active navigation section while scrolling store mode
   useEffect(() => {
     if (recipientState) return
-    const sectionIds = ['beranda', 'katalog', 'studio']
+    const sectionIds = ['beranda', 'momen', 'katalog', 'studio']
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -143,9 +145,54 @@ export default function App() {
   }, [])
 
   const handleLoadTemplateInStudio = useCallback(
-    (tpl) => {
+    (tpl, preferredTab = 'pesan') => {
       setSelectedTemplate(tpl)
       setCardData(makeCardDataFromTemplate(tpl))
+      if (preferredTab) {
+        setStudioTabRequest({ tab: preferredTab, ts: Date.now() })
+      }
+      scrollToSection('studio')
+    },
+    [scrollToSection]
+  )
+
+  const handleSelectMomentPreset = useCallback(
+    (moment) => {
+      const tpl = TEMPLATES[0]
+      const base = makeCardDataFromTemplate(tpl)
+      const insp = MESSAGE_INSPIRATIONS[moment.id]?.[0]
+      const nextTracks = Array.isArray(base.extra?.tracks)
+        ? base.extra.tracks.map((tr, idx) =>
+            idx === 0
+              ? {
+                  ...tr,
+                  title: insp?.title || tr.title,
+                  cover: moment.image || tr.cover,
+                  lyrics: insp?.message || tr.lyrics,
+                }
+              : tr
+          )
+        : undefined
+      setSelectedTemplate(tpl)
+      setCardData({
+        ...base,
+        photoUrl: moment.image || base.photoUrl,
+        ...(insp
+          ? {
+              title: insp.title,
+              coverNote: insp.coverNote,
+              message: insp.message,
+              closingQuote: insp.closingQuote,
+            }
+          : {}),
+        extra: {
+          ...(base.extra || {}),
+          introEyebrow: moment.eyebrow || base.extra?.introEyebrow,
+          introTitle: moment.introTitle || base.extra?.introTitle,
+          ...(nextTracks ? { tracks: nextTracks } : {}),
+        },
+      })
+      setStudioTabRequest({ tab: 'pesan', ts: Date.now() })
       scrollToSection('studio')
     },
     [scrollToSection]
@@ -196,7 +243,7 @@ export default function App() {
           onExit={handleExitRecipient}
         />
       ) : (
-        <div className="min-h-screen bg-[#0A0A0A] text-white">
+        <div className="min-h-screen bg-[#FAF9F5] text-[#14261A]">
           {cloudError && (
             <div className="fixed inset-x-4 top-20 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-red-400/40 bg-[#1B1211] px-4 py-3 text-xs text-red-200 shadow-glass">
               <span>{cloudError}</span>
@@ -221,15 +268,21 @@ export default function App() {
           <main>
             <HeroSection
               featuredTemplate={TEMPLATES[0]}
-              onOpenStudio={handleLoadTemplateInStudio}
-              onNavigateCatalog={() => scrollToSection('katalog')}
+              onOpenStudio={(tpl) => handleLoadTemplateInStudio(tpl, 'pesan')}
+              onNavigateCatalog={() => scrollToSection('tutorial')}
               onPreviewFeatured={(tpl) =>
                 handleOpenRecipientPreview(makeCardDataFromTemplate(tpl), tpl, false)
               }
             />
 
+            <MomentSection onSelectMoment={handleSelectMomentPreset} />
+
             <CatalogSection
-              onEditTemplate={handleLoadTemplateInStudio}
+              onEditTemplate={(tpl, tab) => handleLoadTemplateInStudio(tpl, tab || 'pesan')}
+              onOpenCheckStatus={() => {
+                setCheckoutTab('check')
+                setCheckoutOpen(true)
+              }}
               onPreviewRecipient={(tpl) =>
                 handleOpenRecipientPreview(makeCardDataFromTemplate(tpl), tpl, false)
               }
@@ -240,6 +293,7 @@ export default function App() {
               onSelectTemplate={handleSelectTemplateKeepOrReset}
               cardData={cardData}
               onChangeCardData={setCardData}
+              studioTabRequest={studioTabRequest}
               onResetTemplate={() => setCardData(makeCardDataFromTemplate(selectedTemplate))}
               onOpenCheckout={() => {
                 setCheckoutTab('qris')

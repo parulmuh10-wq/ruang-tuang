@@ -81,6 +81,12 @@ body {
       #0f1511;
   }
 
+  .pawzo-hero-gradient {
+    background:
+      radial-gradient(52% 68% at 76% 52%, rgba(74, 168, 102, 0.42) 0%, rgba(45, 110, 66, 0.16) 46%, rgba(18, 43, 27, 0) 76%),
+      linear-gradient(125deg, #12291A 0%, #193A25 46%, #245736 100%);
+  }
+
   .focus-brand:focus-visible,
   .focus-ember:focus-visible {
     outline: 2px solid #5ceb8b;
