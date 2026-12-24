@@ -18,7 +18,6 @@ import {
   AlertCircle,
   Loader2,
 } from 'lucide-react'
-import SectionBadge from './ui/SectionBadge'
 import PillButton from './ui/PillButton'
 import CardRenderer from './CardRenderer'
 import {
@@ -445,29 +444,27 @@ export default function StudioSection({
     'mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65'
 
   return (
-    <section id="studio" className="px-4 py-16 sm:px-6 lg:py-24">
+    <section id="studio" className="px-4 py-8 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-7xl">
-        {/* Header */}
-        <div className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div className="space-y-4">
-            <SectionBadge label="RUANG TUANG STUDIO" />
-            <h2 className="font-display text-3xl font-bold uppercase leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl">
-              Rangkai ucapan &amp; lagu{' '}
-              <span className="font-editorial italic font-semibold lowercase text-[#5CEB8B]">
-                versimu sendiri
-              </span>
+        {/* Compact Studio Header */}
+        <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Editor Kartu
             </h2>
+            <p className="mt-1 text-sm text-white/60">
+              Ubah teks, foto &amp; lagu MP3 di kiri, lalu cek pratinjau langsung di kanan.
+            </p>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-white/70 sm:text-[15px]">
-            Setiap perubahan langsung tampil secara real-time di kanvas pratinjau. Uji dengarkan
-            musik latarnya, unggah foto kenangan, lalu buat link khusus untuk orang tersayang.
-          </p>
+          <span className="text-xs font-semibold tabular-nums text-[#1ED760]">
+            Harga tetap {formatIDR(selectedTemplate.price)} · Bayar QRIS
+          </span>
         </div>
 
         {/* Side-by-Side Editor Grid */}
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Left Panel: Dark Mode Form */}
-          <div className="overflow-hidden rounded-3xl border border-white/14 bg-[#111111] lg:col-span-5">
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212] lg:col-span-5">
             {/* Template Badge Strip */}
             <div className="flex items-center justify-between gap-2 border-b border-white/10 p-5">
               <div>
@@ -1423,10 +1420,10 @@ export default function StudioSection({
           </div>
 
           {/* Right Panel: Sticky Live Preview */}
-          <div className="lg:sticky lg:top-24 lg:col-span-7">
-            <div className="overflow-hidden rounded-3xl border border-white/14 bg-[#111111]">
+          <div className="lg:sticky lg:top-20 lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
               {/* Preview Toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#171412] px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#161616] px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#1ED760] shadow-[0_0_8px_#1ED760]" />
                   <span className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/80">
@@ -1495,7 +1492,7 @@ export default function StudioSection({
               </div>
 
               {/* Primary CTA Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-[#171412] px-5 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-[#161616] px-5 py-4">
                 <div className="min-w-0">
                   <p className="font-display text-xs font-semibold uppercase tracking-[0.1em] text-white/60">
                     Siap dibagikan ke {cardData.recipient || 'pasanganmu'}?

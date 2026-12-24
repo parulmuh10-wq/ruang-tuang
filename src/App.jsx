@@ -209,7 +209,14 @@ export default function App() {
               </button>
             </div>
           )}
-          <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
+          <Navbar
+            activeSection={activeSection}
+            onNavigate={scrollToSection}
+            onOpenCheckStatus={() => {
+              setCheckoutTab('check')
+              setCheckoutOpen(true)
+            }}
+          />
 
           <main>
             <HeroSection
@@ -252,6 +259,10 @@ export default function App() {
 
           <Footer
             onNavigate={scrollToSection}
+            onOpenCheckStatus={() => {
+              setCheckoutTab('check')
+              setCheckoutOpen(true)
+            }}
             onOpenAdmin={() => {
               audioEngine.stop()
               window.location.hash = '#admin'

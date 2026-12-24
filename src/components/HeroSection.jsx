@@ -1,118 +1,60 @@
 import React from 'react'
-import { motion } from 'framer-motion'
-import { ArrowDownRight } from 'lucide-react'
-import PillButton from './ui/PillButton'
-import SectionBadge from './ui/SectionBadge'
-import { HERO_STATS } from '../data/templates'
+import { ArrowRight, Eye } from 'lucide-react'
 
-const ease = [0.22, 1, 0.36, 1]
-
-export default function HeroSection({ featuredTemplate, onOpenStudio, onNavigateCatalog }) {
+export default function HeroSection({
+  featuredTemplate,
+  onOpenStudio,
+  onNavigateCatalog,
+  onPreviewFeatured,
+}) {
   return (
     <section
       id="beranda"
-      className="px-3 pt-20 pb-6 sm:px-6 sm:pt-24 lg:pb-10"
+      className="border-b border-white/10 px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-12"
     >
-      <div className="brand-glow-hero relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/12 px-6 py-12 sm:rounded-[2.25rem] sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-        {/* Subtle emerald ambient glows */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-28 h-[420px] w-[420px] rounded-full bg-[#1DB954]/28 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-10 h-[320px] w-[320px] rounded-full bg-[#0E6A31]/30 blur-[110px]"
-        />
+      <div className="mx-auto max-w-3xl text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1 text-xs font-medium text-white/80">
+          <span className="size-1.5 rounded-full bg-[#1DB954]" />
+          Kartu Ucapan Spotify · Rp 15.000
+        </span>
 
-        <div className="relative z-10 flex flex-col items-start justify-between gap-12 lg:flex-row lg:items-end">
-          {/* Main Headline Block */}
-          <div className="max-w-3xl space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease }}
-            >
-              <SectionBadge label="RUANG TUANG STUDIO" />
-            </motion.div>
+        <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-balance text-white sm:text-5xl">
+          Buat playlist ucapan Spotify versimu sendiri.
+        </h1>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.06, ease }}
-              className="font-display text-balance text-[2.4rem] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.6rem]"
-            >
-              Kami merangkai momen yang{' '}
-              <span className="font-editorial italic font-semibold tracking-[-0.01em] text-[#5CEB8B] lowercase sm:text-[1.08em]">
-                abadi selamanya
-              </span>
-            </motion.h1>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-pretty text-white/65 sm:text-base">
+          Edit 4 track cerita, ganti foto, tambah voucher kencan, dan upload lagu MP3 favoritmu —
+          lalu bagikan lewat Link Pendek atau QR Love.
+        </p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.14, ease }}
-              className="max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base"
-            >
-              Platform kartu ucapan digital interaktif bergaya Spotify lengkap dengan 4 track
-              pesan, lirik tersinkronisasi, voucher kencan, dan rangkuman Wrapped. Cukup Rp 15.000
-              via QRIS — bagikan lewat link pendek &amp; QR Code berbentuk Love.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease }}
-              className="flex flex-wrap items-center gap-3 pt-1"
-            >
-              <PillButton variant="brand" size="lg" onClick={() => onOpenStudio(featuredTemplate)}>
-                Buat Ucapan Sekarang
-              </PillButton>
-              <PillButton
-                variant="glass"
-                size="lg"
-                icon={ArrowDownRight}
-                onClick={onNavigateCatalog}
-              >
-                Lihat Katalog
-              </PillButton>
-            </motion.div>
-          </div>
-
-          {/* Stat Bento Pair (White + Glass) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.26, ease }}
-            className="grid w-full max-w-md grid-cols-2 gap-3.5 sm:gap-4 lg:w-[340px] lg:shrink-0"
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => onOpenStudio(featuredTemplate)}
+            className="focus-brand inline-flex items-center gap-2 rounded-full bg-[#1DB954] px-6 py-2.5 text-sm font-bold text-[#07110A] transition-colors hover:bg-[#1ED760]"
           >
-            {HERO_STATS.map((stat) =>
-              stat.surface === 'white' ? (
-                <div
-                  key={stat.label}
-                  className="rounded-3xl bg-white p-5 text-[#07110A] shadow-glass"
-                >
-                  <p className="font-display text-3xl font-bold tracking-[-0.03em] tabular-nums sm:text-4xl">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1.5 text-xs font-medium text-[#3F4A42] sm:text-[13px]">
-                    {stat.label}
-                  </p>
-                </div>
-              ) : (
-                <div
-                  key={stat.label}
-                  className="glass-panel rounded-3xl p-5 text-white"
-                >
-                  <p className="font-display text-3xl font-bold tracking-[-0.03em] tabular-nums text-[#5CEB8B] sm:text-4xl">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1.5 text-xs font-medium text-white/75 sm:text-[13px]">
-                    {stat.label}
-                  </p>
-                </div>
-              )
-            )}
-          </motion.div>
+            Mulai Edit di Studio
+            <ArrowRight size={15} />
+          </button>
+
+          {onPreviewFeatured && (
+            <button
+              type="button"
+              onClick={() => onPreviewFeatured(featuredTemplate)}
+              className="focus-brand inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              <Eye size={15} />
+              Preview Contoh
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onNavigateCatalog}
+            className="focus-brand px-3 py-2 text-sm font-medium text-white/65 transition-colors hover:text-[#5CEB8B]"
+          >
+            Lihat Tutorial
+          </button>
         </div>
       </div>
     </section>

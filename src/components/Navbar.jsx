@@ -1,15 +1,13 @@
 import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-import PillButton from './ui/PillButton'
 
 const NAV_ITEMS = [
   { id: 'beranda', label: 'Beranda' },
-  { id: 'katalog', label: 'Katalog' },
+  { id: 'katalog', label: 'Tutorial' },
   { id: 'studio', label: 'Studio' },
 ]
 
-export function BrandMark({ size = 28 }) {
+export function BrandMark({ size = 26 }) {
   return (
     <svg
       width={size}
@@ -19,7 +17,7 @@ export function BrandMark({ size = 28 }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect width="32" height="32" rx="10" fill="#1DB954" />
+      <rect width="32" height="32" rx="9" fill="#1DB954" />
       <path
         d="M8 11.5L16 17.5L24 11.5"
         stroke="#0A0A0A"
@@ -40,7 +38,7 @@ export function BrandMark({ size = 28 }) {
   )
 }
 
-export default function Navbar({ activeSection, onNavigate }) {
+export default function Navbar({ activeSection, onNavigate, onOpenCheckStatus }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const handleLink = (id) => {
@@ -49,26 +47,71 @@ export default function Navbar({ activeSection, onNavigate }) {
   }
 
   return (
-    <header className="fixed inset-x-0 top-4 z-40 px-4 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <nav
-          aria-label="Navigasi utama"
-          className="glass-nav flex items-center justify-between gap-3 rounded-full py-2 pl-3 pr-2 shadow-glass"
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0A]/90 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:h-16 sm:px-6">
+        <button
+          type="button"
+          onClick={() => handleLink('beranda')}
+          className="focus-brand flex items-center gap-2.5 rounded-lg py-1 text-left"
         >
-          {/* Logo */}
+          <BrandMark size={26} />
+          <span className="font-display text-sm font-bold tracking-tight text-white sm:text-base">
+            Ruang <span className="text-[#1ED760]">Tuang</span>
+          </span>
+        </button>
+
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-6 md:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleLink(item.id)}
+                className={`focus-brand rounded-md px-1 py-1 text-sm font-medium transition-colors ${
+                  isActive ? 'text-[#1ED760]' : 'text-white/65 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </button>
+            )
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          {onOpenCheckStatus && (
+            <button
+              type="button"
+              onClick={onOpenCheckStatus}
+              className="focus-brand hidden rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:inline-flex"
+            >
+              Cek Pesanan
+            </button>
+          )}
+
           <button
             type="button"
-            onClick={() => handleLink('beranda')}
-            className="focus-ember flex items-center gap-2.5 rounded-full pr-2 text-left"
+            onClick={() => handleLink('studio')}
+            className="focus-brand hidden rounded-full bg-[#1DB954] px-4 py-1.5 text-xs font-bold text-[#07110A] transition-colors hover:bg-[#1ED760] sm:inline-flex"
           >
-            <BrandMark size={30} />
-            <span className="font-display text-sm font-bold tracking-[0.04em] text-white sm:text-[15px]">
-              RUANG <span className="text-[#5CEB8B]">TUANG</span>
-            </span>
+            Buat Kartu
           </button>
 
-          {/* Desktop Center Pill Links */}
-          <div className="hidden items-center gap-1 rounded-full bg-white/[0.06] p-1 md:flex">
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-expanded={mobileOpen}
+            className="focus-brand flex size-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white md:hidden"
+          >
+            {mobileOpen ? <X size={17} /> : <Menu size={17} />}
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div className="border-t border-white/10 bg-[#111111] px-4 py-3 md:hidden">
+          <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id
               return (
@@ -76,88 +119,38 @@ export default function Navbar({ activeSection, onNavigate }) {
                   key={item.id}
                   type="button"
                   onClick={() => handleLink(item.id)}
-                  className={`focus-ember relative rounded-full px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
-                    isActive ? 'text-[#0A0A0A]' : 'text-white/75 hover:text-white'
+                  className={`focus-brand rounded-lg px-3 py-2.5 text-left text-sm font-medium ${
+                    isActive ? 'bg-white/10 text-[#1ED760]' : 'text-white/80 hover:bg-white/5'
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavPill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-white"
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
+                  {item.label}
                 </button>
               )
             })}
+            <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-3">
+              {onOpenCheckStatus && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false)
+                    onOpenCheckStatus()
+                  }}
+                  className="focus-brand w-full rounded-full border border-white/15 py-2.5 text-xs font-semibold text-white"
+                >
+                  Cek Status Pesanan
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => handleLink('studio')}
+                className="focus-brand w-full rounded-full bg-[#1DB954] py-2.5 text-xs font-bold text-[#07110A]"
+              >
+                Buat Kartu Sekarang
+              </button>
+            </div>
           </div>
-
-          {/* Right Action */}
-          <div className="flex items-center gap-2">
-            <PillButton
-              variant="ember"
-              size="sm"
-              onClick={() => handleLink('studio')}
-              className="hidden sm:inline-flex"
-            >
-              Buat Sekarang
-            </PillButton>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
-              aria-expanded={mobileOpen}
-              className="focus-ember flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white md:hidden"
-            >
-              {mobileOpen ? <X size={17} /> : <Menu size={17} />}
-            </button>
-          </div>
-        </nav>
-
-        {/* Mobile Drawer Pill */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="glass-nav mt-2.5 overflow-hidden rounded-3xl p-3 shadow-glass md:hidden"
-            >
-              <div className="flex flex-col gap-1">
-                {NAV_ITEMS.map((item) => {
-                  const isActive = activeSection === item.id
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleLink(item.id)}
-                      className={`focus-ember flex items-center justify-between rounded-2xl px-4 py-3 text-left font-display text-sm font-semibold uppercase tracking-[0.06em] transition-colors ${
-                        isActive
-                          ? 'bg-white text-[#0A0A0A]'
-                          : 'text-white/80 hover:bg-white/10 hover:text-white'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  )
-                })}
-                <div className="mt-2 pt-2 border-t border-white/10">
-                  <PillButton
-                    variant="ember"
-                    onClick={() => handleLink('studio')}
-                    className="w-full"
-                  >
-                    Buat Ucapan Sekarang
-                  </PillButton>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+        </div>
+      )}
     </header>
   )
 }
