@@ -4,18 +4,18 @@ import { Plus, Minus } from 'lucide-react'
 const SIMPLE_STEPS = [
   {
     step: '01',
-    title: 'Edit di Studio',
-    desc: 'Ubah nama, 4 track ucapan, foto cover, voucher kencan, dan upload lagu MP3 pilihanmu.',
+    title: 'Pilih Kategori & Gaya',
+    desc: 'Pilih momenmu (Anniversary, Wedding, Ultah, Wisuda, dll) lalu tentukan gaya kartu favorit.',
   },
   {
     step: '02',
-    title: 'Bayar QRIS Rp 15.000',
-    desc: 'Scan QRIS, unggah bukti bayar, lalu kirim konfirmasi singkat ke WhatsApp admin.',
+    title: 'Edit & Bayar QRIS Rp 15.000',
+    desc: 'Isi ucapan, ganti foto & upload MP3 di Studio, lalu bayar praktis via QRIS & konfirmasi WA.',
   },
   {
     step: '03',
     title: 'Kirim Link & QR Love',
-    desc: 'Setelah dikonfirmasi, ambil Link Pendek atau QR Code bentuk Love di menu Cek Pesanan.',
+    desc: 'Setelah dikonfirmasi admin, ambil Link Pendek atau QR Code bentuk Love di Cek Pesanan.',
   },
 ]
 
@@ -25,12 +25,12 @@ const SIMPLE_FAQS = [
     a: 'Tidak perlu. Kartu ucapan terbuka langsung di browser HP maupun laptop dalam mode layar penuh.',
   },
   {
-    q: 'Bagaimana cara memakai lagu sendiri?',
-    a: 'Cukup unggah file MP3/M4A/WAV/OGG langsung di editor (per track atau terapkan ke semua track) agar ikut berputar di HP penerima.',
+    q: 'Bagaimana cara mengganti kategori & gaya desain kartu?',
+    a: 'Pilih kategori acaramu dulu (seperti Anniversary atau Wedding), lalu klik gaya desain yang diinginkan — Gaya Spotify, Surat & Undangan Elegan, atau Scrapbook Polaroid.',
   },
   {
-    q: 'Kapan Link Pendek dan QR Love aktif?',
-    a: 'Langsung aktif setelah admin mengonfirmasi pembayaranmu. Kamu bisa mengambilnya lewat menu Cek Pesanan.',
+    q: 'Bagaimana cara memakai lagu sendiri?',
+    a: 'Cukup unggah file MP3/M4A/WAV/OGG langsung di editor Studio agar otomatis ikut berputar saat penerima membuka kartu.',
   },
 ]
 

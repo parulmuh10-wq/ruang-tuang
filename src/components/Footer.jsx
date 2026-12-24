@@ -5,11 +5,10 @@ export default function Footer({ onNavigate, onOpenCheckStatus, onOpenAdmin }) {
   return (
     <footer className="bg-[#14301E] px-4 py-8 text-white sm:px-6">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-3">
-          <BrandMark size={24} />
+        <div className="flex flex-wrap items-center gap-3.5">
+          <BrandMark />
           <div className="text-xs text-white/75">
-            <span className="font-bold text-white">Ruang Tuang</span> · © 2026 · QRIS THE
-            PHATURAS Rp 15.000
+            © 2026 Ruang Tuang · QRIS THE PHATURAS Rp 15.000
           </div>
         </div>
 
@@ -26,14 +25,14 @@ export default function Footer({ onNavigate, onOpenCheckStatus, onOpenAdmin }) {
             onClick={() => onNavigate('momen')}
             className="focus-brand transition-colors hover:text-white"
           >
-            Momen
+            Kategori
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('tutorial')}
+            onClick={() => onNavigate('katalog')}
             className="focus-brand transition-colors hover:text-white"
           >
-            Tutorial
+            Gaya Kartu
           </button>
           <button
             type="button"

@@ -2,40 +2,19 @@ import React, { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { id: 'momen', label: 'Momen' },
-  { id: 'katalog', label: 'Paket' },
+  { id: 'momen', label: 'Kategori' },
+  { id: 'katalog', label: 'Gaya Kartu' },
   { id: 'tutorial', label: 'Tutorial' },
   { id: 'studio', label: 'Studio' },
 ]
 
-export function BrandMark({ size = 26 }) {
+export function BrandMark() {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect width="32" height="32" rx="9" fill="#5CEB8B" />
-      <path
-        d="M8 11.5L16 17.5L24 11.5"
-        stroke="#0A2213"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <rect
-        x="8"
-        y="10.5"
-        width="16"
-        height="11.5"
-        rx="2.6"
-        stroke="#0A2213"
-        strokeWidth="2.2"
-      />
-    </svg>
+    <img
+      src="./images/ruang-tuang-logo-clean.png"
+      alt="Ruang Tuang"
+      className="h-7 w-auto object-contain sm:h-8"
+    />
   )
 }
 
@@ -54,12 +33,9 @@ export default function Navbar({ activeSection, onNavigate, onOpenCheckStatus })
           <button
             type="button"
             onClick={() => handleLink('beranda')}
-            className="focus-brand flex items-center gap-2.5 rounded-lg py-1 text-left"
+            className="focus-brand flex items-center rounded-lg py-1 text-left"
           >
-            <BrandMark size={26} />
-            <span className="font-display text-sm font-extrabold tracking-[0.04em] text-white sm:text-base">
-              RUANG <span className="text-[#5CEB8B]">TUANG</span>
-            </span>
+            <BrandMark />
           </button>
 
           <nav aria-label="Navigasi utama" className="hidden items-center gap-5 md:flex">

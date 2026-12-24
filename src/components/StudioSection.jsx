@@ -46,8 +46,10 @@ const EDITOR_TABS = [
 ]
 
 export default function StudioSection({
+  activeCategory,
   selectedTemplate,
   onSelectTemplate,
+  onSwitchStyle,
   cardData,
   onChangeCardData,
   studioTabRequest,
@@ -343,7 +345,9 @@ export default function StudioSection({
 
   const handleGenerateInspiration = () => {
     const categoryPool =
-      MESSAGE_INSPIRATIONS[selectedTemplate.category] || MESSAGE_INSPIRATIONS.Anniversary
+      MESSAGE_INSPIRATIONS[activeCategory?.id] ||
+      MESSAGE_INSPIRATIONS[selectedTemplate.category] ||
+      MESSAGE_INSPIRATIONS.Anniversary
     const chosen = categoryPool[inspirationIdx % categoryPool.length]
     setInspirationIdx((i) => i + 1)
     onChangeCardData((prev) => ({
@@ -471,20 +475,41 @@ export default function StudioSection({
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Left Panel: Obsidian Spotify Studio Card */}
           <div className="overflow-hidden rounded-3xl border border-black/10 bg-[#121613] text-white shadow-xl lg:col-span-5">
-            {/* Template Badge Strip */}
-            <div className="flex items-center justify-between gap-2 border-b border-white/10 p-5">
-              <div>
-                <p className="font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-white/50">
-                  Template Aktif
-                </p>
-                <p className="mt-0.5 font-display text-base font-bold text-white">
-                  {selectedTemplate.name} —{' '}
-                  <span className="text-[#1ED760]">Spotify 3-Tab</span>
-                </p>
+            {/* Template & Quick Style Switcher Strip */}
+            <div className="space-y-3 border-b border-white/10 p-5">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <p className="font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-white/50">
+                    Kategori {activeCategory?.label || 'Umum'}
+                  </p>
+                  <p className="mt-0.5 font-display text-base font-bold text-white">
+                    {selectedTemplate.name}
+                  </p>
+                </div>
+                <span className="rounded-full bg-[#1DB954]/20 px-3 py-1 font-display text-[11px] font-bold text-[#6EE294] tabular-nums">
+                  {formatIDR(selectedTemplate.price)}
+                </span>
               </div>
-              <span className="rounded-full bg-[#1DB954]/20 px-3 py-1 font-display text-[11px] font-bold text-[#6EE294] tabular-nums">
-                {formatIDR(selectedTemplate.price)}
-              </span>
+
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ganti gaya kartu">
+                {TEMPLATES.map((tpl) => {
+                  const isCurrent = tpl.id === selectedTemplate.id
+                  return (
+                    <button
+                      key={tpl.id}
+                      type="button"
+                      onClick={() => (onSwitchStyle ? onSwitchStyle(tpl) : onSelectTemplate?.(tpl))}
+                      className={`focus-brand rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
+                        isCurrent
+                          ? 'bg-[#1DB954] text-[#07110A]'
+                          : 'border border-white/15 bg-white/5 text-white/75 hover:bg-white/10 hover:text-white'
+                      }`}
+                    >
+                      {tpl.shortName || tpl.name}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
 
             {/* Editor Tabs */}
@@ -1365,19 +1390,24 @@ export default function StudioSection({
                       </p>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={handleApplyMusicToAllTracks}
-                        className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-[#1DB954]/50 bg-[#1DB954]/15 px-3.5 py-2 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-[#6EE294] hover:bg-[#1DB954] hover:text-[#0A0A0A]"
-                      >
-                        <Music2 size={12} />
-                        Terapkan ke Semua Track
-                      </button>
-                      {applyAllMsg && (
-                        <span className="text-[11px] font-medium text-[#6EE294]">{applyAllMsg}</span>
-                      )}
-                    </div>
+                    {selectedTemplate.layout === 'spotify' && (
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={handleApplyMusicToAllTracks}
+                          className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-[#1DB954]/50 bg-[#1DB954]/15 px-3.5 py-2 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-[#6EE294] hover:bg-[#1DB954] hover:text-[#0A0A0A]"
+                        >
+                          <Music2 size={12} />
+                          Terapkan ke Semua Track
+                        </button>
+                      </div>
+                    )}
+
+                    {applyAllMsg && (
+                      <p className="mt-3 rounded-xl border border-[#1DB954]/30 bg-[#1DB954]/10 px-3 py-2 text-[11px] font-medium text-[#6EE294]">
+                        {applyAllMsg}
+                      </p>
+                    )}
 
                     {audioError && (
                       <p className="mt-3 flex items-start gap-2 rounded-2xl border border-red-400/35 bg-red-500/10 p-3 text-xs text-red-200">

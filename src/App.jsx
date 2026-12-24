@@ -10,7 +10,11 @@ import CheckoutModal from './components/CheckoutModal'
 import RecipientView from './components/RecipientView'
 import AdminPanel from './components/AdminPanel'
 import Footer from './components/Footer'
-import { MESSAGE_INSPIRATIONS, TEMPLATES } from './data/templates'
+import {
+  MOMENT_CARDS,
+  TEMPLATES,
+  buildCardDataForCategoryAndStyle,
+} from './data/templates'
 import { parseCardFromHash, parseSlugFromHash } from './utils/shareLink'
 import { fetchCardFromCloud } from './utils/supabaseClient'
 import { audioEngine } from './utils/audioEngine'
@@ -40,6 +44,7 @@ function makeCardDataFromTemplate(tpl) {
 }
 
 export default function App() {
+  const [activeCategoryId, setActiveCategoryId] = useState(MOMENT_CARDS[0].id)
   const [selectedTemplate, setSelectedTemplate] = useState(TEMPLATES[0])
   const [cardData, setCardData] = useState(() => makeCardDataFromTemplate(TEMPLATES[0]))
   const [activeSection, setActiveSection] = useState('beranda')
@@ -144,59 +149,47 @@ export default function App() {
     }
   }, [])
 
-  const handleLoadTemplateInStudio = useCallback(
-    (tpl, preferredTab = 'pesan') => {
-      setSelectedTemplate(tpl)
-      setCardData(makeCardDataFromTemplate(tpl))
-      if (preferredTab) {
-        setStudioTabRequest({ tab: preferredTab, ts: Date.now() })
+  const activeCategory =
+    MOMENT_CARDS.find((c) => c.id === activeCategoryId) || MOMENT_CARDS[0]
+
+  const handleSelectCategory = useCallback(
+    (categoryCard, scrollDown = true) => {
+      setActiveCategoryId(categoryCard.id)
+      if (scrollDown) {
+        scrollToSection('katalog')
       }
+    },
+    [scrollToSection]
+  )
+
+  const handleUseCategoryAndStyle = useCallback(
+    (categoryCard, tpl, preferredTab = 'pesan') => {
+      audioEngine.stop()
+      setActiveCategoryId(categoryCard.id)
+      setSelectedTemplate(tpl)
+      setCardData(buildCardDataForCategoryAndStyle(categoryCard, tpl))
+      setStudioTabRequest({ tab: preferredTab, ts: Date.now() })
       scrollToSection('studio')
     },
     [scrollToSection]
   )
 
-  const handleSelectMomentPreset = useCallback(
-    (moment) => {
-      const tpl = TEMPLATES[0]
-      const base = makeCardDataFromTemplate(tpl)
-      const insp = MESSAGE_INSPIRATIONS[moment.id]?.[0]
-      const nextTracks = Array.isArray(base.extra?.tracks)
-        ? base.extra.tracks.map((tr, idx) =>
-            idx === 0
-              ? {
-                  ...tr,
-                  title: insp?.title || tr.title,
-                  cover: moment.image || tr.cover,
-                  lyrics: insp?.message || tr.lyrics,
-                }
-              : tr
-          )
-        : undefined
-      setSelectedTemplate(tpl)
-      setCardData({
-        ...base,
-        photoUrl: moment.image || base.photoUrl,
-        ...(insp
-          ? {
-              title: insp.title,
-              coverNote: insp.coverNote,
-              message: insp.message,
-              closingQuote: insp.closingQuote,
-            }
-          : {}),
-        extra: {
-          ...(base.extra || {}),
-          introEyebrow: moment.eyebrow || base.extra?.introEyebrow,
-          introTitle: moment.introTitle || base.extra?.introTitle,
-          ...(nextTracks ? { tracks: nextTracks } : {}),
-        },
-      })
-      setStudioTabRequest({ tab: 'pesan', ts: Date.now() })
-      scrollToSection('studio')
-    },
-    [scrollToSection]
-  )
+  const handleSwitchStyleInStudio = useCallback((tpl) => {
+    audioEngine.stop()
+    setSelectedTemplate(tpl)
+    setCardData((prev) => ({
+      ...prev,
+      templateId: tpl.id,
+      themeId:
+        tpl.layout === 'editorial'
+          ? prev.themeId === 'spotify-dark'
+            ? 'obsidian-gold'
+            : prev.themeId
+          : tpl.layout === 'scrapbook'
+            ? 'ivory-paper'
+            : 'spotify-dark',
+    }))
+  }, [])
 
   const handleSelectTemplateKeepOrReset = useCallback((tpl) => {
     audioEngine.stop()
@@ -267,34 +260,38 @@ export default function App() {
 
           <main>
             <HeroSection
-              featuredTemplate={TEMPLATES[0]}
-              onOpenStudio={(tpl) => handleLoadTemplateInStudio(tpl, 'pesan')}
-              onNavigateCatalog={() => scrollToSection('tutorial')}
-              onPreviewFeatured={(tpl) =>
-                handleOpenRecipientPreview(makeCardDataFromTemplate(tpl), tpl, false)
-              }
+              onExploreCategories={() => scrollToSection('momen')}
+              onOpenStudio={() => scrollToSection('studio')}
+              onNavigateTutorial={() => scrollToSection('tutorial')}
             />
 
-            <MomentSection onSelectMoment={handleSelectMomentPreset} />
+            <MomentSection
+              activeCategoryId={activeCategory.id}
+              onSelectCategory={(cat) => handleSelectCategory(cat, true)}
+            />
 
             <CatalogSection
-              onEditTemplate={(tpl, tab) => handleLoadTemplateInStudio(tpl, tab || 'pesan')}
+              activeCategoryId={activeCategory.id}
+              onSelectCategory={handleSelectCategory}
+              onUseCategoryAndStyle={handleUseCategoryAndStyle}
               onOpenCheckStatus={() => {
                 setCheckoutTab('check')
                 setCheckoutOpen(true)
               }}
-              onPreviewRecipient={(tpl) =>
-                handleOpenRecipientPreview(makeCardDataFromTemplate(tpl), tpl, false)
-              }
+              onPreviewRecipient={(data, tpl) => handleOpenRecipientPreview(data, tpl, false)}
             />
 
             <StudioSection
+              activeCategory={activeCategory}
               selectedTemplate={selectedTemplate}
               onSelectTemplate={handleSelectTemplateKeepOrReset}
+              onSwitchStyle={handleSwitchStyleInStudio}
               cardData={cardData}
               onChangeCardData={setCardData}
               studioTabRequest={studioTabRequest}
-              onResetTemplate={() => setCardData(makeCardDataFromTemplate(selectedTemplate))}
+              onResetTemplate={() =>
+                setCardData(buildCardDataForCategoryAndStyle(activeCategory, selectedTemplate))
+              }
               onOpenCheckout={() => {
                 setCheckoutTab('qris')
                 setCheckoutOpen(true)

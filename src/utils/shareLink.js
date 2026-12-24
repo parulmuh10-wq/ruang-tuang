@@ -161,7 +161,7 @@ export function parseCardFromHash() {
     }
 
     return {
-      templateId: p.tp || 'our-story-amber',
+      templateId: p.tp || 'our-soundtrack-spotify',
       sender: p.s || 'Seseorang',
       recipient: p.r || 'Kamu',
       title: p.t || 'Sebuah Ucapan Spesial',

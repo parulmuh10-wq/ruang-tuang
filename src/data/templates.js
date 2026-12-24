@@ -3,7 +3,7 @@ export const WHATSAPP_ADMIN_NUMBER = '6283172383537'
 export const PROMO_DEMO_CODE = 'RUANGTUANG'
 export const PROMO_DEMO_DISCOUNT = 10000
 
-export const CATEGORIES = ['Semua', 'Anniversary']
+export const CATEGORIES = ['Anniversary', 'Wedding', 'Ulang Tahun', 'Wisuda', 'Confess', 'Apresiasi']
 
 export const MOOD_THEMES = [
   {
@@ -119,13 +119,15 @@ export const MUSIC_TRACKS = [
 export const TEMPLATES = [
   {
     id: 'our-soundtrack-spotify',
-    name: 'Our Soundtrack',
-    category: 'Anniversary',
+    name: 'Gaya Spotify (Our Soundtrack)',
+    shortName: 'Gaya Spotify',
+    category: 'Semua Momen',
     surface: 'dark',
     layout: 'spotify',
     price: 15000,
-    tag: 'Baru · 3-Tab App',
-    summary: 'Pengalaman penuh ala aplikasi Spotify: 3 tab (Diputar, Playlist 4 track + Voucher Kencan, dan Wrapped otomatis) dengan tema warna dinamis tiap track.',
+    tag: 'Terpopuler · 3-Tab Musik',
+    summary:
+      'Pemutar musik 3-tab ala Spotify: Diputar (lirik tersinkronisasi), Playlist 4 track + Voucher, dan Wrapped + Kartu Balasan ke WhatsApp.',
     image: './images/tpl-anniversary.jpg',
     defaults: {
       sender: 'Raka',
@@ -133,7 +135,8 @@ export const TEMPLATES = [
       title: 'Ucapan Utama',
       date: '2025-02-14',
       dateLabel: '2026',
-      coverNote: 'Pasang earphone, tekan Putar Soundtrack, dan jelajahi 4 track pesan serta voucher kencan buat kamu.',
+      coverNote:
+        'Pasang earphone, tekan Putar Soundtrack, dan jelajahi 4 track pesan serta voucher spesial buat kamu.',
       closingQuote: 'Kalau hidup adalah playlist, kamu adalah lagu yang selalu ku-repeat.',
       photoCaption: 'Our Story — Playlist Khusus',
       message:
@@ -146,7 +149,8 @@ export const TEMPLATES = [
         artistName: '',
         albumLabel: '',
         playlistTitle: 'Our Story',
-        playlistDesc: 'Empat track kecil berisi cerita, terima kasih, dan hal-hal sederhana yang paling aku jaga tentang kita.',
+        playlistDesc:
+          'Empat track kecil berisi cerita, terima kasih, dan hal-hal sederhana yang paling aku jaga tentang kita.',
         sinceDate: '2025-02-14',
         whatsappNumber: '',
         topMood: 'Tenang & Nyaman',
@@ -227,6 +231,64 @@ export const TEMPLATES = [
       },
     },
   },
+  {
+    id: 'surat-elegan',
+    name: 'Gaya Surat & Undangan Elegan',
+    shortName: 'Surat Elegan',
+    category: 'Semua Momen',
+    surface: 'light',
+    layout: 'editorial',
+    price: 15000,
+    tag: 'Klasik · Wedding & Formal',
+    summary:
+      'Kartu ucapan berbingkai editorial dengan sampul pembuka interaktif, tipografi serif mewah, foto utama, dan lagu MP3 latar.',
+    image: './images/tpl-wedding.jpg',
+    defaults: {
+      sender: 'Keluarga & Sahabat',
+      recipient: 'Raka & Nadia',
+      title: 'Selamat Menempuh Hidup Baru',
+      date: '2026-12-24',
+      dateLabel: 'Wedding & Doa Hangat',
+      coverNote: 'Ada sepucuk surat doa & ucapan hangat yang dikirim khusus untuk hari bahagiamu.',
+      closingQuote: 'Semoga cinta, tawa, dan keberkahan selalu menemani langkah kalian berdua.',
+      photoCaption: 'Bab Baru yang Indah Dimulai',
+      message:
+        'Selamat menempuh hidup baru.\n\nSemoga pernikahan ini menjadi awal perjalanan yang tenang, saling menguatkan dalam setiap musim, dan dipenuhi tawa kecil di meja makan setiap pagi.\n\nTerima kasih sudah mengundang kami untuk menjadi saksi kebahagiaan kalian hari ini.',
+      themeId: 'obsidian-gold',
+      musicId: 'custom',
+      customMusicName: '',
+      photoUrl: './images/tpl-wedding.jpg',
+    },
+  },
+  {
+    id: 'memory-scrapbook',
+    name: 'Gaya Scrapbook Polaroid',
+    shortName: 'Scrapbook',
+    category: 'Semua Momen',
+    surface: 'cream',
+    layout: 'scrapbook',
+    price: 15000,
+    tag: 'Hangat · Polaroid & Notes',
+    summary:
+      'Nuansa buku catatan kotak-kotak hangat lengkap dengan bingkai Polaroid berselotip, sticky note kutipan, dan pemutar musik MP3.',
+    image: './images/tpl-confess.jpg',
+    defaults: {
+      sender: 'Aku',
+      recipient: 'Kamu',
+      title: 'Catatan Kecil Untukmu',
+      date: '2026-12-24',
+      dateLabel: 'Memory Scrapbook',
+      coverNote: 'Buka lembaran scrapbook kecil ini sambil memutar lagu favoritmu.',
+      closingQuote: 'Momen sederhana selalu terasa mahal kalau dijalani bareng kamu.',
+      photoCaption: 'Potret yang selalu bikin senyum',
+      message:
+        'Terima kasih sudah mengisi hari-hari belakangan ini dengan cerita yang hangat.\n\nSemoga catatan kecil dan foto ini jadi pengingat manis kalau ada seseorang yang selalu bersyukur mengenalmu.',
+      themeId: 'ivory-paper',
+      musicId: 'custom',
+      customMusicName: '',
+      photoUrl: './images/tpl-confess.jpg',
+    },
+  },
 ]
 
 export const MESSAGE_INSPIRATIONS = {
@@ -244,6 +306,22 @@ export const MESSAGE_INSPIRATIONS = {
       message:
         'Kalau waktu bisa diputar ulang, aku tetap akan memilih detik pertama kita mulai akrab — lengkap dengan segala canggung dan tawa kecilnya.\n\nTerima kasih sudah bertumbuh bersamaku, menerima kurangku tanpa membuatku merasa kecil, dan selalu percaya pada mimpi-mimpiku bahkan ketika aku sendiri ragu.\n\nSelamat merayakan hari jadi kita. Aku cinta kamu.',
       closingQuote: 'Kamu adalah keputusan terbaik yang paling mudah kujalani.',
+    },
+  ],
+  Wedding: [
+    {
+      title: 'Selamat Menempuh Hidup Baru',
+      coverNote: 'Doa tulus untuk babak pernikahan indah yang baru saja kalian mulai.',
+      message:
+        'Selamat berbahagia di hari pernikahan kalian!\n\nSemoga rumah tangga yang baru dimulai ini selalu dipenuhi ketenangan, saling pengertian saat badai datang, dan tawa hangat setiap hari.\n\nSelamat berjalan bersama menua dengan penuh cinta dan keberkahan.',
+      closingQuote: 'Dua hati, satu tujuan, dan doa baik yang selalu menyertai kalian.',
+    },
+    {
+      title: 'Happy Wedding Day, Sahabat!',
+      coverNote: 'Dari teman-teman dekat yang paling bangga melihat kalian sampai di pelaminan.',
+      message:
+        'Akhirnya hari yang ditunggu tiba juga!\n\nSemoga kalian selalu jadi partner terbaik untuk satu sama lain — tetap seru seperti masa pacaran, tapi makin dewasa menghadapi hari-hari ke depan.\n\nBahagia terus untuk kalian berdua!',
+      closingQuote: 'Semoga langgeng sampai akhir hayat.',
     },
   ],
   'Ulang Tahun': [
@@ -332,52 +410,127 @@ export const MOMENT_CARDS = [
   {
     id: 'Anniversary',
     label: 'Anniversary',
-    subtitle: '4 Track · Romantis',
+    subtitle: '3 Gaya · Hari Jadian',
     image: './images/tpl-anniversary.jpg',
     eyebrow: 'Happy Anniversary • 2026',
     introTitle: 'Happy Anniversary',
+    playlistTitle: 'Our Story',
+    recommendedTheme: 'spotify-dark',
+  },
+  {
+    id: 'Wedding',
+    label: 'Wedding',
+    subtitle: '3 Gaya · Pernikahan',
+    image: './images/tpl-wedding.jpg',
+    eyebrow: 'Happy Wedding • 2026',
+    introTitle: 'Selamat Menempuh Hidup Baru',
+    playlistTitle: 'Our Wedding Chapter',
+    recommendedTheme: 'obsidian-gold',
   },
   {
     id: 'Ulang Tahun',
     label: 'Ulang Tahun',
-    subtitle: '4 Track · Meriah',
+    subtitle: '3 Gaya · Pertambahan Usia',
     image: './images/tpl-birthday.jpg',
     eyebrow: 'Happy Birthday • 2026',
     introTitle: 'Selamat Ulang Tahun',
-  },
-  {
-    id: 'Confess',
-    label: 'Confess',
-    subtitle: '4 Track · Jujur',
-    image: './images/tpl-confess.jpg',
-    eyebrow: 'Buat Kamu • 2026',
-    introTitle: 'Ada yang Mau Kusampaikan',
+    playlistTitle: 'Birthday Soundtrack',
+    recommendedTheme: 'spotify-dark',
   },
   {
     id: 'Wisuda',
     label: 'Wisuda',
-    subtitle: '4 Track · Bangga',
+    subtitle: '3 Gaya · Kelulusan',
     image: './images/tpl-graduation.jpg',
     eyebrow: 'Happy Graduation • 2026',
     introTitle: 'Selamat Wisuda!',
+    playlistTitle: 'Graduation Day',
+    recommendedTheme: 'obsidian-gold',
+  },
+  {
+    id: 'Confess',
+    label: 'Confess',
+    subtitle: '3 Gaya · Ungkap Rasa',
+    image: './images/tpl-confess.jpg',
+    eyebrow: 'Buat Kamu • 2026',
+    introTitle: 'Ada yang Mau Kusampaikan',
+    playlistTitle: 'Untuk Kamu',
+    recommendedTheme: 'midnight-rose',
   },
   {
     id: 'Apresiasi',
     label: 'Apresiasi',
-    subtitle: '4 Track · Hangat',
+    subtitle: '3 Gaya · Terima Kasih',
     image: './images/tpl-apresiasi.jpg',
     eyebrow: 'Terima Kasih • 2026',
     introTitle: 'Untukmu yang Selalu Ada',
-  },
-  {
-    id: 'Lucu / Meme',
-    label: 'Lucu & Santai',
-    subtitle: '4 Track · Serba Bisa',
-    image: './images/hero-envelope.jpg',
-    eyebrow: 'Edisi Spesial • 2026',
-    introTitle: 'Halo Manusia Spesial',
+    playlistTitle: 'Little Notes',
+    recommendedTheme: 'sage-quiet',
   },
 ]
+
+export function buildCardDataForCategoryAndStyle(categoryCard, template) {
+  const spotifyDefaults = TEMPLATES[0].defaults
+  const baseDefaults = template?.defaults || spotifyDefaults
+  const insp = MESSAGE_INSPIRATIONS[categoryCard?.id]?.[0]
+  const baseExtra = spotifyDefaults.extra
+
+  const clonedTracks = Array.isArray(baseExtra.tracks)
+    ? baseExtra.tracks.map((tr, idx) =>
+        idx === 0
+          ? {
+              ...tr,
+              title: insp?.title || tr.title,
+              cover: categoryCard?.image || tr.cover,
+              lyrics: insp?.message || tr.lyrics,
+            }
+          : { ...tr }
+      )
+    : []
+
+  const clonedVouchers = Array.isArray(baseExtra.vouchers)
+    ? baseExtra.vouchers.map((vc) => ({ ...vc }))
+    : []
+
+  const layout = template?.layout || 'spotify'
+  const themeId =
+    layout === 'editorial'
+      ? categoryCard?.recommendedTheme === 'ivory-paper'
+        ? 'ivory-paper'
+        : 'obsidian-gold'
+      : layout === 'scrapbook'
+        ? 'ivory-paper'
+        : baseDefaults.themeId || 'spotify-dark'
+
+  return {
+    ...spotifyDefaults,
+    ...baseDefaults,
+    templateId: template?.id || TEMPLATES[0].id,
+    photoUrl: categoryCard?.image || baseDefaults.photoUrl,
+    photoCaption: `${categoryCard?.label || 'Momen Spesial'} — Ruang Tuang`,
+    dateLabel: categoryCard?.label ? `${categoryCard.label} · 2026` : baseDefaults.dateLabel,
+    ...(insp
+      ? {
+          title: insp.title,
+          coverNote: insp.coverNote,
+          message: insp.message,
+          closingQuote: insp.closingQuote,
+        }
+      : {}),
+    themeId,
+    musicId: 'custom',
+    customMusicUrl: '',
+    customMusicName: '',
+    extra: {
+      ...baseExtra,
+      playlistTitle: categoryCard?.playlistTitle || baseExtra.playlistTitle,
+      introEyebrow: categoryCard?.eyebrow || baseExtra.introEyebrow,
+      introTitle: categoryCard?.introTitle || baseExtra.introTitle,
+      tracks: clonedTracks,
+      vouchers: clonedVouchers,
+    },
+  }
+}
 
 export const HERO_STATS = [
   { value: '500+', label: 'Ucapan Terkirim', surface: 'white' },
