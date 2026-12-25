@@ -45,8 +45,8 @@ export default function CatalogSection({
               <span className="text-[#15803D]">{activeCategory.label}</span>
             </h2>
             <p className="mt-1 text-sm text-[#4D6354]">
-              Di dalam kategori {activeCategory.label}, kamu bisa pilih Gaya Spotify, Surat Elegan,
-              atau Scrapbook Polaroid.
+              Di dalam kategori {activeCategory.label}, kamu bisa pilih Gaya Spotify Wrapped, Surat
+              Elegan, atau Scrapbook Polaroid.
             </p>
           </div>
 
@@ -82,7 +82,7 @@ export default function CatalogSection({
             <div className="shrink-0">
               <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#1DB954] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.06em] text-white">
                 <Volume2 size={12} />
-                Panduan Gaya Spotify
+                Panduan Spotify Wrapped
               </div>
               <div className="aspect-[9/16] w-[180px] overflow-hidden rounded-2xl border border-black/10 bg-black shadow-lg sm:w-[195px]">
                 <video
@@ -106,9 +106,9 @@ export default function CatalogSection({
                   {spotifyTpl.shortName} — {activeCategory.playlistTitle}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-pretty text-[#425548] sm:text-sm">
-                  Tampilan pemutar musik 3-tab ala Spotify khusus momen{' '}
-                  <strong>{activeCategory.label}</strong>: 4 track lirik &amp; foto, upload MP3
-                  sendiri, Voucher &amp; Wrapped.
+                  6 slide story interaktif ala <strong>Spotify Wrapped</strong> khusus momen{' '}
+                  <strong>{activeCategory.label}</strong>: hitung hari kebersamaan, Top 4 momen
+                  &amp; foto, upload MP3 sendiri, Aura Mood, Voucher &amp; Kartu Balasan.
                 </p>
               </div>
 
@@ -127,7 +127,7 @@ export default function CatalogSection({
                   onClick={() => onUseCategoryAndStyle(activeCategory, spotifyTpl)}
                   className="focus-brand inline-flex items-center gap-2 rounded-full bg-[#1DB954] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-[#169C46] sm:text-sm"
                 >
-                  Pakai Gaya Spotify
+                  Pakai Spotify Wrapped
                   <ArrowRight size={14} />
                 </button>
                 <button

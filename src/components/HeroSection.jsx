@@ -34,8 +34,8 @@ export default function HeroSection({
 
             <p className="max-w-lg text-sm leading-relaxed text-pretty text-white/85 sm:text-base">
               Mulai dari Anniversary, Wedding, Ulang Tahun, hingga Wisuda — pilih kategorinya lalu
-              tentukan gaya desainmu (Spotify, Surat Elegan, atau Scrapbook) lengkap dengan foto
-              &amp; lagu MP3 sendiri.
+              tentukan gaya desainmu (Spotify Wrapped, Surat Elegan, atau Scrapbook) lengkap dengan
+              foto &amp; lagu MP3 sendiri.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -78,7 +78,7 @@ export default function HeroSection({
                 <p className="font-display text-2xl font-extrabold tabular-nums text-white sm:text-[1.7rem]">
                   3 Gaya
                 </p>
-                <p className="text-xs text-white/70">Spotify, Surat &amp; Scrapbook</p>
+                <p className="text-xs text-white/70">Spotify Wrapped, Surat &amp; Scrapbook</p>
               </div>
               <div>
                 <p className="flex items-center gap-1 font-display text-2xl font-extrabold text-white sm:text-[1.7rem]">

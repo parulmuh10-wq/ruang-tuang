@@ -11,7 +11,7 @@ const TRUST_FEATURES = [
   {
     icon: Layers,
     title: 'Bebas Pilih Gaya Desain',
-    desc: 'Spotify, Surat Elegan, atau Scrapbook',
+    desc: 'Spotify Wrapped, Surat Elegan, atau Scrapbook',
   },
   {
     icon: Music2,

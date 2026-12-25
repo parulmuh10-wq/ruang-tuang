@@ -664,7 +664,7 @@ export default function StudioSection({
                   {selectedTemplate.layout === 'spotify' && (
                     <div className="space-y-4 rounded-2xl border border-[#1DB954]/35 bg-[#1DB954]/10 p-4">
                       <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#6EE294]">
-                        Pengaturan Aplikasi Spotify (3 Tab)
+                        Pengaturan Gaya Spotify Wrapped (6 Slide)
                       </p>
 
                       {/* Mini sub-tabs */}

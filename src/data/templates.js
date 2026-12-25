@@ -119,15 +119,15 @@ export const MUSIC_TRACKS = [
 export const TEMPLATES = [
   {
     id: 'our-soundtrack-spotify',
-    name: 'Gaya Spotify (Our Soundtrack)',
-    shortName: 'Gaya Spotify',
+    name: 'Gaya Spotify Wrapped',
+    shortName: 'Spotify Wrapped',
     category: 'Semua Momen',
     surface: 'dark',
     layout: 'spotify',
     price: 15000,
-    tag: 'Terpopuler · 3-Tab Musik',
+    tag: 'Terpopuler · 6 Slide Story',
     summary:
-      'Pemutar musik 3-tab ala Spotify: Diputar (lirik tersinkronisasi), Playlist 4 track + Voucher, dan Wrapped + Kartu Balasan ke WhatsApp.',
+      'Pengalaman story interaktif ala Spotify Wrapped: hitung hari kebersamaan, Soundtrack & lirik, Top 4 momen & foto, Audio Aura, klaim Voucher Kencan, plus Kartu Balasan.',
     image: './images/tpl-anniversary.jpg',
     defaults: {
       sender: 'Raka',

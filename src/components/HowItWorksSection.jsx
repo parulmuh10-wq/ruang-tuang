@@ -26,7 +26,7 @@ const SIMPLE_FAQS = [
   },
   {
     q: 'Bagaimana cara mengganti kategori & gaya desain kartu?',
-    a: 'Pilih kategori acaramu dulu (seperti Anniversary atau Wedding), lalu klik gaya desain yang diinginkan — Gaya Spotify, Surat & Undangan Elegan, atau Scrapbook Polaroid.',
+    a: 'Pilih kategori acaramu dulu (seperti Anniversary atau Wedding), lalu klik gaya desain yang diinginkan — Gaya Spotify Wrapped, Surat & Undangan Elegan, atau Scrapbook Polaroid.',
   },
   {
     q: 'Bagaimana cara memakai lagu sendiri?',
