@@ -119,7 +119,7 @@ export default function App() {
   // Track active navigation section while scrolling store mode
   useEffect(() => {
     if (recipientState) return
-    const sectionIds = ['beranda', 'momen', 'katalog', 'studio']
+    const sectionIds = ['beranda', 'momen', 'katalog', 'studio', 'harga']
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -222,10 +222,10 @@ export default function App() {
       {adminOpen ? (
         <AdminPanel onExit={handleExitRecipient} />
       ) : cloudLoading ? (
-        <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#0A0A0A] px-6 text-center text-white">
-          <div className="h-11 w-11 animate-spin rounded-full border-2 border-[#1DB954] border-t-transparent" />
-          <p className="mt-4 font-display text-sm font-semibold text-white/85">
-            Membuka playlist spesialmu...
+        <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-maroon-deep px-6 text-center text-cream-main">
+          <div className="h-11 w-11 animate-spin rounded-full border-2 border-rosegold-start border-t-transparent" />
+          <p className="mt-4 font-display text-sm font-semibold text-cream-soft">
+            Membuka ucapan spesialmu...
           </p>
         </div>
       ) : recipientState ? (
@@ -236,9 +236,9 @@ export default function App() {
           onExit={handleExitRecipient}
         />
       ) : (
-        <div className="min-h-screen bg-[#FAF9F5] text-[#14261A]">
+        <div className="min-h-screen text-cream-main">
           {cloudError && (
-            <div className="fixed inset-x-4 top-20 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-red-400/40 bg-[#1B1211] px-4 py-3 text-xs text-red-200 shadow-glass">
+            <div className="glass-dark fixed inset-x-4 top-24 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-red-400/40 px-4 py-3 text-xs text-red-200 shadow-glass">
               <span>{cloudError}</span>
               <button
                 type="button"
@@ -305,7 +305,13 @@ export default function App() {
               }
             />
 
-            <HowItWorksSection />
+            <HowItWorksSection
+              onOpenStudio={() => scrollToSection('studio')}
+              onOpenCheckout={() => {
+                setCheckoutTab('qris')
+                setCheckoutOpen(true)
+              }}
+            />
           </main>
 
           <Footer

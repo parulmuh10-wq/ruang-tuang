@@ -3,24 +3,24 @@ import { ArrowUpRight } from 'lucide-react'
 
 const VARIANTS = {
   ember: {
-    btn: 'bg-[#1DB954] text-[#07110A] hover:bg-[#1ED760] shadow-brand',
-    circle: 'bg-[#07110A] text-[#5CEB8B]',
+    btn: 'bg-rosegold-gradient text-maroon-deep hover:brightness-105 shadow-brand',
+    circle: 'bg-maroon-deep text-rosegold-end',
   },
   brand: {
-    btn: 'bg-[#1DB954] text-[#07110A] hover:bg-[#1ED760] shadow-brand',
-    circle: 'bg-[#07110A] text-[#5CEB8B]',
+    btn: 'bg-rosegold-gradient text-maroon-deep hover:brightness-105 shadow-brand',
+    circle: 'bg-maroon-deep text-rosegold-end',
   },
   white: {
-    btn: 'bg-white text-[#07110A] hover:bg-[#EAF5EE]',
-    circle: 'bg-[#07110A] text-white',
+    btn: 'bg-cream-main text-maroon-deep hover:bg-rosegold-end/90',
+    circle: 'bg-maroon-deep text-cream-main',
   },
   glass: {
-    btn: 'bg-white/10 text-white border border-white/20 hover:bg-white/15 backdrop-blur-md',
-    circle: 'bg-white/15 text-white',
+    btn: 'bg-white/10 text-cream-main border border-rosegold-start/30 hover:bg-rosegold-start/15 backdrop-blur-md',
+    circle: 'bg-rosegold-start/20 text-rosegold-end',
   },
   dark: {
-    btn: 'bg-[#07110A] text-white hover:bg-[#122619]',
-    circle: 'bg-[#1DB954] text-[#07110A]',
+    btn: 'bg-maroon-deep text-cream-main border border-rosegold-start/25 hover:bg-maroon-plum',
+    circle: 'bg-rosegold-gradient text-maroon-deep',
   },
 }
 
@@ -50,7 +50,7 @@ export default function PillButton({
 
   const inner = (
     <>
-      <span className="font-display font-semibold uppercase tracking-[0.06em] whitespace-nowrap">
+      <span className="font-display font-bold uppercase tracking-[0.06em] whitespace-nowrap">
         {children}
       </span>
       <span

@@ -43,7 +43,7 @@ function formatWaDisplay(raw = '') {
 function buildAdminWaConfirmUrl({ orderCode, sender, recipient, buyerContact, proofUrl }) {
   const cleanCode = String(orderCode || '-').trim().replace(/^#/, '') || '-'
   const lines = [
-    'Halo Admin Ruang Tuang! Saya sudah membayar Rp 15.000 via QRIS THE PHATURAS dan mengunggah bukti pembayaran.',
+    'Halo Admin tertaut! Saya sudah membayar Rp 15.000 via QRIS THE PHATURAS dan mengunggah bukti pembayaran.',
     `• Kode Pesanan: #${cleanCode}`,
     `• Pengirim → Penerima: ${sender || '-'} → ${recipient || '-'}`,
     buyerContact ? `• No. WA Pemesan: ${buyerContact}` : null,
@@ -282,27 +282,27 @@ export default function CheckoutModal({
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0E1410] p-6 text-white shadow-glass sm:p-8"
+            className="glass-dark relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-rosegold-start/25 p-6 text-cream-main shadow-glass sm:p-8"
           >
             <button
               type="button"
               onClick={handleClose}
               aria-label="Tutup modal checkout"
-              className="focus-brand absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20"
+              className="focus-brand absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-rosegold-start/25 bg-white/10 text-cream-main hover:bg-rosegold-start/20"
             >
               <X size={16} />
             </button>
 
             {/* Top Mode Switcher: Bayar QRIS | Cek Status Pesanan */}
             {view !== 'submitted' && (
-              <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl bg-black/45 p-1 pr-12">
+              <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl bg-maroon-deep/75 p-1 pr-12">
                 <button
                   type="button"
                   onClick={() => setView('qris')}
                   className={`focus-brand rounded-xl py-2 font-display text-[11px] font-bold uppercase tracking-[0.06em] transition-colors ${
                     view === 'qris'
-                      ? 'bg-[#1DB954] text-[#07110A]'
-                      : 'text-white/65 hover:text-white'
+                      ? 'bg-rosegold-gradient text-maroon-deep'
+                      : 'text-cream-soft hover:text-cream-main'
                   }`}
                 >
                   Bayar QRIS
@@ -312,8 +312,8 @@ export default function CheckoutModal({
                   onClick={() => setView('check')}
                   className={`focus-brand rounded-xl py-2 font-display text-[11px] font-bold uppercase tracking-[0.06em] transition-colors ${
                     view === 'check'
-                      ? 'bg-[#1DB954] text-[#07110A]'
-                      : 'text-white/65 hover:text-white'
+                      ? 'bg-rosegold-gradient text-maroon-deep'
+                      : 'text-cream-soft hover:text-cream-main'
                   }`}
                 >
                   Cek Status
@@ -324,7 +324,7 @@ export default function CheckoutModal({
             {/* VIEW 1: QRIS PAYMENT FORM */}
             {view === 'qris' && (
               <>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1DB954]/20 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#5CEB8B]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-rosegold-start/30 bg-rosegold-start/15 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-rosegold-end">
                   <Sparkles size={11} />
                   Pembayaran Eksklusif QRIS
                 </span>
@@ -335,27 +335,27 @@ export default function CheckoutModal({
                 >
                   Bayar {formatIDR(FIXED_PRICE_IDR)} via QRIS
                 </h3>
-                <p className="mt-1.5 text-sm text-white/65">
+                <p className="mt-1.5 text-sm text-cream-soft">
                   Scan QRIS di bawah lalu unggah bukti bayar.{' '}
-                  <strong className="text-white">Link &amp; QR Love</strong> akan otomatis terbuka
-                  setelah pembayaran dikonfirmasi oleh admin.
+                  <strong className="text-cream-main">Link &amp; QR Love</strong> akan otomatis
+                  terbuka setelah pembayaran dikonfirmasi oleh admin.
                 </p>
 
                 {/* QRIS Card */}
-                <div className="mt-5 flex flex-col items-center rounded-3xl border border-[#1DB954]/30 bg-white p-4 text-center text-[#07110A]">
+                <div className="mt-5 flex flex-col items-center rounded-3xl border border-rosegold-start/30 bg-white p-4 text-center text-maroon-deep">
                   <img
                     src="./images/qris-the-phaturas.jpg"
                     alt="QRIS THE PHATURAS NMID ID1026641005958"
                     className="max-h-[320px] w-auto rounded-2xl object-contain"
                   />
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                    <span className="rounded-full bg-[#07110A] px-3 py-1 font-display text-[11px] font-bold text-[#5CEB8B] tabular-nums">
+                    <span className="rounded-full bg-maroon-deep px-3 py-1 font-display text-[11px] font-bold text-rosegold-end tabular-nums">
                       Total: {formatIDR(FIXED_PRICE_IDR)}
                     </span>
                     <a
                       href="./images/qris-the-phaturas.jpg"
                       download="QRIS-THE-PHATURAS.jpg"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#07110A]/20 bg-[#EAF5EE] px-3 py-1 font-display text-[11px] font-bold text-[#07110A] hover:bg-[#1DB954]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-maroon-deep/20 bg-[#FFF2F0] px-3 py-1 font-display text-[11px] font-bold text-maroon-deep hover:bg-rosegold-gradient"
                     >
                       <Download size={12} />
                       Simpan QRIS
@@ -367,7 +367,7 @@ export default function CheckoutModal({
                 <div className="mt-4">
                   <label
                     htmlFor="buyer-contact"
-                    className="mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65"
+                    className="mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-cream-soft"
                   >
                     No. WhatsApp Pemesan (Opsional)
                   </label>
@@ -377,14 +377,14 @@ export default function CheckoutModal({
                     value={buyerContact}
                     onChange={(e) => setBuyerContact(e.target.value)}
                     placeholder="Contoh: 081234567890"
-                    className="w-full rounded-2xl border border-white/12 bg-black/45 px-4 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-[#1DB954] focus:outline-none"
+                    className="w-full rounded-2xl border border-rosegold-start/25 bg-maroon-deep/75 px-4 py-2.5 text-sm text-cream-main placeholder:text-cream-soft/35 focus:border-rosegold-start focus:outline-none"
                   />
                 </div>
 
                 {/* Upload Payment Proof (Required) */}
                 <div className="mt-4">
-                  <span className="mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65">
-                    Upload Bukti Pembayaran <span className="text-[#5CEB8B]">*</span>
+                  <span className="mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-cream-soft">
+                    Upload Bukti Pembayaran <span className="text-rosegold-end">*</span>
                   </span>
                   <input
                     ref={proofInputRef}
@@ -401,30 +401,30 @@ export default function CheckoutModal({
                     <button
                       type="button"
                       onClick={() => proofInputRef.current?.click()}
-                      className="focus-brand flex w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[#1DB954]/50 bg-black/40 p-5 text-center transition-colors hover:border-[#1ED760] hover:bg-[#1DB954]/10"
+                      className="focus-brand flex w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-rosegold-start/45 bg-maroon-deep/55 p-5 text-center transition-colors hover:border-rosegold-end hover:bg-rosegold-start/10"
                     >
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1DB954]/20 text-[#5CEB8B]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-rosegold-start/15 text-rosegold-end">
                         <Upload size={18} />
                       </span>
-                      <span className="text-sm font-semibold text-white">
+                      <span className="text-sm font-semibold text-cream-main">
                         Pilih screenshot bukti bayar QRIS
                       </span>
-                      <span className="text-[11px] text-white/50">
+                      <span className="text-[11px] text-cream-soft/65">
                         JPG, PNG, atau WebP • maksimal 5 MB
                       </span>
                     </button>
                   ) : (
-                    <div className="flex items-center gap-3 rounded-2xl border border-[#1DB954]/45 bg-[#1DB954]/10 p-3">
+                    <div className="flex items-center gap-3 rounded-2xl border border-rosegold-start/45 bg-rosegold-start/12 p-3">
                       <img
                         src={proofPreview}
                         alt="Pratinjau bukti bayar"
                         className="h-16 w-16 shrink-0 rounded-xl object-cover"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-white">
+                        <p className="truncate text-xs font-semibold text-cream-main">
                           {proofFile?.name}
                         </p>
-                        <p className="text-[11px] text-[#5CEB8B]">
+                        <p className="text-[11px] text-rosegold-end">
                           Siap dikirim untuk diverifikasi admin
                         </p>
                       </div>
@@ -490,8 +490,8 @@ export default function CheckoutModal({
                   {waPopupBlocked ? (
                     <>
                       Bukti pembayaran sudah masuk ke sistem, namun browser HP menahan tab otomatis.{' '}
-                      <strong className="text-white">
-                        Ketuk tombol hijau di bawah untuk mengirim pesan konfirmasi ke WhatsApp{' '}
+                      <strong className="text-cream-main">
+                        Ketuk tombol di bawah untuk mengirim pesan konfirmasi ke WhatsApp{' '}
                         {adminWaDisplay}
                       </strong>{' '}
                       agar pesanan segera diproses.
@@ -499,49 +499,49 @@ export default function CheckoutModal({
                   ) : (
                     <>
                       Bukti pembayaran QRIS kamu sudah terkirim! Demi keamanan,{' '}
-                      <strong className="text-white">Link &amp; QR Love masih terkunci</strong> dan
+                      <strong className="text-cream-main">Link &amp; QR Love masih terkunci</strong> dan
                       baru bisa dibuka setelah pembayaran dikonfirmasi admin.
                     </>
                   )}
                 </p>
 
                 {/* Order Code Box */}
-                <div className="mt-5 rounded-2xl border border-white/15 bg-black/50 p-4">
-                  <p className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-white/55">
+                <div className="mt-5 rounded-2xl border border-rosegold-start/20 bg-maroon-deep/75 p-4">
+                  <p className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-cream-soft/75">
                     Simpan Kode Pesanan Kamu
                   </p>
                   <div className="mt-2 flex items-center justify-center gap-2.5">
-                    <span className="font-display text-2xl font-bold tracking-[0.06em] text-[#5CEB8B] tabular-nums">
+                    <span className="font-display text-2xl font-bold tracking-[0.06em] text-rosegold-end tabular-nums">
                       {submittedOrderCode}
                     </span>
                     <button
                       type="button"
                       onClick={handleCopyCode}
-                      className="focus-brand inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-white/20"
+                      className="focus-brand inline-flex items-center gap-1 rounded-full border border-rosegold-start/25 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-cream-main hover:bg-white/20"
                     >
-                      {copiedCode ? <Check size={12} className="text-[#1ED760]" /> : <Copy size={12} />}
+                      {copiedCode ? <Check size={12} className="text-rosegold-end" /> : <Copy size={12} />}
                       {copiedCode ? 'Tersalin' : 'Salin'}
                     </button>
                   </div>
                 </div>
 
                 {/* Locked Preview Indicator */}
-                <div className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-white/[0.04] px-4 py-3 text-xs text-white/55">
+                <div className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-rosegold-start/25 bg-white/[0.04] px-4 py-3 text-xs text-cream-soft/75">
                   <Lock size={14} className="shrink-0 text-amber-200" />
                   <span>Link &amp; QR Code bentuk Love terkunci sampai status: Disetujui</span>
                 </div>
 
                 <div className="mt-6 flex flex-col gap-2.5">
-                  <p className="text-xs text-white/60">
+                  <p className="text-xs text-cream-soft/75">
                     {waPopupBlocked
-                      ? `Browser menahan tab otomatis — klik tombol hijau di bawah untuk kirim konfirmasi ke WhatsApp Admin (${adminWaDisplay}).`
+                      ? `Browser menahan tab otomatis — klik tombol di bawah untuk kirim konfirmasi ke WhatsApp Admin (${adminWaDisplay}).`
                       : `Tab konfirmasi WhatsApp Admin (${adminWaDisplay}) sudah dibuka. Jika belum muncul, klik tombol di bawah:`}
                   </p>
                   <a
                     href={waAdminConfirmUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="focus-brand inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1DB954] px-5 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.08em] text-[#07110A] hover:bg-[#1ED760]"
+                    className="focus-brand bg-rosegold-gradient inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.08em] text-maroon-deep shadow hover:brightness-105"
                   >
                     <MessageCircle size={16} />
                     Kirim Konfirmasi ke WA ({adminWaDisplay})
@@ -552,7 +552,7 @@ export default function CheckoutModal({
                       setView('check')
                       handleCheckStatus(submittedOrderCode)
                     }}
-                    className="focus-brand inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.08em] text-white hover:bg-white/20"
+                    className="focus-brand inline-flex w-full items-center justify-center gap-2 rounded-full border border-rosegold-start/25 bg-white/10 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.08em] text-cream-main hover:bg-white/20"
                   >
                     <Search size={14} />
                     Cek Status Pesanan Sekarang
@@ -564,7 +564,7 @@ export default function CheckoutModal({
             {/* VIEW 3: CHECK ORDER STATUS -> UNLOCK LINK & LOVE QR ONLY WHEN APPROVED */}
             {view === 'check' && (
               <>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1DB954]/20 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#5CEB8B]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-rosegold-start/30 bg-rosegold-start/15 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-rosegold-end">
                   <Search size={11} />
                   Cek Status Pesanan
                 </span>
@@ -575,8 +575,8 @@ export default function CheckoutModal({
                 >
                   Ambil Link &amp; QR Love
                 </h3>
-                <p className="mt-1.5 text-sm text-white/65">
-                  Masukkan kode pesanan (contoh: <span className="text-white">RT-A1B2C3</span>).
+                <p className="mt-1.5 text-sm text-cream-soft">
+                  Masukkan kode pesanan (contoh: <span className="text-cream-main">RT-A1B2C3</span>).
                   Link &amp; QR Love otomatis muncul setelah admin menyetujui pembayaranmu.
                 </p>
 
@@ -593,12 +593,12 @@ export default function CheckoutModal({
                     onChange={(e) => setLookupInput(e.target.value)}
                     placeholder="RT-XXXXXX"
                     aria-label="Kode pesanan"
-                    className="min-w-0 flex-1 rounded-2xl border border-white/15 bg-black/50 px-4 py-3 font-display text-sm uppercase tracking-[0.08em] text-white placeholder:normal-case placeholder:text-white/35 focus:border-[#1DB954] focus:outline-none"
+                    className="min-w-0 flex-1 rounded-2xl border border-rosegold-start/25 bg-maroon-deep/75 px-4 py-3 font-display text-sm uppercase tracking-[0.08em] text-cream-main placeholder:normal-case placeholder:text-cream-soft/35 focus:border-rosegold-start focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={lookupLoading || !lookupInput.trim()}
-                    className="focus-brand inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-[#1DB954] px-5 font-display text-xs font-bold uppercase tracking-[0.08em] text-[#07110A] hover:bg-[#1ED760] disabled:opacity-50"
+                    className="focus-brand bg-rosegold-gradient inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-5 font-display text-xs font-bold uppercase tracking-[0.08em] text-maroon-deep hover:brightness-105 disabled:opacity-50"
                   >
                     {lookupLoading ? <Loader2 size={14} className="animate-spin" /> : 'Cek'}
                   </button>
@@ -657,22 +657,22 @@ export default function CheckoutModal({
 
                 {lookupResult && lookupResult.status === 'approved' && lookupResult.shareUrl && (
                   <div className="mt-5">
-                    <div className="mb-4 flex items-center gap-2 rounded-2xl border border-[#1DB954]/45 bg-[#1DB954]/15 px-4 py-3 text-xs font-semibold text-[#9BF0B4]">
-                      <Check size={15} className="shrink-0 text-[#1ED760]" />
+                    <div className="mb-4 flex items-center gap-2 rounded-2xl border border-rosegold-start/40 bg-rosegold-start/15 px-4 py-3 text-xs font-semibold text-rosegold-end">
+                      <Check size={15} className="shrink-0 text-rosegold-end" />
                       <span>
                         Pembayaran #{lookupResult.orderCode} telah dikonfirmasi! Link &amp; QR Love
                         sudah aktif.
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-black/45 p-1">
+                    <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-maroon-deep/75 p-1">
                       <button
                         type="button"
                         onClick={() => setShareTab('qr')}
                         className={`focus-brand inline-flex items-center justify-center gap-1.5 rounded-xl py-2 font-display text-xs font-bold uppercase tracking-[0.06em] ${
                           shareTab === 'qr'
-                            ? 'bg-[#1DB954] text-[#07110A]'
-                            : 'text-white/65 hover:text-white'
+                            ? 'bg-rosegold-gradient text-maroon-deep'
+                            : 'text-cream-soft hover:text-cream-main'
                         }`}
                       >
                         <Heart size={13} fill={shareTab === 'qr' ? 'currentColor' : 'none'} />
@@ -683,8 +683,8 @@ export default function CheckoutModal({
                         onClick={() => setShareTab('link')}
                         className={`focus-brand inline-flex items-center justify-center gap-1.5 rounded-xl py-2 font-display text-xs font-bold uppercase tracking-[0.06em] ${
                           shareTab === 'link'
-                            ? 'bg-[#1DB954] text-[#07110A]'
-                            : 'text-white/65 hover:text-white'
+                            ? 'bg-rosegold-gradient text-maroon-deep'
+                            : 'text-cream-soft hover:text-cream-main'
                         }`}
                       >
                         <QrCode size={13} />
@@ -702,19 +702,19 @@ export default function CheckoutModal({
                         />
                       </div>
                     ) : (
-                      <div className="mt-5 rounded-2xl border border-white/15 bg-black/55 p-4">
+                      <div className="mt-5 rounded-2xl border border-rosegold-start/20 bg-maroon-deep/75 p-4">
                         <div className="flex items-center gap-2">
                           <input
                             type="text"
                             readOnly
                             value={lookupResult.shareUrl}
                             aria-label="Link unik kartu ucapan"
-                            className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs text-white/85 focus:outline-none"
+                            className="min-w-0 flex-1 rounded-xl border border-rosegold-start/15 bg-white/5 px-3 py-2.5 text-xs text-cream-main focus:outline-none"
                           />
                           <button
                             type="button"
                             onClick={handleCopyShareLink}
-                            className="focus-brand inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 font-display text-xs font-bold uppercase tracking-[0.06em] text-[#07110A] hover:bg-[#1ED760]"
+                            className="focus-brand bg-rosegold-gradient inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 font-display text-xs font-bold uppercase tracking-[0.06em] text-maroon-deep hover:brightness-105"
                           >
                             {copiedLink ? <Check size={14} /> : <Copy size={14} />}
                             {copiedLink ? 'Tersalin' : 'Salin'}
@@ -728,7 +728,7 @@ export default function CheckoutModal({
                         href={lookupResult.shareUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="focus-brand inline-flex items-center justify-center gap-2 rounded-full bg-[#1DB954] px-4 py-3 font-display text-xs font-bold uppercase tracking-[0.06em] text-[#07110A] hover:bg-[#1ED760]"
+                        className="focus-brand bg-rosegold-gradient inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 font-display text-xs font-bold uppercase tracking-[0.06em] text-maroon-deep hover:brightness-105"
                       >
                         <ExternalLink size={14} />
                         Buka Kartu
@@ -737,7 +737,7 @@ export default function CheckoutModal({
                         href={shareToWhatsAppUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="focus-brand inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-3 font-display text-xs font-bold uppercase tracking-[0.06em] text-white hover:bg-white/20"
+                        className="focus-brand inline-flex items-center justify-center gap-2 rounded-full border border-rosegold-start/30 bg-white/10 px-4 py-3 font-display text-xs font-bold uppercase tracking-[0.06em] text-cream-main hover:bg-rosegold-start/15"
                       >
                         <MessageCircle size={14} />
                         Kirim ke Pasangan

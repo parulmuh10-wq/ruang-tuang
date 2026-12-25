@@ -528,7 +528,7 @@ export default function SpotifyCard({
                 className="focus-brand absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-white/90 backdrop-blur-md hover:bg-white/20"
               >
                 <ArrowLeft size={13} />
-                {isShareLink ? 'Ruang Tuang' : 'Kembali'}
+                {isShareLink ? 'tertaut' : 'Kembali'}
               </button>
             )}
 

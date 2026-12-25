@@ -289,7 +289,7 @@ function renderReplyCardToCanvas({
   ctx.font = '700 20px "Space Grotesk", system-ui, sans-serif'
   ctx.fillStyle = 'rgba(255,255,255,0.5)'
   ctx.textAlign = 'left'
-  ctx.fillText('RUANG TUANG • OUR SOUNDTRACK', PAD, H - 52)
+  ctx.fillText('TERTAUT • OUR STORY WRAPPED', PAD, H - 52)
 
   ctx.textAlign = 'right'
   ctx.fillStyle = '#5CEB8B'
@@ -461,7 +461,7 @@ export default function ReplySummaryCard({
               onClick={onGoToVouchers}
               className="text-[11px] font-semibold text-[#5CEB8B] underline underline-offset-2 hover:text-white"
             >
-              {claimedVouchers.length > 0 ? 'Tambah klaim' : 'Klaim di Playlist →'}
+              {claimedVouchers.length > 0 ? 'Tambah klaim' : 'Pilih Voucher ↑'}
             </button>
           )}
         </div>
@@ -487,7 +487,7 @@ export default function ReplySummaryCard({
           </div>
         ) : (
           <div className="rounded-xl border border-dashed border-white/15 bg-black/25 px-3 py-2.5 text-[11px] text-white/55">
-            Belum ada voucher yang diklaim. Kamu bisa klaim dulu di tab Playlist, lalu kirim kartunya bareng balasan!
+            Belum ada voucher yang diklaim. Kamu bisa klaim dulu voucher di atas, lalu kirim kartunya bareng balasan!
           </div>
         )}
       </div>

@@ -1,11 +1,25 @@
-// Nomor WhatsApp admin Ruang Tuang (format internasional 628...).
+// Nomor WhatsApp admin tertaut (format internasional 628...).
 export const WHATSAPP_ADMIN_NUMBER = '6283172383537'
-export const PROMO_DEMO_CODE = 'RUANGTUANG'
+export const PROMO_DEMO_CODE = 'TERTAUT'
 export const PROMO_DEMO_DISCOUNT = 10000
 
 export const CATEGORIES = ['Anniversary', 'Wedding', 'Ulang Tahun', 'Wisuda', 'Confess', 'Apresiasi']
 
 export const MOOD_THEMES = [
+  {
+    id: 'rose-gold-maroon',
+    name: 'Rose Gold Marun',
+    swatch: '#F2A2A2',
+    surface: '#240A13',
+    accent: '#F2A2A2',
+    accentSoft: '#F7C5B8',
+    text: '#FFF7F5',
+    muted: '#E2C6CC',
+    cardBg: 'rgba(78, 22, 44, 0.48)',
+    border: 'rgba(242, 162, 162, 0.34)',
+    isLight: false,
+    glow: 'radial-gradient(70% 60% at 85% 12%, rgba(125, 41, 72, 0.72), transparent 72%), radial-gradient(50% 50% at 12% 88%, rgba(78, 22, 44, 0.55), transparent 72%)',
+  },
   {
     id: 'sunset-ember',
     name: 'Sunset Ember',
@@ -507,7 +521,7 @@ export function buildCardDataForCategoryAndStyle(categoryCard, template) {
     ...baseDefaults,
     templateId: template?.id || TEMPLATES[0].id,
     photoUrl: categoryCard?.image || baseDefaults.photoUrl,
-    photoCaption: `${categoryCard?.label || 'Momen Spesial'} — Ruang Tuang`,
+    photoCaption: `${categoryCard?.label || 'Momen Spesial'} — tertaut`,
     dateLabel: categoryCard?.label ? `${categoryCard.label} · 2026` : baseDefaults.dateLabel,
     ...(insp
       ? {
@@ -545,8 +559,8 @@ export const HOW_IT_WORKS = [
   },
   {
     step: '2',
-    title: 'Tuangkan Kata & Lagu',
-    desc: 'Edit nama, pesan, foto kenangan, mood warna, hingga musik latar langsung di Ruang Tuang Studio dengan live preview.',
+    title: 'Tulis Kata & Lagu',
+    desc: 'Edit nama, pesan, foto kenangan, mood warna, hingga musik latar langsung di Editor tertaut dengan live preview.',
   },
   {
     step: '3',

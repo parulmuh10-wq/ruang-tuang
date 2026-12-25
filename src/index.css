@@ -4,49 +4,59 @@
 
 :root {
   color-scheme: dark;
-  --bg-obsidian: #0a0a0a;
-  --bg-elevated: #111111;
-  --brand: #1db954;
-  --brand-bright: #1ed760;
-  --ink-white: #ffffff;
-  --ink-dark: #07110a;
+  --bg-maroon: #240a13;
+  --bg-plum: #4e162c;
+  --bg-mauve: #7d2948;
+  --brand: #f2a2a2;
+  --brand-bright: #f7c5b8;
+  --ink-white: #fff7f5;
+  --ink-soft: #e2c6cc;
+  --ink-dark: #240a13;
 }
 
 html {
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-maroon);
   color: var(--ink-white);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   scroll-padding-top: 96px;
 }
 
 body {
-  background-color: var(--bg-obsidian);
+  background-color: #240a13;
+  background-image: radial-gradient(
+    circle at 88% 10%,
+    rgba(125, 41, 72, 0.72) 0%,
+    rgba(78, 22, 44, 0.55) 38%,
+    rgba(36, 10, 19, 1) 82%
+  );
+  background-attachment: fixed;
+  color: #fff7f5;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: #1db954;
-  color: #07110a;
+  background-color: rgba(242, 162, 162, 0.35);
+  color: #fff7f5;
 }
 
-/* Refined obsidian scrollbar */
+/* Refined maroon scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #19060d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #203126;
+  background: #612038;
   border-radius: 999px;
-  border: 2px solid #0a0a0a;
+  border: 2px solid #19060d;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1db954;
+  background: #f2a2a2;
 }
 
 .tabular-nums {
@@ -54,44 +64,106 @@ body {
 }
 
 @layer utilities {
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.07);
+  .bg-rosegold-gradient {
+    background: linear-gradient(135deg, #f2a2a2 0%, #f7c5b8 100%);
+  }
+
+  .text-rosegold-gradient {
+    background: linear-gradient(135deg, #f2a2a2 0%, #f7c5b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-dark {
+    background: rgba(36, 10, 19, 0.72);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(242, 162, 162, 0.16);
+  }
+
+  .glass-card,
+  .glass-panel {
+    background: rgba(56, 16, 32, 0.48);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(242, 162, 162, 0.18);
   }
 
   .glass-nav {
-    background: rgba(12, 18, 14, 0.78);
+    background: rgba(36, 10, 19, 0.78);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  }
-
-  .brand-glow-hero {
-    background:
-      radial-gradient(62% 58% at 78% 16%, rgba(29, 185, 84, 0.44) 0%, rgba(30, 215, 96, 0.16) 36%, rgba(10, 10, 10, 0) 74%),
-      radial-gradient(50% 50% at 16% 88%, rgba(16, 122, 55, 0.34) 0%, rgba(10, 10, 10, 0) 68%),
-      linear-gradient(145deg, #0d1a12 0%, #0a100c 50%, #0a0a0a 100%);
+    border: 1px solid rgba(242, 162, 162, 0.18);
   }
 
   .brand-glow-card {
     background:
-      radial-gradient(85% 95% at 88% 14%, rgba(30, 215, 96, 0.32) 0%, rgba(29, 185, 84, 0.14) 44%, rgba(17, 17, 17, 0) 76%),
-      #0f1511;
-  }
-
-  .pawzo-hero-gradient {
-    background:
-      radial-gradient(52% 68% at 76% 52%, rgba(74, 168, 102, 0.42) 0%, rgba(45, 110, 66, 0.16) 46%, rgba(18, 43, 27, 0) 76%),
-      linear-gradient(125deg, #12291A 0%, #193A25 46%, #245736 100%);
+      radial-gradient(
+        85% 95% at 88% 14%,
+        rgba(242, 162, 162, 0.22) 0%,
+        rgba(125, 41, 72, 0.16) 44%,
+        rgba(36, 10, 19, 0.72) 80%
+      ),
+      rgba(56, 16, 32, 0.55);
   }
 
   .focus-brand:focus-visible,
   .focus-ember:focus-visible {
-    outline: 2px solid #5ceb8b;
+    outline: 2px solid #f7c5b8;
     outline-offset: 2px;
   }
+}
+
+/* Shimmer & sparkle effects */
+.shimmer-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 247, 245, 0.35) 45%,
+    rgba(247, 197, 184, 0.55) 50%,
+    rgba(255, 247, 245, 0.35) 55%,
+    transparent 80%
+  );
+  transform: translateX(-150%);
+  opacity: 0;
+}
+
+.shimmer-active {
+  animation: shimmerSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+}
+
+@keyframes floatSparkle {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-28px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.sparkle-particle {
+  position: absolute;
+  pointer-events: none;
+  animation: floatSparkle 1.2s ease-out forwards;
 }
 
 /* Custom audio range input */
@@ -107,7 +179,7 @@ input[type='range'].ember-range::-webkit-slider-runnable-track,
 input[type='range'].brand-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(242, 162, 162, 0.25);
 }
 
 input[type='range'].ember-range::-webkit-slider-thumb,
@@ -117,8 +189,8 @@ input[type='range'].brand-range::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #1db954;
-  border: 2px solid #0a0a0a;
+  background: #f2a2a2;
+  border: 2px solid #240a13;
   margin-top: -5px;
 }
 
@@ -126,7 +198,7 @@ input[type='range'].ember-range::-moz-range-track,
 input[type='range'].brand-range::-moz-range-track {
   height: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(242, 162, 162, 0.25);
 }
 
 input[type='range'].ember-range::-moz-range-thumb,
@@ -134,12 +206,13 @@ input[type='range'].brand-range::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #1db954;
-  border: 2px solid #0a0a0a;
+  background: #f2a2a2;
+  border: 2px solid #240a13;
 }
 
 @keyframes eqBar {
-  0%, 100% {
+  0%,
+  100% {
     transform: scaleY(0.28);
   }
   50% {

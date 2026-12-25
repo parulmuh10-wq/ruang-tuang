@@ -1,0 +1,16 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="16" fill="#240A13"/>
+  <defs>
+    <linearGradient id="tertautFavGrad" x1="10" y1="16" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2A2A2"/>
+      <stop offset="100%" stop-color="#F7C5B8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 11)">
+    <path d="M20 9C12.8203 9 7 14.3726 7 21C7 27.6274 12.8203 33 20 33C25.5 33 29.2 29.4 32 25.5" stroke="url(#tertautFavGrad)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M44 33C51.1797 33 57 27.6274 57 21C57 14.3726 51.1797 9 44 9C38.5 9 34.8 12.6 32 16.5" stroke="url(#tertautFavGrad)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M20 9C26.5 9 30.8 15.2 35.2 21.5C38.2 25.8 40.6 33 44 33" stroke="url(#tertautFavGrad)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M27.5 23.2L36.5 18.8" stroke="#240A13" stroke-width="8" stroke-linecap="round"/>
+    <path d="M44 9C37.5 9 33.2 15.2 28.8 21.5C25.8 25.8 23.4 33 20 33" stroke="url(#tertautFavGrad)" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+</svg>

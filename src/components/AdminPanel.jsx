@@ -37,7 +37,7 @@ const STATUS_BADGES = {
   },
   approved: {
     label: 'Lunas / Disetujui',
-    cls: 'bg-[#1DB954]/20 text-[#6EE294] border-[#1DB954]/45',
+    cls: 'bg-rosegold-start/20 text-rosegold-end border-rosegold-start/45',
     icon: CheckCircle2,
   },
   rejected: {
@@ -162,17 +162,17 @@ export default function AdminPanel({ onExit }) {
     .reduce((sum, o) => sum + (o.amount || 0), 0)
 
   return (
-    <div className="min-h-[100dvh] bg-[#0A0A0A] px-4 py-8 text-white sm:px-6 lg:px-10">
+    <div className="min-h-[100dvh] bg-maroon-deep px-4 py-8 text-cream-main sm:px-6 lg:px-10">
       <div className="mx-auto max-w-6xl">
         {/* Top Bar */}
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <BrandMark size={34} />
-            <div>
-              <h1 className="font-display text-lg font-bold tracking-[0.02em] text-white sm:text-xl">
-                Panel Admin <span className="text-[#1ED760]">Ruang Tuang</span>
+            <BrandMark compact />
+            <div className="border-l border-rosegold-start/20 pl-3">
+              <h1 className="font-display text-lg font-bold tracking-[0.02em] text-cream-main sm:text-xl">
+                Panel Admin
               </h1>
-              <p className="text-xs text-white/55">
+              <p className="text-xs text-cream-soft/70">
                 Verifikasi bukti pembayaran QRIS &amp; kelola link kartu
               </p>
             </div>
@@ -183,7 +183,7 @@ export default function AdminPanel({ onExit }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="focus-brand inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-display text-xs font-semibold text-white/80 hover:bg-white/15"
+                className="focus-brand inline-flex items-center gap-1.5 rounded-full border border-rosegold-start/25 bg-white/5 px-4 py-2 font-display text-xs font-semibold text-cream-main hover:bg-rosegold-start/15"
               >
                 <LogOut size={14} />
                 Keluar
@@ -192,7 +192,7 @@ export default function AdminPanel({ onExit }) {
             <button
               type="button"
               onClick={onExit}
-              className="focus-brand inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.06em] text-[#07110A] hover:bg-[#1ED760]"
+              className="focus-brand bg-rosegold-gradient inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.06em] text-maroon-deep hover:brightness-105"
             >
               <ArrowLeft size={14} />
               Kembali ke Web
@@ -209,17 +209,17 @@ export default function AdminPanel({ onExit }) {
 
         {checkingAuth ? (
           <div className="flex min-h-[50vh] items-center justify-center">
-            <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#1DB954] border-t-transparent" />
+            <div className="h-9 w-9 animate-spin rounded-full border-2 border-rosegold-start border-t-transparent" />
           </div>
         ) : !session ? (
-          <div className="mx-auto mt-10 max-w-md rounded-3xl border border-white/14 bg-[#111111] p-7 shadow-glass sm:p-8">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1DB954]/20 text-[#1ED760]">
+          <div className="glass-card mx-auto mt-10 max-w-md rounded-3xl p-7 shadow-glass sm:p-8">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rosegold-start/20 text-rosegold-end">
               <ShieldCheck size={24} />
             </div>
             <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em]">
               Masuk Admin
             </h2>
-            <p className="mt-1.5 text-sm text-white/65">
+            <p className="mt-1.5 text-sm text-cream-soft">
               Login menggunakan akun Supabase Admin untuk melihat pesanan dan bukti transfer QRIS.
             </p>
 
@@ -227,7 +227,7 @@ export default function AdminPanel({ onExit }) {
               <div>
                 <label
                   htmlFor="admin-email"
-                  className="mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65"
+                  className="mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-cream-soft"
                 >
                   Email Admin
                 </label>
@@ -237,15 +237,15 @@ export default function AdminPanel({ onExit }) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@ruangtuang.com"
-                  className="w-full rounded-2xl border border-white/12 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#1DB954] focus:outline-none"
+                  placeholder="admin@tertaut.id"
+                  className="w-full rounded-2xl border border-rosegold-start/25 bg-maroon-deep/75 px-4 py-3 text-sm text-cream-main placeholder:text-cream-soft/35 focus:border-rosegold-start focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="admin-password"
-                  className="mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65"
+                  className="mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-cream-soft"
                 >
                   Password
                 </label>
@@ -256,7 +256,7 @@ export default function AdminPanel({ onExit }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-2xl border border-white/12 bg-black/50 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#1DB954] focus:outline-none"
+                  className="w-full rounded-2xl border border-rosegold-start/25 bg-maroon-deep/75 px-4 py-3 text-sm text-cream-main placeholder:text-cream-soft/35 focus:border-rosegold-start focus:outline-none"
                 />
               </div>
 
@@ -269,16 +269,16 @@ export default function AdminPanel({ onExit }) {
               <button
                 type="submit"
                 disabled={signingIn}
-                className="focus-brand w-full rounded-full bg-[#1DB954] px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.08em] text-[#07110A] transition-colors hover:bg-[#1ED760] disabled:opacity-60"
+                className="focus-brand bg-rosegold-gradient w-full rounded-full px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.08em] text-maroon-deep transition-all hover:brightness-105 disabled:opacity-60"
               >
                 {signingIn ? 'Memverifikasi...' : 'Masuk ke Panel Admin'}
               </button>
             </form>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-black/40 p-4 text-[11px] leading-relaxed text-white/55">
-              <strong className="text-white/80">Catatan Setup Pertama:</strong> Buat akun admin di
+            <div className="mt-6 rounded-2xl border border-rosegold-start/15 bg-maroon-deep/55 p-4 text-[11px] leading-relaxed text-cream-soft/75">
+              <strong className="text-cream-main">Catatan Setup Pertama:</strong> Buat akun admin di
               Supabase Dashboard → Authentication → Users, lalu beri `app_metadata`:{' '}
-              <code className="text-[#5CEB8B]">{'{"role":"admin"}'}</code> agar dapat mengakses tabel
+              <code className="text-rosegold-end">{'{"role":"admin"}'}</code> agar dapat mengakses tabel
               pesanan sesuai kebijakan RLS.
             </div>
           </div>
@@ -286,8 +286,8 @@ export default function AdminPanel({ onExit }) {
           <div className="space-y-6">
             {/* Stat Row */}
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <div className="rounded-3xl bg-white p-5 text-[#07110A]">
-                <p className="text-xs font-medium text-[#3F4A42]">Total Pesanan</p>
+              <div className="rounded-3xl bg-cream-main p-5 text-maroon-deep">
+                <p className="text-xs font-medium text-maroon-plum">Total Pesanan</p>
                 <p className="mt-1 font-display text-3xl font-bold tabular-nums">{orders.length}</p>
               </div>
               <div className="glass-panel rounded-3xl p-5">
@@ -296,13 +296,13 @@ export default function AdminPanel({ onExit }) {
                   {pendingCount}
                 </p>
               </div>
-              <div className="rounded-3xl bg-[#1DB954] p-5 text-[#07110A]">
-                <p className="text-xs font-semibold text-[#072612]">Lunas / Disetujui</p>
+              <div className="bg-rosegold-gradient rounded-3xl p-5 text-maroon-deep">
+                <p className="text-xs font-semibold text-maroon-plum">Lunas / Disetujui</p>
                 <p className="mt-1 font-display text-3xl font-bold tabular-nums">{approvedCount}</p>
               </div>
-              <div className="brand-glow-card rounded-3xl border border-[#1DB954]/30 p-5">
-                <p className="text-xs font-medium text-white/70">Omzet Terverifikasi</p>
-                <p className="mt-1 font-display text-2xl font-bold text-[#5CEB8B] tabular-nums sm:text-3xl">
+              <div className="brand-glow-card rounded-3xl border border-rosegold-start/30 p-5">
+                <p className="text-xs font-medium text-cream-soft">Omzet Terverifikasi</p>
+                <p className="mt-1 font-display text-2xl font-bold text-rosegold-end tabular-nums sm:text-3xl">
                   {formatIDR(totalRevenue)}
                 </p>
               </div>
@@ -370,7 +370,7 @@ export default function AdminPanel({ onExit }) {
                   return (
                     <div
                       key={order.id}
-                      className="flex flex-col gap-5 rounded-3xl border border-white/12 bg-[#111111] p-5 md:flex-row md:items-center md:justify-between"
+                      className="glass-card flex flex-col gap-5 rounded-3xl p-5 md:flex-row md:items-center md:justify-between"
                     >
                       <div className="flex items-start gap-4">
                         <button
@@ -402,10 +402,10 @@ export default function AdminPanel({ onExit }) {
                             </span>
                           </div>
 
-                          <p className="font-display text-base font-bold text-white">
+                          <p className="font-display text-base font-bold text-cream-main">
                             {order.sender_name}{' '}
-                            <span className="font-normal text-white/45">→</span>{' '}
-                            <span className="text-[#5CEB8B]">{order.recipient_name}</span>
+                            <span className="font-normal text-cream-soft/50">→</span>{' '}
+                            <span className="text-rosegold-end">{order.recipient_name}</span>
                           </p>
 
                           <p className="text-xs text-white/60 tabular-nums">
@@ -422,7 +422,7 @@ export default function AdminPanel({ onExit }) {
                                   className="focus-brand inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/85 hover:bg-white/15"
                                 >
                                   {copiedSlug === order.card_slug ? (
-                                    <Check size={12} className="text-[#1ED760]" />
+                                    <Check size={12} className="text-rosegold-end" />
                                   ) : (
                                     <Copy size={12} />
                                   )}
@@ -431,7 +431,7 @@ export default function AdminPanel({ onExit }) {
                                 <button
                                   type="button"
                                   onClick={() => setQrModalOrder(order)}
-                                  className="focus-brand inline-flex items-center gap-1 rounded-full border border-[#1DB954]/45 bg-[#1DB954]/12 px-3 py-1 text-[11px] font-semibold text-[#5CEB8B] hover:bg-[#1DB954] hover:text-[#07110A]"
+                                  className="focus-brand inline-flex items-center gap-1 rounded-full border border-rosegold-start/40 bg-rosegold-start/15 px-3 py-1 text-[11px] font-semibold text-rosegold-end hover:bg-rosegold-gradient hover:text-maroon-deep"
                                 >
                                   <QrCode size={12} />
                                   QR Love
@@ -447,11 +447,11 @@ export default function AdminPanel({ onExit }) {
                                 </a>
                                 <a
                                   href={`https://wa.me/${formatWaNumber(order.buyer_contact)}?text=${encodeURIComponent(
-                                    `Halo kak! Pembayaran Ruang Tuang #${order.order_code} sudah kami konfirmasi lunas.\n\nIni link kartu ucapan spesial untuk ${order.recipient_name}:\n${getShareUrl(order.card_slug)}\n\nTerima kasih sudah memesan di Ruang Tuang!`
+                                    `Halo kak! Pembayaran tertaut #${order.order_code} sudah kami konfirmasi lunas.\n\nIni link kartu ucapan spesial untuk ${order.recipient_name}:\n${getShareUrl(order.card_slug)}\n\nTerima kasih sudah memesan di tertaut!`
                                   )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="focus-brand inline-flex items-center gap-1 rounded-full bg-[#1DB954] px-3 py-1 text-[11px] font-bold text-[#07110A] hover:bg-[#1ED760]"
+                                  className="focus-brand bg-rosegold-gradient inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold text-maroon-deep hover:brightness-105"
                                 >
                                   Kirim Link WA
                                 </a>
@@ -471,7 +471,7 @@ export default function AdminPanel({ onExit }) {
                           <button
                             type="button"
                             onClick={() => handleStatus(order, 'approved')}
-                            className="focus-brand inline-flex items-center gap-1.5 rounded-full bg-[#1DB954] px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.06em] text-[#07110A] hover:bg-[#1ED760]"
+                            className="focus-brand bg-rosegold-gradient inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.06em] text-maroon-deep hover:brightness-105"
                           >
                             <Check size={14} />
                             Setujui &amp; Aktifkan

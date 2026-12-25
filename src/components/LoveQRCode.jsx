@@ -63,49 +63,49 @@ export default function LoveQRCode({
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    // Deep luxury emerald-obsidian card backdrop
+    // Deep maroon + rose gold luxury card backdrop
     const bgGrad = ctx.createLinearGradient(0, 0, W, H)
-    bgGrad.addColorStop(0, '#0B1D12')
-    bgGrad.addColorStop(0.45, '#070F0A')
-    bgGrad.addColorStop(1, '#092214')
+    bgGrad.addColorStop(0, '#4E162C')
+    bgGrad.addColorStop(0.45, '#240A13')
+    bgGrad.addColorStop(1, '#361020')
     ctx.fillStyle = bgGrad
     ctx.fillRect(0, 0, W, H)
 
     // Soft ambient radial glow behind heart
     const rad = ctx.createRadialGradient(W / 2, 620, 60, W / 2, 620, 520)
-    rad.addColorStop(0, 'rgba(29, 185, 84, 0.36)')
-    rad.addColorStop(0.55, 'rgba(29, 185, 84, 0.12)')
-    rad.addColorStop(1, 'rgba(7, 15, 10, 0)')
+    rad.addColorStop(0, 'rgba(242, 162, 162, 0.34)')
+    rad.addColorStop(0.55, 'rgba(125, 41, 72, 0.18)')
+    rad.addColorStop(1, 'rgba(36, 10, 19, 0)')
     ctx.fillStyle = rad
     ctx.fillRect(0, 0, W, H)
 
     // Outer subtle card border
     drawRoundedRect(ctx, 42, 42, W - 84, H - 84, 60)
-    ctx.strokeStyle = 'rgba(110, 226, 148, 0.28)'
+    ctx.strokeStyle = 'rgba(242, 162, 162, 0.32)'
     ctx.lineWidth = 3
     ctx.stroke()
 
     // Top eyebrow pill
-    ctx.font = '700 24px "Space Grotesk", system-ui, sans-serif'
-    ctx.fillStyle = '#5CEB8B'
+    ctx.font = '700 24px "Nunito", system-ui, sans-serif'
+    ctx.fillStyle = '#F7C5B8'
     ctx.textAlign = 'center'
-    ctx.fillText('SCAN UNTUK MEMBUKA PLAYLIST', W / 2, 130)
+    ctx.fillText('SCAN UNTUK MEMBUKA KARTU', W / 2, 130)
 
     // Recipient title
     ctx.font = 'italic 600 68px "Cormorant Garamond", Georgia, serif'
-    ctx.fillStyle = '#FFFFFF'
+    ctx.fillStyle = '#FFF7F5'
     ctx.fillText(`Untuk ${recipient.slice(0, 22)}`, W / 2, 212)
 
-    ctx.font = '500 26px "Plus Jakarta Sans", system-ui, sans-serif'
-    ctx.fillStyle = 'rgba(255,255,255,0.68)'
+    ctx.font = '500 26px "Inter", system-ui, sans-serif'
+    ctx.fillStyle = 'rgba(226, 198, 204, 0.85)'
     ctx.fillText(`Dari ${sender.slice(0, 24)}`, W / 2, 258)
 
     // Decorative little hearts
     const miniHearts = [
-      { x: 165, y: 400, s: 34, c: 'rgba(29,185,84,0.45)' },
-      { x: 920, y: 410, s: 30, c: 'rgba(92,235,139,0.42)' },
-      { x: 145, y: 800, s: 24, c: 'rgba(92,235,139,0.35)' },
-      { x: 935, y: 780, s: 28, c: 'rgba(29,185,84,0.45)' },
+      { x: 165, y: 400, s: 34, c: 'rgba(242,162,162,0.45)' },
+      { x: 920, y: 410, s: 30, c: 'rgba(247,197,184,0.42)' },
+      { x: 145, y: 800, s: 24, c: 'rgba(247,197,184,0.35)' },
+      { x: 935, y: 780, s: 28, c: 'rgba(242,162,162,0.45)' },
     ]
     miniHearts.forEach((mh) => {
       traceHeartPath(ctx, mh.x, mh.y, mh.s)
@@ -117,16 +117,16 @@ export default function LoveQRCode({
     const heartSize = 760
     const heartTopY = 305
     ctx.save()
-    ctx.shadowColor = 'rgba(29, 185, 84, 0.45)'
+    ctx.shadowColor = 'rgba(242, 162, 162, 0.45)'
     ctx.shadowBlur = 55
     traceHeartPath(ctx, W / 2, heartTopY, heartSize)
     ctx.fillStyle = '#FFFFFF'
     ctx.fill()
     ctx.restore()
 
-    // Crisp inner emerald heart outline
+    // Crisp inner rose-gold heart outline
     traceHeartPath(ctx, W / 2, heartTopY, heartSize)
-    ctx.strokeStyle = '#1DB954'
+    ctx.strokeStyle = '#F2A2A2'
     ctx.lineWidth = 10
     ctx.stroke()
 
@@ -157,7 +157,7 @@ export default function LoveQRCode({
         const centerDist = Math.hypot(x + moduleSize / 2 - W / 2, y + moduleSize / 2 - (qrY + qrArea / 2))
         if (centerDist < 34) continue
 
-        ctx.fillStyle = isFinder(r, c) ? '#07140C' : '#0D3B20'
+        ctx.fillStyle = isFinder(r, c) ? '#1B070F' : '#3A1121'
         if (isFinder(r, c)) {
           ctx.fillRect(x, y, moduleSize + 0.4, moduleSize + 0.4)
         } else {
@@ -167,23 +167,23 @@ export default function LoveQRCode({
       }
     }
 
-    // Center mini emerald heart emblem (safely inside ECC 'H' 30% tolerance!)
+    // Center mini rose-gold/maroon heart emblem (safely inside ECC 'H' 30% tolerance!)
     ctx.beginPath()
     ctx.arc(W / 2, qrY + qrArea / 2, 34, 0, Math.PI * 2)
     ctx.fillStyle = '#FFFFFF'
     ctx.fill()
     traceHeartPath(ctx, W / 2, qrY + qrArea / 2 - 20, 42)
-    ctx.fillStyle = '#1DB954'
+    ctx.fillStyle = '#7D2948'
     ctx.fill()
 
     // Footer text
-    ctx.font = '700 32px "Space Grotesk", system-ui, sans-serif'
-    ctx.fillStyle = '#FFFFFF'
+    ctx.font = '700 32px "Nunito", system-ui, sans-serif'
+    ctx.fillStyle = '#FFF7F5'
     ctx.fillText(playlistTitle.slice(0, 28), W / 2, 1148)
 
-    ctx.font = '500 23px "Plus Jakarta Sans", system-ui, sans-serif'
-    ctx.fillStyle = '#5CEB8B'
-    ctx.fillText('Ruang Tuang · Spotify Wrapped Edition', W / 2, 1196)
+    ctx.font = '600 23px "Inter", system-ui, sans-serif'
+    ctx.fillStyle = '#F7C5B8'
+    ctx.fillText('tertaut · Kartu Ucapan Digital', W / 2, 1196)
 
     const hashMatch = url.match(/#k=([a-zA-Z0-9_-]+)/)
     if (hashMatch) {
@@ -208,7 +208,7 @@ export default function LoveQRCode({
   return (
     <div className="flex flex-col items-center gap-3">
       <div
-        className={`overflow-hidden rounded-3xl border border-[#1DB954]/30 bg-[#070F0A] shadow-glass ${
+        className={`overflow-hidden rounded-3xl border border-rosegold-start/30 bg-maroon-deep shadow-glass ${
           compact ? 'w-48' : 'w-full max-w-[270px]'
         }`}
       >
@@ -223,14 +223,14 @@ export default function LoveQRCode({
         <button
           type="button"
           onClick={handleDownload}
-          className="focus-brand inline-flex items-center gap-2 rounded-full bg-[#1DB954] px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.08em] text-[#07110A] transition-colors hover:bg-[#1ED760]"
+          className="focus-brand bg-rosegold-gradient inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.08em] text-maroon-deep transition-all hover:brightness-105"
         >
           <Download size={14} />
           Download QR Love (PNG)
         </button>
       )}
-      <p className="inline-flex items-center gap-1 text-[11px] text-white/55">
-        <Heart size={11} className="text-[#1ED760]" fill="currentColor" />
+      <p className="inline-flex items-center gap-1 text-[11px] text-cream-soft/75">
+        <Heart size={11} className="text-rosegold-start" fill="currentColor" />
         Arahkan kamera HP ke QR untuk langsung membuka kartu
       </p>
     </div>

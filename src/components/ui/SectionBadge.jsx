@@ -3,17 +3,19 @@ import React from 'react'
 export default function SectionBadge({ label, tone = 'dark', className = '' }) {
   const toneClass =
     tone === 'light'
-      ? 'bg-[#07110A]/8 border-[#07110A]/15 text-[#07110A]'
-      : tone === 'green'
-        ? 'bg-[#07110A]/12 border-[#07110A]/20 text-[#07110A]'
-        : 'bg-white/10 border-white/15 text-white/90 backdrop-blur-md'
+      ? 'bg-cream-main/90 border-rosegold-start/30 text-maroon-deep'
+      : tone === 'rosegold' || tone === 'green'
+        ? 'bg-rosegold-start/15 border-rosegold-start/35 text-rosegold-end'
+        : 'glass-card text-rosegold-end'
 
   const dotClass =
-    tone === 'green' ? 'bg-[#07110A]' : 'bg-[#1ED760] shadow-[0_0_10px_rgba(30,215,96,0.9)]'
+    tone === 'light'
+      ? 'bg-maroon-mauve'
+      : 'bg-rosegold-start shadow-[0_0_10px_rgba(242,162,162,0.85)]'
 
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] ${toneClass} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-display text-[11px] font-bold uppercase tracking-[0.14em] ${toneClass} ${className}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${dotClass}`} />
       {label}

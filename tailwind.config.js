@@ -5,29 +5,42 @@ export default {
     extend: {
       colors: {
         obsidian: {
-          DEFAULT: '#0A0A0A',
-          soft: '#111111',
-          elevated: '#171717',
-          border: 'rgba(255, 255, 255, 0.14)',
+          DEFAULT: '#240A13',
+          soft: '#2E0D19',
+          elevated: '#381020',
+          border: 'rgba(242, 162, 162, 0.18)',
+        },
+        maroon: {
+          deep: '#240A13',
+          plum: '#4E162C',
+          mauve: '#7D2948',
+        },
+        rosegold: {
+          start: '#F2A2A2',
+          end: '#F7C5B8',
+        },
+        cream: {
+          main: '#FFF7F5',
+          soft: '#E2C6CC',
         },
         brand: {
-          DEFAULT: '#1DB954',
-          bright: '#1ED760',
-          deep: '#107A37',
-          soft: '#5CEB8B',
+          DEFAULT: '#F2A2A2',
+          bright: '#F7C5B8',
+          deep: '#4E162C',
+          soft: '#F7C5B8',
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['Nunito', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
         editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
       },
       borderRadius: {
         '4xl': '2rem',
       },
       boxShadow: {
-        glass: '0 24px 60px -24px rgba(0, 0, 0, 0.75)',
-        brand: '0 20px 50px -18px rgba(29, 185, 84, 0.5)',
+        glass: '0 24px 60px -24px rgba(10, 2, 6, 0.8)',
+        brand: '0 18px 42px -14px rgba(242, 162, 162, 0.32)',
       },
       animation: {
         'float-slow': 'floatSlow 7s ease-in-out infinite',
