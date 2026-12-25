@@ -236,7 +236,7 @@ export default function App() {
           onExit={handleExitRecipient}
         />
       ) : (
-        <div className="min-h-screen text-cream-main">
+        <div className="min-h-screen bg-white text-maroon-deep">
           {cloudError && (
             <div className="glass-dark fixed inset-x-4 top-24 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-red-400/40 px-4 py-3 text-xs text-red-200 shadow-glass">
               <span>{cloudError}</span>

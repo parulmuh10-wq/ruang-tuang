@@ -9,9 +9,10 @@ const NAV_ITEMS = [
   { id: 'harga', label: 'Harga' },
 ]
 
-export function BrandMark({ compact = false }) {
+export function BrandMark({ compact = false, tone = 'light' }) {
   const uid = useId().replace(/:/g, '')
   const gradId = `tertautLogoGrad_${uid}`
+  const isDarkInk = tone === 'dark'
 
   return (
     <span className="group inline-flex items-center gap-2.5">
@@ -26,8 +27,8 @@ export function BrandMark({ compact = false }) {
       >
         <defs>
           <linearGradient id={gradId} x1="4" y1="6" x2="60" y2="36" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F2A2A2" />
-            <stop offset="100%" stopColor="#F7C5B8" />
+            <stop offset="0%" stopColor={isDarkInk ? '#7D2948' : '#F2A2A2'} />
+            <stop offset="100%" stopColor={isDarkInk ? '#C86D82' : '#F7C5B8'} />
           </linearGradient>
         </defs>
         <path
@@ -50,10 +51,10 @@ export function BrandMark({ compact = false }) {
         />
         <path
           d="M27.5 23.2L36.5 18.8"
-          stroke="#240A13"
+          stroke={isDarkInk ? '#FFFFFF' : '#240A13'}
           strokeWidth="8"
           strokeLinecap="round"
-          opacity="0.4"
+          opacity={isDarkInk ? '0.65' : '0.4'}
         />
         <path
           d="M44 9C37.5 9 33.2 15.2 28.8 21.5C25.8 25.8 23.4 33 20 33"
@@ -63,9 +64,9 @@ export function BrandMark({ compact = false }) {
         />
       </svg>
       <span
-        className={`font-display font-extrabold lowercase tracking-tight text-cream-main ${
-          compact ? 'text-xl' : 'text-2xl'
-        }`}
+        className={`font-display font-extrabold lowercase tracking-tight ${
+          isDarkInk ? 'text-maroon-deep' : 'text-cream-main'
+        } ${compact ? 'text-xl' : 'text-2xl'}`}
       >
         tertaut
       </span>
@@ -82,8 +83,8 @@ export default function Navbar({ activeSection, onNavigate, onOpenCheckStatus })
   }
 
   return (
-    <header className="glass-dark sticky top-0 z-40 border-b border-rosegold-start/15 text-cream-main">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-rosegold-start/15 bg-maroon-deep/95 text-cream-main backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
         <button
           type="button"
           onClick={() => handleLink('beranda')}

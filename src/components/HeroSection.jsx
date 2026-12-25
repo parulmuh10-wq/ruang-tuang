@@ -9,7 +9,7 @@ export default function HeroSection({
   return (
     <section
       id="beranda"
-      className="relative overflow-hidden px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8"
+      className="tertaut-hero-gradient relative overflow-hidden px-4 pb-20 pt-14 text-cream-main sm:px-6 sm:pb-24 sm:pt-20 lg:px-8"
     >
       {/* Cahaya halus dekoratif khas tertaut */}
       <div

@@ -3,16 +3,20 @@ import { ArrowUpRight } from 'lucide-react'
 
 const VARIANTS = {
   ember: {
-    btn: 'bg-rosegold-gradient text-maroon-deep hover:brightness-105 shadow-brand',
-    circle: 'bg-maroon-deep text-rosegold-end',
+    btn: 'bg-maroon-plum text-white hover:bg-maroon-mauve shadow-sm',
+    circle: 'bg-rosegold-gradient text-maroon-deep',
   },
   brand: {
+    btn: 'bg-maroon-plum text-white hover:bg-maroon-mauve shadow-sm',
+    circle: 'bg-rosegold-gradient text-maroon-deep',
+  },
+  rosegold: {
     btn: 'bg-rosegold-gradient text-maroon-deep hover:brightness-105 shadow-brand',
     circle: 'bg-maroon-deep text-rosegold-end',
   },
   white: {
-    btn: 'bg-cream-main text-maroon-deep hover:bg-rosegold-end/90',
-    circle: 'bg-maroon-deep text-cream-main',
+    btn: 'bg-white text-maroon-deep border border-[#E5D4D8] hover:bg-[#FAF5F6]',
+    circle: 'bg-maroon-plum text-white',
   },
   glass: {
     btn: 'bg-white/10 text-cream-main border border-rosegold-start/30 hover:bg-rosegold-start/15 backdrop-blur-md',

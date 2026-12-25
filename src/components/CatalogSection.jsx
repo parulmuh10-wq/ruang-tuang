@@ -31,19 +31,19 @@ export default function CatalogSection({
   return (
     <section
       id="katalog"
-      className="border-t border-rosegold-start/15 px-4 py-16 text-cream-main sm:px-6 sm:py-24 lg:px-8"
+      className="border-t border-[#F2E7E9] bg-white px-4 py-16 text-maroon-deep sm:px-6 sm:py-24 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
         {/* Header Katalog */}
         <div className="mb-10 text-center">
-          <span className="text-xs font-semibold uppercase tracking-widest text-rosegold-start">
+          <span className="text-xs font-semibold uppercase tracking-widest text-maroon-mauve">
             Inspirasi Desain · Langkah 2
           </span>
-          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-cream-main sm:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-maroon-deep sm:text-4xl">
             Gaya Kartu untuk{' '}
-            <span className="text-rosegold-gradient">{activeCategory.label}</span>
+            <span className="text-maroon-gradient">{activeCategory.label}</span>
           </h2>
-          <p className="mx-auto mt-2.5 max-w-2xl text-sm text-cream-soft sm:text-base">
+          <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[#654B53] sm:text-base">
             Pilih salah satu gaya kartu populer di bawah ini dan langsung sesuaikan foto, lagu
             MP3, serta ucapan personalmu di Studio.
           </p>
@@ -63,8 +63,8 @@ export default function CatalogSection({
                   onClick={() => onSelectCategory(cat, false)}
                   className={`focus-brand rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-rosegold-gradient text-maroon-deep shadow-brand'
-                      : 'border border-rosegold-start/25 bg-maroon-deep/50 text-cream-soft hover:border-rosegold-start/60 hover:text-cream-main'
+                      ? 'bg-maroon-plum text-white shadow-sm'
+                      : 'border border-[#E6D6D9] bg-white text-[#5E444C] hover:border-maroon-mauve hover:text-maroon-deep'
                   }`}
                 >
                   {cat.label}
@@ -79,14 +79,14 @@ export default function CatalogSection({
           {/* Featured Style 1: Gaya Spotify Wrapped + Video Tutorial */}
           <div
             id="tutorial"
-            className="glass-card flex flex-col items-center gap-6 rounded-3xl p-6 shadow-glass sm:flex-row sm:p-8 lg:col-span-6"
+            className="flex flex-col items-center gap-6 rounded-3xl border border-[#EDE0E2] bg-[#FCF9FA] p-6 shadow-[0_6px_24px_rgba(36,10,19,0.04)] sm:flex-row sm:p-8 lg:col-span-6"
           >
             <div className="shrink-0">
-              <div className="bg-rosegold-gradient mb-2.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.06em] text-maroon-deep shadow">
+              <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-maroon-plum px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.06em] text-rosegold-end shadow-xs">
                 <Volume2 size={12} />
                 Panduan Spotify Wrapped
               </div>
-              <div className="aspect-[9/16] w-[180px] overflow-hidden rounded-2xl border border-rosegold-start/30 bg-black shadow-2xl sm:w-[195px]">
+              <div className="aspect-[9/16] w-[180px] overflow-hidden rounded-2xl border border-[#E6D5D9] bg-black shadow-lg sm:w-[195px]">
                 <video
                   src="./videos/tutorial-ruang-tuang.mp4?v=3"
                   controls
@@ -100,27 +100,27 @@ export default function CatalogSection({
             </div>
 
             <div className="min-w-0 flex-1 space-y-4 text-center sm:text-left">
-              <span className="inline-block rounded-full border border-rosegold-start/30 bg-rosegold-start/15 px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-rosegold-end">
+              <span className="inline-block rounded-full border border-[#EED5DA] bg-white px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-maroon-mauve">
                 Terpopuler · {activeCategory.label}
               </span>
 
               <div>
-                <h3 className="font-display text-2xl font-extrabold tracking-tight text-cream-main">
+                <h3 className="font-display text-2xl font-extrabold tracking-tight text-maroon-deep">
                   {spotifyTpl.shortName} — {activeCategory.playlistTitle}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-cream-soft text-pretty sm:text-sm">
-                  6 slide story interaktif ala <strong className="text-cream-main">Spotify Wrapped</strong>{' '}
-                  khusus momen <strong className="text-cream-main">{activeCategory.label}</strong>:
+                <p className="mt-2 text-xs leading-relaxed text-[#5D434B] text-pretty sm:text-sm">
+                  6 slide story interaktif ala <strong className="text-maroon-deep">Spotify Wrapped</strong>{' '}
+                  khusus momen <strong className="text-maroon-deep">{activeCategory.label}</strong>:
                   hitung hari kebersamaan, Top 4 momen &amp; foto, upload MP3 sendiri, Aura Mood,
                   Voucher &amp; Kartu Balasan.
                 </p>
               </div>
 
               <div className="flex items-baseline justify-center gap-2.5 pt-1 sm:justify-start">
-                <span className="text-rosegold-gradient font-display text-3xl font-extrabold tabular-nums">
+                <span className="font-display text-3xl font-extrabold tabular-nums text-maroon-plum">
                   {formatIDR(spotifyTpl.price)}
                 </span>
-                <span className="rounded-full border border-rosegold-start/25 bg-maroon-deep/70 px-2.5 py-0.5 text-[11px] font-semibold text-cream-soft">
+                <span className="rounded-full border border-[#EDE0E2] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-maroon-mauve">
                   Bayar QRIS
                 </span>
               </div>
@@ -129,7 +129,7 @@ export default function CatalogSection({
                 <button
                   type="button"
                   onClick={() => onUseCategoryAndStyle(activeCategory, spotifyTpl)}
-                  className="focus-brand bg-rosegold-gradient inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-maroon-deep shadow-brand transition-all hover:brightness-105 active:scale-95 sm:text-sm"
+                  className="focus-brand inline-flex items-center gap-2 rounded-full bg-maroon-plum px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-maroon-mauve active:scale-95 sm:text-sm"
                 >
                   Pakai Spotify Wrapped
                   <ArrowRight size={14} />
@@ -137,7 +137,7 @@ export default function CatalogSection({
                 <button
                   type="button"
                   onClick={() => openPreview(spotifyTpl)}
-                  className="focus-brand inline-flex items-center gap-1.5 rounded-full border border-rosegold-start/35 bg-white/5 px-4 py-2.5 text-xs font-semibold text-cream-main transition-colors hover:bg-rosegold-start/15"
+                  className="focus-brand inline-flex items-center gap-1.5 rounded-full border border-[#E2D0D4] bg-white px-4 py-2.5 text-xs font-semibold text-maroon-deep transition-colors hover:border-maroon-mauve"
                 >
                   <Eye size={14} />
                   Preview
@@ -149,9 +149,9 @@ export default function CatalogSection({
           {/* Right Column: Surat Elegan, Scrapbook & QR Love */}
           <div className="flex flex-col justify-between gap-4 lg:col-span-6">
             {/* Style 2: Surat & Undangan Elegan */}
-            <article className="glass-card flex items-center justify-between gap-4 rounded-3xl p-4 sm:p-5 transition-all hover:border-rosegold-start/45">
+            <article className="flex items-center justify-between gap-4 rounded-3xl border border-[#ECE0E2] bg-white p-4 shadow-[0_4px_14px_rgba(36,10,19,0.03)] transition-all hover:border-maroon-mauve/45 sm:p-5">
               <div className="flex min-w-0 items-center gap-4">
-                <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-rosegold-start/30 sm:size-20">
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-[#EFE2E4] sm:size-20">
                   <img
                     src={activeCategory.image}
                     alt={`${editorialTpl.name} - ${activeCategory.label}`}
@@ -160,15 +160,15 @@ export default function CatalogSection({
                   />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="truncate font-display text-sm font-bold text-cream-main sm:text-base">
+                  <h4 className="truncate font-display text-sm font-bold text-maroon-deep sm:text-base">
                     {editorialTpl.name}
                   </h4>
-                  <span className="mt-1 inline-block rounded-full border border-rosegold-start/25 bg-rosegold-start/15 px-2.5 py-0.5 text-[11px] font-semibold text-rosegold-end">
+                  <span className="mt-1 inline-block rounded-full bg-[#FAF0F2] px-2.5 py-0.5 text-[11px] font-semibold text-maroon-mauve">
                     {activeCategory.id === 'Wedding'
                       ? 'Rekomendasi Wedding'
                       : 'Tipografi Serif + Segel Amplop'}
                   </span>
-                  <p className="mt-1 truncate text-xs text-cream-soft">
+                  <p className="mt-1 truncate text-xs text-[#654B53]">
                     {formatIDR(editorialTpl.price)} · Surat panjang, foto &amp; MP3 latar
                   </p>
                 </div>
@@ -178,7 +178,7 @@ export default function CatalogSection({
                   type="button"
                   onClick={() => openPreview(editorialTpl)}
                   aria-label={`Preview ${editorialTpl.name}`}
-                  className="focus-brand flex size-10 items-center justify-center rounded-full border border-rosegold-start/30 bg-maroon-deep/60 text-cream-main transition-colors hover:bg-rosegold-start/15"
+                  className="focus-brand flex size-10 items-center justify-center rounded-full border border-[#E6D6D9] bg-[#FAF6F7] text-maroon-deep transition-colors hover:border-maroon-mauve"
                 >
                   <Eye size={16} />
                 </button>
@@ -186,7 +186,7 @@ export default function CatalogSection({
                   type="button"
                   onClick={() => onUseCategoryAndStyle(activeCategory, editorialTpl)}
                   aria-label={`Pakai ${editorialTpl.name}`}
-                  className="focus-brand bg-rosegold-gradient flex size-10 items-center justify-center rounded-full text-maroon-deep shadow transition-transform hover:scale-105"
+                  className="focus-brand flex size-10 items-center justify-center rounded-full bg-maroon-plum text-white shadow-xs transition-all hover:bg-maroon-mauve"
                 >
                   <ArrowRight size={16} />
                 </button>
@@ -194,16 +194,16 @@ export default function CatalogSection({
             </article>
 
             {/* Style 3: Scrapbook Polaroid */}
-            <article className="glass-card flex items-center justify-between gap-4 rounded-3xl p-4 sm:p-5 transition-all hover:border-rosegold-start/45">
+            <article className="flex items-center justify-between gap-4 rounded-3xl border border-[#ECE0E2] bg-white p-4 shadow-[0_4px_14px_rgba(36,10,19,0.03)] transition-all hover:border-maroon-mauve/45 sm:p-5">
               <div className="flex min-w-0 items-center gap-4">
                 <div
-                  className="flex size-16 shrink-0 flex-col justify-between rounded-2xl border border-pink-200/60 p-2 sm:size-20"
+                  className="flex size-16 shrink-0 flex-col justify-between rounded-2xl border border-[#F2D5DC] p-2 sm:size-20"
                   style={{
-                    background: 'linear-gradient(135deg, #FFF0F3 0%, #FAD6DE 100%)',
+                    background: 'linear-gradient(135deg, #FFF2F5 0%, #FADAE2 100%)',
                   }}
                 >
                   <span className="h-1.5 w-6 self-center rounded-full bg-maroon-mauve/40" />
-                  <div className="rounded-lg bg-white/85 p-1 text-center shadow-xs">
+                  <div className="rounded-lg bg-white p-1 text-center shadow-xs">
                     <p className="font-display text-[9px] font-extrabold text-maroon-deep">
                       Polaroid
                     </p>
@@ -211,13 +211,13 @@ export default function CatalogSection({
                   </div>
                 </div>
                 <div className="min-w-0">
-                  <h4 className="truncate font-display text-sm font-bold text-cream-main sm:text-base">
+                  <h4 className="truncate font-display text-sm font-bold text-maroon-deep sm:text-base">
                     {scrapbookTpl.name}
                   </h4>
-                  <span className="mt-1 inline-block rounded-full border border-rosegold-start/25 bg-rosegold-start/15 px-2.5 py-0.5 text-[11px] font-semibold text-rosegold-end">
+                  <span className="mt-1 inline-block rounded-full bg-[#FAF0F2] px-2.5 py-0.5 text-[11px] font-semibold text-maroon-mauve">
                     Kertas Kotak + Foto Polaroid
                   </span>
-                  <p className="mt-1 truncate text-xs text-cream-soft">
+                  <p className="mt-1 truncate text-xs text-[#654B53]">
                     {formatIDR(scrapbookTpl.price)} · Selotip washi, sticky note &amp; MP3
                   </p>
                 </div>
@@ -227,7 +227,7 @@ export default function CatalogSection({
                   type="button"
                   onClick={() => openPreview(scrapbookTpl)}
                   aria-label={`Preview ${scrapbookTpl.name}`}
-                  className="focus-brand flex size-10 items-center justify-center rounded-full border border-rosegold-start/30 bg-maroon-deep/60 text-cream-main transition-colors hover:bg-rosegold-start/15"
+                  className="focus-brand flex size-10 items-center justify-center rounded-full border border-[#E6D6D9] bg-[#FAF6F7] text-maroon-deep transition-colors hover:border-maroon-mauve"
                 >
                   <Eye size={16} />
                 </button>
@@ -235,7 +235,7 @@ export default function CatalogSection({
                   type="button"
                   onClick={() => onUseCategoryAndStyle(activeCategory, scrapbookTpl)}
                   aria-label={`Pakai ${scrapbookTpl.name}`}
-                  className="focus-brand bg-rosegold-gradient flex size-10 items-center justify-center rounded-full text-maroon-deep shadow transition-transform hover:scale-105"
+                  className="focus-brand flex size-10 items-center justify-center rounded-full bg-maroon-plum text-white shadow-xs transition-all hover:bg-maroon-mauve"
                 >
                   <ArrowRight size={16} />
                 </button>
@@ -243,10 +243,10 @@ export default function CatalogSection({
             </article>
 
             {/* Included in All Styles: QR Code Love & Short Link */}
-            <article className="glass-card flex items-center justify-between gap-4 rounded-3xl p-4 sm:p-5 transition-all hover:border-rosegold-start/45">
+            <article className="flex items-center justify-between gap-4 rounded-3xl border border-[#ECE0E2] bg-white p-4 shadow-[0_4px_14px_rgba(36,10,19,0.03)] transition-all hover:border-maroon-mauve/45 sm:p-5">
               <div className="flex min-w-0 items-center gap-4">
                 <div
-                  className="flex size-16 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-rosegold-start/35 sm:size-20"
+                  className="flex size-16 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border border-maroon-mauve/30 sm:size-20"
                   style={{
                     background: 'linear-gradient(135deg, #240A13 0%, #4E162C 60%, #7D2948 100%)',
                   }}
@@ -257,13 +257,13 @@ export default function CatalogSection({
                   </span>
                 </div>
                 <div className="min-w-0">
-                  <h4 className="truncate font-display text-sm font-bold text-cream-main sm:text-base">
+                  <h4 className="truncate font-display text-sm font-bold text-maroon-deep sm:text-base">
                     QR Code Bentuk Love &amp; Link Pendek
                   </h4>
-                  <span className="mt-1 inline-block rounded-full border border-rosegold-start/25 bg-rosegold-start/15 px-2.5 py-0.5 text-[11px] font-semibold text-rosegold-end">
+                  <span className="mt-1 inline-block rounded-full bg-[#FAF0F2] px-2.5 py-0.5 text-[11px] font-semibold text-maroon-mauve">
                     Termasuk di Semua Gaya Kartu
                   </span>
-                  <p className="mt-1 truncate text-xs text-cream-soft">
+                  <p className="mt-1 truncate text-xs text-[#654B53]">
                     Siap scan kamera setelah konfirmasi QRIS
                   </p>
                 </div>
@@ -272,7 +272,7 @@ export default function CatalogSection({
                 type="button"
                 onClick={onOpenCheckStatus}
                 aria-label="Cek pesanan dan ambil QR Love"
-                className="focus-brand bg-rosegold-gradient flex size-10 shrink-0 items-center justify-center rounded-full text-maroon-deep shadow transition-transform hover:scale-105"
+                className="focus-brand flex size-10 shrink-0 items-center justify-center rounded-full bg-maroon-plum text-rosegold-end shadow-xs transition-all hover:bg-maroon-mauve"
               >
                 <QrCode size={16} />
               </button>
@@ -284,7 +284,7 @@ export default function CatalogSection({
       {/* Preview Modal */}
       {modalPreview && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           onClick={() => setModalPreview(null)}
         >
           <div

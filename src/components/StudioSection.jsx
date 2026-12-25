@@ -450,51 +450,51 @@ export default function StudioSection({
   }
 
   const inputClass =
-    'w-full rounded-2xl border border-rosegold-start/25 bg-maroon-deep/75 px-4 py-3 text-sm text-cream-main placeholder:text-cream-soft/40 transition-colors focus:border-rosegold-start focus:outline-none focus:ring-2 focus:ring-rosegold-start/25'
+    'w-full rounded-2xl border border-[#DFCFD3] bg-white px-4 py-3 text-sm text-maroon-deep placeholder:text-[#9D858C] transition-colors focus:border-maroon-mauve focus:outline-none focus:ring-2 focus:ring-maroon-mauve/15'
   const labelClass =
-    'mb-1.5 block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-cream-soft'
+    'mb-1.5 block font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#654B53]'
 
   return (
     <section
       id="studio"
-      className="border-t border-rosegold-start/15 px-4 py-16 text-cream-main sm:px-6 sm:py-24 lg:px-8"
+      className="border-t border-[#F2E7E9] bg-white px-4 py-16 text-maroon-deep sm:px-6 sm:py-24 lg:px-8"
     >
       <div className="mx-auto max-w-6xl">
         {/* Studio Header */}
         <div className="mb-10 flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:items-end sm:text-left">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-rosegold-start">
+            <span className="text-xs font-semibold uppercase tracking-widest text-maroon-mauve">
               Studio Interaktif
             </span>
-            <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-cream-main sm:text-4xl">
-              Editor Kartu <span className="text-rosegold-gradient">tertaut</span>
+            <h2 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-maroon-deep sm:text-4xl">
+              Editor Kartu <span className="text-maroon-gradient">tertaut</span>
             </h2>
-            <p className="mt-1.5 text-sm text-cream-soft sm:text-base">
+            <p className="mt-1.5 text-sm text-[#654B53] sm:text-base">
               Ubah teks, foto &amp; upload MP3 di sebelah kiri — hasil langsung tampil real-time di
               sebelah kanan.
             </p>
           </div>
-          <span className="glass-card inline-flex w-fit items-center rounded-full border-rosegold-start/30 px-4 py-2 text-xs font-bold tabular-nums text-rosegold-end">
+          <span className="inline-flex w-fit items-center rounded-full border border-[#EED5DA] bg-[#FAF0F2] px-4 py-2 text-xs font-bold tabular-nums text-maroon-plum">
             Harga tetap {formatIDR(selectedTemplate.price)} · Bayar QRIS
           </span>
         </div>
 
         {/* Side-by-Side Editor Grid */}
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          {/* Left Panel: Maroon Glass Studio Card */}
-          <div className="glass-card overflow-hidden rounded-3xl text-cream-main shadow-2xl lg:col-span-5">
+          {/* Left Panel: Clean White Editor Card */}
+          <div className="overflow-hidden rounded-3xl border border-[#ECE0E2] bg-white text-maroon-deep shadow-[0_8px_30px_rgba(36,10,19,0.05)] lg:col-span-5">
             {/* Template & Quick Style Switcher Strip */}
-            <div className="space-y-3 border-b border-rosegold-start/15 p-5">
+            <div className="space-y-3 border-b border-[#F2E7E9] bg-[#FCF9FA] p-5">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-cream-soft/75">
+                  <p className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#7D6068]">
                     Kategori {activeCategory?.label || 'Umum'}
                   </p>
-                  <p className="mt-0.5 font-display text-base font-bold text-cream-main">
+                  <p className="mt-0.5 font-display text-base font-extrabold text-maroon-deep">
                     {selectedTemplate.name}
                   </p>
                 </div>
-                <span className="rounded-full border border-rosegold-start/30 bg-rosegold-start/15 px-3 py-1 font-display text-[11px] font-bold text-rosegold-end tabular-nums">
+                <span className="rounded-full bg-[#FAF0F2] px-3 py-1 font-display text-[11px] font-bold text-maroon-plum tabular-nums">
                   {formatIDR(selectedTemplate.price)}
                 </span>
               </div>
@@ -509,8 +509,8 @@ export default function StudioSection({
                       onClick={() => (onSwitchStyle ? onSwitchStyle(tpl) : onSelectTemplate?.(tpl))}
                       className={`focus-brand rounded-full px-3.5 py-1.5 text-[11px] font-bold transition-all ${
                         isCurrent
-                          ? 'bg-rosegold-gradient text-maroon-deep shadow'
-                          : 'border border-rosegold-start/25 bg-maroon-deep/50 text-cream-soft hover:border-rosegold-start/50 hover:text-cream-main'
+                          ? 'bg-maroon-plum text-white shadow-xs'
+                          : 'border border-[#E6D6D9] bg-white text-[#5E444C] hover:border-maroon-mauve hover:text-maroon-deep'
                       }`}
                     >
                       {tpl.shortName || tpl.name}
@@ -524,7 +524,7 @@ export default function StudioSection({
             <div
               role="tablist"
               aria-label="Bagian editor"
-              className="grid grid-cols-3 gap-1 border-b border-rosegold-start/15 bg-maroon-deep/55 p-2"
+              className="grid grid-cols-3 gap-1 border-b border-[#F2E7E9] bg-[#F7EFF1] p-2"
             >
               {EDITOR_TABS.map((tab) => {
                 const Icon = tab.icon
@@ -537,14 +537,14 @@ export default function StudioSection({
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
                     className={`focus-ember relative flex items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.06em] transition-colors ${
-                      isActive ? 'text-maroon-deep' : 'text-cream-soft hover:text-cream-main'
+                      isActive ? 'text-white' : 'text-[#654B53] hover:text-maroon-deep'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="studioTabPill"
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="bg-rosegold-gradient absolute inset-0 rounded-2xl shadow"
+                        className="absolute inset-0 rounded-2xl bg-maroon-plum shadow-xs"
                       />
                     )}
                     <Icon size={13} className="relative z-10 shrink-0" />
@@ -632,13 +632,13 @@ export default function StudioSection({
 
                   <div>
                     <div className="mb-1.5 flex items-center justify-between gap-2">
-                      <label htmlFor="field-message" className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65">
+                      <label htmlFor="field-message" className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#654B53]">
                         Isi Pesan
                       </label>
                       <button
                         type="button"
                         onClick={handleGenerateInspiration}
-                        className="focus-brand inline-flex items-center gap-1.5 rounded-full border border-rosegold-start/45 bg-rosegold-start/15 px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.08em] text-rosegold-end transition-colors hover:bg-rosegold-gradient hover:text-maroon-deep"
+                        className="focus-brand inline-flex items-center gap-1.5 rounded-full border border-[#EED5DA] bg-[#FAF0F2] px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-maroon-plum transition-colors hover:bg-maroon-plum hover:text-white"
                       >
                         <Sparkles size={11} />
                         Inspirasi Kata-kata
@@ -670,13 +670,13 @@ export default function StudioSection({
 
                   {/* Pengaturan Khusus Template Spotify */}
                   {selectedTemplate.layout === 'spotify' && (
-                    <div className="space-y-4 rounded-2xl border border-rosegold-start/30 bg-rosegold-start/10 p-4">
-                      <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-rosegold-end">
+                    <div className="space-y-4 rounded-2xl border border-[#EDE0E2] bg-[#FCF9FA] p-4">
+                      <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-maroon-plum">
                         Pengaturan Gaya Spotify Wrapped (6 Slide)
                       </p>
 
                       {/* Mini sub-tabs */}
-                      <div className="grid grid-cols-3 gap-1 rounded-xl bg-maroon-deep/70 p-1">
+                      <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#EDE0E2] bg-white p-1">
                         {[
                           { id: 'tracks', label: '4 Track' },
                           { id: 'vouchers', label: 'Voucher' },
@@ -688,8 +688,8 @@ export default function StudioSection({
                             onClick={() => setSpotifyEditTab(st.id)}
                             className={`focus-ember rounded-lg py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.06em] transition-colors ${
                               spotifyEditTab === st.id
-                                ? 'bg-rosegold-gradient text-maroon-deep'
-                                : 'text-cream-soft hover:text-cream-main'
+                                ? 'bg-maroon-plum text-white'
+                                : 'text-[#654B53] hover:text-maroon-deep'
                             }`}
                           >
                             {st.label}
@@ -707,8 +707,8 @@ export default function StudioSection({
                                 onClick={() => setSpotifyTrackIdx(i)}
                                 className={`focus-ember rounded-full px-3 py-1 text-[10px] font-bold uppercase ${
                                   spotifyTrackIdx === i
-                                    ? 'bg-rosegold-gradient text-maroon-deep'
-                                    : 'border border-rosegold-start/20 bg-maroon-deep/60 text-cream-soft'
+                                    ? 'bg-maroon-plum text-white'
+                                    : 'border border-[#E6D6D9] bg-white text-[#654B53] hover:border-maroon-mauve'
                                 }`}
                               >
                                 Track {i + 1}
@@ -717,7 +717,7 @@ export default function StudioSection({
                           </div>
 
                           {extra.tracks[spotifyTrackIdx] && (
-                            <div className="space-y-3 rounded-xl border border-white/10 bg-black/35 p-3">
+                            <div className="space-y-3 rounded-2xl border border-[#EDE0E2] bg-white p-3.5">
                               {/* Foto Cover Per Track (Upload + URL) */}
                               <div className="flex items-center gap-3">
                                 <img
@@ -727,7 +727,7 @@ export default function StudioSection({
                                     './images/tpl-anniversary.jpg'
                                   }
                                   alt={`Cover Track ${spotifyTrackIdx + 1}`}
-                                  className="h-14 w-14 shrink-0 rounded-xl object-cover ring-1 ring-white/15"
+                                  className="h-14 w-14 shrink-0 rounded-xl object-cover ring-1 ring-[#ECE0E2]"
                                 />
                                 <div className="min-w-0 flex-1 space-y-1.5">
                                   <input
@@ -745,7 +745,7 @@ export default function StudioSection({
                                       type="button"
                                       disabled={isUploadingPhoto}
                                       onClick={() => trackCoverInputRef.current?.click()}
-                                      className="focus-ember inline-flex items-center gap-1 rounded-full bg-rosegold-gradient px-3 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.06em] text-maroon-deep hover:brightness-105 disabled:opacity-60"
+                                      className="focus-ember inline-flex items-center gap-1 rounded-full bg-maroon-plum px-3 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.06em] text-white hover:bg-maroon-mauve disabled:opacity-60"
                                     >
                                       {isUploadingPhoto ? (
                                         <Loader2 size={11} className="animate-spin" />
@@ -754,7 +754,7 @@ export default function StudioSection({
                                       )}
                                       {isUploadingPhoto ? 'Mengunggah...' : 'Ganti Foto'}
                                     </button>
-                                    <span className="text-[10px] text-white/50">
+                                    <span className="text-[10px] text-[#7D6068]">
                                       Cover Track {spotifyTrackIdx + 1}
                                     </span>
                                   </div>
@@ -770,7 +770,7 @@ export default function StudioSection({
                                     }
                                     placeholder="Atau paste URL foto cover"
                                     aria-label="URL cover track"
-                                    className="w-full rounded-xl border border-rosegold-start/20 bg-maroon-deep/75 px-3 py-1.5 text-xs text-cream-main placeholder:text-cream-soft/35 focus:border-rosegold-start focus:outline-none"
+                                    className="w-full rounded-xl border border-[#DFCFD3] bg-[#FCF9FA] px-3 py-1.5 text-xs text-maroon-deep placeholder:text-[#9D858C] focus:border-maroon-mauve focus:outline-none"
                                   />
                                 </div>
                               </div>
@@ -798,15 +798,15 @@ export default function StudioSection({
                               />
 
                               {/* Upload Lagu Track Ini (Langsung dari File Pembeli) */}
-                              <div className="space-y-2.5 rounded-xl border border-rosegold-start/20 bg-maroon-deep/55 p-3">
+                              <div className="space-y-2.5 rounded-xl border border-[#EFE2E4] bg-[#FCF9FA] p-3">
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="font-display text-[10px] font-bold uppercase tracking-[0.1em] text-rosegold-end">
+                                  <span className="font-display text-[10px] font-bold uppercase tracking-[0.1em] text-maroon-plum">
                                     Lagu Track {spotifyTrackIdx + 1} (Upload MP3)
                                   </span>
                                   <button
                                     type="button"
                                     onClick={() => handleAuditionSpotifyTrack(spotifyTrackIdx)}
-                                    className="focus-ember bg-rosegold-gradient inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold text-maroon-deep"
+                                    className="focus-ember inline-flex items-center gap-1 rounded-full bg-maroon-plum px-2.5 py-1 text-[10px] font-bold text-white hover:bg-maroon-mauve"
                                   >
                                     {playingSpotifyIdx === spotifyTrackIdx ? (
                                       <Pause size={10} />
@@ -834,7 +834,7 @@ export default function StudioSection({
                                       type="button"
                                       disabled={isUploadingAudio}
                                       onClick={() => trackAudioInputRef.current?.click()}
-                                      className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-rosegold-start/50 bg-rosegold-start/15 px-3 py-1.5 text-[10px] font-bold text-rosegold-end hover:bg-rosegold-gradient hover:text-maroon-deep disabled:opacity-60"
+                                      className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-[#EED5DA] bg-white px-3 py-1.5 text-[10px] font-bold text-maroon-plum hover:bg-maroon-plum hover:text-white disabled:opacity-60"
                                     >
                                       {isUploadingAudio ? (
                                         <Loader2 size={11} className="animate-spin" />
@@ -844,7 +844,7 @@ export default function StudioSection({
                                       {isUploadingAudio ? 'Mengunggah...' : 'Upload MP3 / Audio'}
                                     </button>
                                     {extra.tracks[spotifyTrackIdx].customAudioName && (
-                                      <span className="max-w-[140px] truncate text-[10px] text-white/75">
+                                      <span className="max-w-[140px] truncate text-[10px] text-[#5E444C]">
                                         {extra.tracks[spotifyTrackIdx].customAudioName}
                                       </span>
                                     )}
@@ -864,7 +864,7 @@ export default function StudioSection({
                                           setTrackUploadMsg('')
                                         }}
                                         aria-label="Hapus audio track ini"
-                                        className="rounded-full bg-white/10 p-1 text-white/55 hover:bg-red-500/20 hover:text-red-300"
+                                        className="rounded-full bg-[#EFE2E4] p-1 text-[#654B53] hover:bg-red-100 hover:text-red-700"
                                       >
                                         <Trash2 size={11} />
                                       </button>
@@ -872,7 +872,7 @@ export default function StudioSection({
                                   </div>
 
                                   <div className="flex items-center gap-1.5">
-                                    <span className="text-[10px] text-white/50">Durasi (dtk):</span>
+                                    <span className="text-[10px] text-[#7D6068]">Durasi (dtk):</span>
                                     <input
                                       type="number"
                                       min={15}
@@ -887,7 +887,7 @@ export default function StudioSection({
                                       }
                                       placeholder="48"
                                       aria-label="Durasi track detik"
-                                      className="w-16 rounded-xl border border-rosegold-start/20 bg-maroon-deep/80 px-2.5 py-1.5 text-center text-xs text-cream-main focus:border-rosegold-start focus:outline-none"
+                                      className="w-16 rounded-xl border border-[#DFCFD3] bg-white px-2.5 py-1.5 text-center text-xs text-maroon-deep focus:border-maroon-mauve focus:outline-none"
                                     />
                                   </div>
                                 </div>
@@ -908,21 +908,21 @@ export default function StudioSection({
                                   }
                                   placeholder="Atau link langsung https://.../lagu.mp3"
                                   aria-label="URL audio track kustom"
-                                  className="w-full rounded-xl border border-rosegold-start/20 bg-maroon-deep/75 px-3 py-2 text-xs text-cream-main placeholder:text-cream-soft/35 focus:border-rosegold-start focus:outline-none"
+                                  className="w-full rounded-xl border border-[#DFCFD3] bg-white px-3 py-2 text-xs text-maroon-deep placeholder:text-[#9D858C] focus:border-maroon-mauve focus:outline-none"
                                 />
-                                <p className="text-[10px] leading-relaxed text-white/50">
+                                <p className="text-[10px] leading-relaxed text-[#7D6068]">
                                   Upload langsung file MP3/M4A/WAV/OGG (maks 15 MB) — otomatis ikut berbunyi di HP penerima.
                                 </p>
                               </div>
 
                               {trackUploadMsg && (
-                                <p className="rounded-xl border border-rosegold-start/30 bg-rosegold-start/15 px-3 py-2 text-[11px] text-rosegold-end">
+                                <p className="rounded-xl border border-[#EED5DA] bg-[#FAF0F2] px-3 py-2 text-[11px] font-medium text-maroon-plum">
                                   {trackUploadMsg}
                                 </p>
                               )}
 
                               {audioError && (
-                                <p className="flex items-start gap-2 rounded-xl border border-red-400/35 bg-red-500/10 px-3 py-2 text-[11px] text-red-200">
+                                <p className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[11px] text-red-700">
                                   <AlertCircle size={13} className="mt-0.5 shrink-0" />
                                   <span>{audioError}</span>
                                 </p>
@@ -937,9 +937,9 @@ export default function StudioSection({
                           {extra.vouchers.map((vc, idx) => (
                             <div
                               key={vc.id}
-                              className="space-y-2 rounded-xl border border-white/10 bg-black/35 p-3"
+                              className="space-y-2 rounded-xl border border-[#EDE0E2] bg-white p-3"
                             >
-                              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/50">
+                              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D6068]">
                                 Voucher #{idx + 1}
                               </span>
                               <div className="grid grid-cols-2 gap-2">
@@ -1044,12 +1044,12 @@ export default function StudioSection({
                               placeholder="Contoh: 081234567890 atau 6281234567890"
                               className={inputClass}
                             />
-                            <p className="mt-1 text-[11px] text-white/45">
-                              Isi nomor WA kamu agar balasan pasangan di tab Wrapped langsung masuk ke WhatsApp-mu.
+                            <p className="mt-1 text-[11px] text-[#7D6068]">
+                              Isi nomor WA kamu agar balasan pasangan di slide Wrapped langsung masuk ke WhatsApp-mu.
                             </p>
                           </div>
 
-                          <div className="space-y-2.5 border-t border-white/10 pt-3">
+                          <div className="space-y-2.5 border-t border-[#EDE0E2] pt-3">
                             <span className={labelClass}>Teks Layar Pembuka Penerima</span>
                             <input
                               type="text"
@@ -1097,12 +1097,12 @@ export default function StudioSection({
                             onClick={() => updateField('themeId', mood.id)}
                             className={`focus-ember flex items-center gap-3 rounded-2xl border p-3 text-left transition-all ${
                               selected
-                                ? 'border-rosegold-start bg-rosegold-start/15 text-cream-main'
-                                : 'border-rosegold-start/15 bg-maroon-deep/50 text-cream-soft hover:border-rosegold-start/35 hover:text-cream-main'
+                                ? 'border-maroon-plum bg-[#FAF0F2] text-maroon-deep ring-1 ring-maroon-plum/20'
+                                : 'border-[#EAE0E2] bg-white text-[#5E444C] hover:border-maroon-mauve/50 hover:text-maroon-deep'
                             }`}
                           >
                             <span
-                              className="h-6 w-6 shrink-0 rounded-full border border-white/25"
+                              className="h-6 w-6 shrink-0 rounded-full border border-black/15"
                               style={{ backgroundColor: mood.swatch }}
                             />
                             <span className="truncate font-display text-xs font-semibold">
@@ -1122,7 +1122,7 @@ export default function StudioSection({
                         e.preventDefault()
                         handleFileUpload(e.dataTransfer.files?.[0])
                       }}
-                      className="rounded-2xl border border-dashed border-rosegold-start/30 bg-maroon-deep/45 p-5 text-center transition-colors hover:border-rosegold-start"
+                      className="rounded-2xl border border-dashed border-[#DFCFD3] bg-[#FCF9FA] p-5 text-center transition-colors hover:border-maroon-mauve"
                     >
                       <input
                         ref={fileInputRef}
@@ -1131,20 +1131,20 @@ export default function StudioSection({
                         className="sr-only"
                         onChange={(e) => handleFileUpload(e.target.files?.[0])}
                       />
-                      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-rosegold-start/15 text-rosegold-end">
+                      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#FAF0F2] text-maroon-plum">
                         <Upload size={18} />
                       </div>
-                      <p className="mt-3 text-sm font-medium text-white">
+                      <p className="mt-3 text-sm font-medium text-maroon-deep">
                         Tarik foto ke sini atau pilih dari perangkat
                       </p>
-                      <p className="mt-1 text-xs text-white/50">
+                      <p className="mt-1 text-xs text-[#7D6068]">
                         Pratinjau lokal instan · otomatis dikompresi agar ringan
                       </p>
                       <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="focus-brand bg-rosegold-gradient rounded-full px-4 py-2 font-display text-[11px] font-bold uppercase tracking-[0.08em] text-maroon-deep hover:brightness-105"
+                          className="focus-brand rounded-full bg-maroon-plum px-4 py-2 font-display text-[11px] font-bold uppercase tracking-[0.08em] text-white hover:bg-maroon-mauve"
                         >
                           Pilih Foto
                         </button>
@@ -1156,7 +1156,7 @@ export default function StudioSection({
                               setUploadInfo('')
                               setUploadError('')
                             }}
-                            className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-white/80 hover:bg-white/15"
+                            className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-[#DFCFD3] bg-white px-3.5 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-[#654B53] hover:bg-red-50 hover:text-red-700"
                           >
                             <Trash2 size={13} />
                             Hapus
@@ -1166,13 +1166,13 @@ export default function StudioSection({
                     </div>
 
                     {uploadInfo && (
-                      <p className="mt-2.5 flex items-start gap-2 rounded-2xl border border-rosegold-start/30 bg-rosegold-start/15 p-3 text-xs text-rosegold-end">
+                      <p className="mt-2.5 flex items-start gap-2 rounded-2xl border border-[#EED5DA] bg-[#FAF0F2] p-3 text-xs text-maroon-plum">
                         <ImageIcon size={14} className="mt-0.5 shrink-0" />
                         <span>{uploadInfo}</span>
                       </p>
                     )}
                     {uploadError && (
-                      <p className="mt-2.5 flex items-start gap-2 rounded-2xl border border-red-400/35 bg-red-500/10 p-3 text-xs text-red-200">
+                      <p className="mt-2.5 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
                         <AlertCircle size={14} className="mt-0.5 shrink-0" />
                         <span>{uploadError}</span>
                       </p>
@@ -1228,7 +1228,7 @@ export default function StudioSection({
                               quickTrackPhotoIdxRef.current = i
                               quickTrackPhotoInputRef.current?.click()
                             }}
-                            className="focus-ember group flex items-center gap-2.5 rounded-2xl border border-rosegold-start/20 bg-maroon-deep/55 p-2 text-left transition-colors hover:border-rosegold-start"
+                            className="focus-ember group flex items-center gap-2.5 rounded-2xl border border-[#EDE0E2] bg-[#FCF9FA] p-2 text-left transition-colors hover:border-maroon-mauve"
                           >
                             <img
                               src={tr.cover || cardData.photoUrl || './images/tpl-anniversary.jpg'}
@@ -1236,10 +1236,10 @@ export default function StudioSection({
                               className="h-11 w-11 shrink-0 rounded-xl object-cover"
                             />
                             <div className="min-w-0 flex-1">
-                              <p className="truncate font-display text-xs font-bold text-white">
+                              <p className="truncate font-display text-xs font-bold text-maroon-deep">
                                 Track {i + 1}
                               </p>
-                              <p className="truncate text-[10px] text-rosegold-end group-hover:underline">
+                              <p className="truncate text-[10px] font-semibold text-maroon-mauve group-hover:underline">
                                 Ganti foto
                               </p>
                             </div>
@@ -1269,10 +1269,10 @@ export default function StudioSection({
                 <>
                   <div>
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/65">
+                      <span className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#654B53]">
                         Upload Lagu Utama (MP3 / Audio)
                       </span>
-                      <span className="flex items-center gap-1.5 text-[11px] text-white/55 tabular-nums">
+                      <span className="flex items-center gap-1.5 text-[11px] text-[#7D6068] tabular-nums">
                         <Volume2 size={13} />
                         {Math.round(volume * 100)}%
                       </span>
@@ -1289,7 +1289,7 @@ export default function StudioSection({
                       className="ember-range mb-4 w-full"
                     />
 
-                    <div className="space-y-3 rounded-2xl border border-rosegold-start/30 bg-maroon-deep/55 p-4">
+                    <div className="space-y-3 rounded-2xl border border-[#EDE0E2] bg-[#FCF9FA] p-4">
                       <input
                         ref={globalAudioInputRef}
                         type="file"
@@ -1301,15 +1301,15 @@ export default function StudioSection({
                         }}
                       />
 
-                      <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/45 p-3">
+                      <div className="flex items-center justify-between gap-3 rounded-xl border border-[#EDE0E2] bg-white p-3">
                         <div className="min-w-0 flex-1">
-                          <p className="truncate font-display text-sm font-semibold text-white">
+                          <p className="truncate font-display text-sm font-semibold text-maroon-deep">
                             {cardData.customMusicName ||
                               (cardData.customMusicUrl
                                 ? 'Lagu Kustom Aktif'
                                 : 'Belum ada lagu diunggah')}
                           </p>
-                          <p className="truncate text-xs text-white/55">
+                          <p className="truncate text-xs text-[#7D6068]">
                             {cardData.customMusicUrl
                               ? 'Siap diputar & dibagikan ke penerima'
                               : 'Unggah file MP3/M4A/WAV/OGG milikmu sendiri'}
@@ -1324,8 +1324,8 @@ export default function StudioSection({
                           }
                           className={`focus-ember flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
                             playingTrackId === 'custom'
-                              ? 'bg-rosegold-gradient text-maroon-deep'
-                              : 'bg-white/12 text-white hover:bg-rosegold-gradient hover:text-maroon-deep'
+                              ? 'bg-maroon-plum text-white'
+                              : 'bg-[#FAF0F2] text-maroon-plum hover:bg-maroon-plum hover:text-white'
                           }`}
                         >
                           {playingTrackId === 'custom' ? (
@@ -1341,7 +1341,7 @@ export default function StudioSection({
                           type="button"
                           disabled={isUploadingAudio}
                           onClick={() => globalAudioInputRef.current?.click()}
-                          className="focus-brand bg-rosegold-gradient inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-maroon-deep hover:brightness-105 disabled:opacity-60"
+                          className="focus-brand inline-flex items-center gap-1.5 rounded-full bg-maroon-plum px-4 py-2 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-white hover:bg-maroon-mauve disabled:opacity-60"
                         >
                           {isUploadingAudio ? (
                             <Loader2 size={12} className="animate-spin" />
@@ -1364,7 +1364,7 @@ export default function StudioSection({
                               }))
                               setApplyAllMsg('')
                             }}
-                            className="focus-ember inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-semibold text-white/70 hover:border-red-400/40 hover:text-red-300"
+                            className="focus-ember inline-flex items-center gap-1 rounded-full border border-[#DFCFD3] bg-white px-3 py-1.5 text-[10px] font-semibold text-[#654B53] hover:border-red-300 hover:text-red-700"
                           >
                             <Trash2 size={11} />
                             Hapus Lagu
@@ -1393,7 +1393,7 @@ export default function StudioSection({
                         />
                       </div>
 
-                      <p className="text-[11px] text-white/50">
+                      <p className="text-[11px] text-[#7D6068]">
                         File MP3/M4A/WAV/OGG (maks 15 MB) langsung disimpan ke cloud &amp; otomatis ikut terkirim ke penerima link tanpa perlu menempel URL.
                       </p>
                     </div>
@@ -1403,7 +1403,7 @@ export default function StudioSection({
                         <button
                           type="button"
                           onClick={handleApplyMusicToAllTracks}
-                          className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-rosegold-start/45 bg-rosegold-start/15 px-3.5 py-2 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-rosegold-end hover:bg-rosegold-gradient hover:text-maroon-deep"
+                          className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-[#EED5DA] bg-[#FAF0F2] px-3.5 py-2 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-maroon-plum hover:bg-maroon-plum hover:text-white"
                         >
                           <Music2 size={12} />
                           Terapkan ke Semua Track
@@ -1412,20 +1412,20 @@ export default function StudioSection({
                     )}
 
                     {applyAllMsg && (
-                      <p className="mt-3 rounded-xl border border-rosegold-start/30 bg-rosegold-start/15 px-3 py-2 text-[11px] font-medium text-rosegold-end">
+                      <p className="mt-3 rounded-xl border border-[#EED5DA] bg-[#FAF0F2] px-3 py-2 text-[11px] font-medium text-maroon-plum">
                         {applyAllMsg}
                       </p>
                     )}
 
                     {audioError && (
-                      <p className="mt-3 flex items-start gap-2 rounded-2xl border border-red-400/35 bg-red-500/10 p-3 text-xs text-red-200">
+                      <p className="mt-3 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
                         <AlertCircle size={14} className="mt-0.5 shrink-0" />
                         <span>{audioError}</span>
                       </p>
                     )}
                   </div>
 
-                  <div className="border-t border-white/10 pt-5">
+                  <div className="border-t border-[#F2E7E9] pt-5">
                     <label htmlFor="field-cover-note" className={labelClass}>
                       Pesan Singkat di Sampul Amplop
                     </label>
@@ -1442,20 +1442,20 @@ export default function StudioSection({
               )}
 
               {/* Bottom Form Footer Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2E7E9] pt-5">
                 <button
                   type="button"
                   onClick={onResetTemplate}
-                  className="focus-ember inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-white/60 transition-colors hover:text-white"
+                  className="focus-ember inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-[#7D6068] transition-colors hover:text-maroon-deep"
                 >
                   <RotateCcw size={13} />
                   Reset Contoh
                 </button>
                 <div className="text-right">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-cream-soft/65">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7D6068]">
                     Estimasi Harga
                   </p>
-                  <p className="text-rosegold-gradient font-display text-lg font-extrabold tabular-nums">
+                  <p className="font-display text-lg font-extrabold tabular-nums text-maroon-plum">
                     {formatIDR(selectedTemplate.price)}
                   </p>
                 </div>
@@ -1465,26 +1465,26 @@ export default function StudioSection({
 
           {/* Right Panel: Sticky Live Preview */}
           <div className="lg:sticky lg:top-24 lg:col-span-7">
-            <div className="glass-card overflow-hidden rounded-3xl text-cream-main shadow-2xl">
+            <div className="overflow-hidden rounded-3xl border border-[#ECE0E2] bg-white text-maroon-deep shadow-[0_8px_30px_rgba(36,10,19,0.06)]">
               {/* Preview Toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rosegold-start/15 bg-maroon-deep/75 px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F2E7E9] bg-[#FCF9FA] px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-rosegold-start shadow-[0_0_8px_#F2A2A2]" />
-                  <span className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-cream-main">
+                  <span className="h-2 w-2 rounded-full bg-maroon-mauve" />
+                  <span className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-maroon-deep">
                     Live Preview · {selectedTemplate.name}
                   </span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex rounded-full border border-rosegold-start/20 bg-maroon-deep/80 p-0.5">
+                  <div className="inline-flex rounded-full border border-[#E6D6D9] bg-white p-0.5">
                     <button
                       type="button"
                       onClick={() => setPreviewDevice('desktop')}
                       aria-pressed={previewDevice === 'desktop'}
                       className={`focus-ember inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         previewDevice === 'desktop'
-                          ? 'bg-rosegold-gradient text-maroon-deep'
-                          : 'text-cream-soft hover:text-cream-main'
+                          ? 'bg-maroon-plum text-white'
+                          : 'text-[#654B53] hover:text-maroon-deep'
                       }`}
                     >
                       <Monitor size={12} />
@@ -1496,8 +1496,8 @@ export default function StudioSection({
                       aria-pressed={previewDevice === 'mobile'}
                       className={`focus-ember inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                         previewDevice === 'mobile'
-                          ? 'bg-rosegold-gradient text-maroon-deep'
-                          : 'text-cream-soft hover:text-cream-main'
+                          ? 'bg-maroon-plum text-white'
+                          : 'text-[#654B53] hover:text-maroon-deep'
                       }`}
                     >
                       <Smartphone size={12} />
@@ -1508,7 +1508,7 @@ export default function StudioSection({
                   <button
                     type="button"
                     onClick={() => setSparkleTick((t) => t + 1)}
-                    className="focus-ember inline-flex items-center gap-1 rounded-full border border-rosegold-start/30 bg-rosegold-start/15 px-3 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.06em] text-rosegold-end hover:bg-rosegold-start/25"
+                    className="focus-ember inline-flex items-center gap-1 rounded-full border border-[#EED5DA] bg-[#FAF0F2] px-3 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.06em] text-maroon-plum hover:bg-maroon-plum hover:text-white"
                   >
                     <Sparkles size={11} />
                     Efek Kilau
@@ -1517,7 +1517,7 @@ export default function StudioSection({
                   <button
                     type="button"
                     onClick={onTestRecipient}
-                    className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-rosegold-start/25 bg-white/10 px-3 py-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.08em] text-cream-main hover:bg-white/20"
+                    className="focus-ember inline-flex items-center gap-1.5 rounded-full border border-[#E6D6D9] bg-white px-3 py-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.08em] text-maroon-deep hover:border-maroon-mauve"
                   >
                     <Eye size={12} />
                     Buka Fullscreen
@@ -1526,7 +1526,7 @@ export default function StudioSection({
               </div>
 
               {/* Preview Stage */}
-              <div className="relative flex justify-center overflow-hidden bg-[#16060C] p-4 sm:p-6">
+              <div className="relative flex justify-center overflow-hidden bg-[#F7EFF1] p-4 sm:p-6">
                 {sparkleTick > 0 && (
                   <div
                     key={sparkleTick}
@@ -1537,7 +1537,7 @@ export default function StudioSection({
                     {[12, 24, 38, 52, 66, 80, 90].map((leftPct, i) => (
                       <span
                         key={leftPct}
-                        className="sparkle-particle text-rosegold-end"
+                        className="sparkle-particle text-maroon-mauve"
                         style={{
                           left: `${leftPct}%`,
                           top: `${20 + ((i * 19) % 58)}%`,
@@ -1555,7 +1555,7 @@ export default function StudioSection({
                   transition={{ type: 'spring', stiffness: 300, damping: 32 }}
                   className={
                     previewDevice === 'mobile'
-                      ? 'w-full max-w-[390px] rounded-[2.5rem] border-[6px] border-[#381423] p-1 shadow-glass'
+                      ? 'w-full max-w-[390px] rounded-[2.5rem] border-[6px] border-[#2E141E] p-1 shadow-xl'
                       : 'w-full'
                   }
                 >
@@ -1568,18 +1568,18 @@ export default function StudioSection({
               </div>
 
               {/* Primary CTA Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rosegold-start/15 bg-maroon-deep/75 px-5 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#F2E7E9] bg-[#FCF9FA] px-5 py-4">
                 <div className="min-w-0">
-                  <p className="font-display text-xs font-semibold uppercase tracking-[0.1em] text-cream-soft">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.1em] text-maroon-deep">
                     Siap dibagikan ke {cardData.recipient || 'pasanganmu'}?
                   </p>
-                  <p className="text-xs text-cream-soft/75">
+                  <p className="text-xs text-[#654B53]">
                     Link &amp; QR Love aktif setelah pembayaran dikonfirmasi admin.{' '}
                     {onOpenCheckStatus && (
                       <button
                         type="button"
                         onClick={onOpenCheckStatus}
-                        className="font-semibold text-rosegold-end underline underline-offset-2 hover:text-cream-main"
+                        className="font-semibold text-maroon-mauve underline underline-offset-2 hover:text-maroon-deep"
                       >
                         Cek status pesanan
                       </button>

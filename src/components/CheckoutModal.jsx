@@ -449,7 +449,7 @@ export default function CheckoutModal({
 
                 <div className="mt-6 flex flex-col gap-2.5">
                   <PillButton
-                    variant="brand"
+                    variant="rosegold"
                     size="lg"
                     disabled={isSubmitting}
                     onClick={handleConfirmOrder}

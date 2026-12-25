@@ -3,60 +3,54 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --bg-page: #ffffff;
   --bg-maroon: #240a13;
   --bg-plum: #4e162c;
   --bg-mauve: #7d2948;
   --brand: #f2a2a2;
   --brand-bright: #f7c5b8;
   --ink-white: #fff7f5;
-  --ink-soft: #e2c6cc;
+  --ink-soft: #654b53;
   --ink-dark: #240a13;
 }
 
 html {
-  background-color: var(--bg-maroon);
-  color: var(--ink-white);
+  background-color: #ffffff;
+  color: #240a13;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background-color: #240a13;
-  background-image: radial-gradient(
-    circle at 88% 10%,
-    rgba(125, 41, 72, 0.72) 0%,
-    rgba(78, 22, 44, 0.55) 38%,
-    rgba(36, 10, 19, 1) 82%
-  );
-  background-attachment: fixed;
-  color: #fff7f5;
+  background-color: #ffffff;
+  color: #240a13;
   overflow-x: hidden;
 }
 
 ::selection {
   background-color: rgba(242, 162, 162, 0.35);
-  color: #fff7f5;
+  color: #240a13;
 }
 
-/* Refined maroon scrollbar */
+/* Clean light scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #19060d;
+  background: #faf6f7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #612038;
+  background: #d8c3c8;
   border-radius: 999px;
-  border: 2px solid #19060d;
+  border: 2px solid #faf6f7;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f2a2a2;
+  background: #7d2948;
 }
 
 .tabular-nums {
@@ -64,6 +58,16 @@ body {
 }
 
 @layer utilities {
+  .tertaut-hero-gradient {
+    background-color: #240a13;
+    background-image: radial-gradient(
+      circle at 86% 14%,
+      rgba(125, 41, 72, 0.8) 0%,
+      rgba(78, 22, 44, 0.62) 42%,
+      rgba(36, 10, 19, 1) 84%
+    );
+  }
+
   .bg-rosegold-gradient {
     background: linear-gradient(135deg, #f2a2a2 0%, #f7c5b8 100%);
   }
@@ -74,8 +78,14 @@ body {
     -webkit-text-fill-color: transparent;
   }
 
+  .text-maroon-gradient {
+    background: linear-gradient(135deg, #4e162c 0%, #7d2948 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
   .glass-dark {
-    background: rgba(36, 10, 19, 0.72);
+    background: rgba(36, 10, 19, 0.92);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(242, 162, 162, 0.16);
@@ -83,17 +93,10 @@ body {
 
   .glass-card,
   .glass-panel {
-    background: rgba(56, 16, 32, 0.48);
+    background: rgba(56, 16, 32, 0.56);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(242, 162, 162, 0.18);
-  }
-
-  .glass-nav {
-    background: rgba(36, 10, 19, 0.78);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(242, 162, 162, 0.18);
+    border: 1px solid rgba(242, 162, 162, 0.2);
   }
 
   .brand-glow-card {
@@ -109,7 +112,7 @@ body {
 
   .focus-brand:focus-visible,
   .focus-ember:focus-visible {
-    outline: 2px solid #f7c5b8;
+    outline: 2px solid #7d2948;
     outline-offset: 2px;
   }
 }
@@ -179,7 +182,7 @@ input[type='range'].ember-range::-webkit-slider-runnable-track,
 input[type='range'].brand-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: rgba(242, 162, 162, 0.25);
+  background: rgba(125, 41, 72, 0.22);
 }
 
 input[type='range'].ember-range::-webkit-slider-thumb,
@@ -189,8 +192,8 @@ input[type='range'].brand-range::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #f2a2a2;
-  border: 2px solid #240a13;
+  background: #7d2948;
+  border: 2px solid #ffffff;
   margin-top: -5px;
 }
 
@@ -198,7 +201,7 @@ input[type='range'].ember-range::-moz-range-track,
 input[type='range'].brand-range::-moz-range-track {
   height: 4px;
   border-radius: 999px;
-  background: rgba(242, 162, 162, 0.25);
+  background: rgba(125, 41, 72, 0.22);
 }
 
 input[type='range'].ember-range::-moz-range-thumb,
@@ -206,8 +209,8 @@ input[type='range'].brand-range::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #f2a2a2;
-  border: 2px solid #240a13;
+  background: #7d2948;
+  border: 2px solid #ffffff;
 }
 
 @keyframes eqBar {
