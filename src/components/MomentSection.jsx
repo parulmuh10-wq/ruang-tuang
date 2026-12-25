@@ -10,8 +10,8 @@ const TRUST_FEATURES = [
   },
   {
     icon: Layers,
-    title: 'Bebas Pilih Gaya Desain',
-    desc: 'Spotify Wrapped, Surat Elegan, atau Scrapbook',
+    title: '4 Gaya Kartu Unik',
+    desc: 'Gojek, Spotify Wrapped (Anniv), Surat & Scrapbook',
   },
   {
     icon: Music2,

@@ -36,9 +36,11 @@ export default function HeroSection({
 
         {/* Deskripsi Singkat */}
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-cream-soft text-pretty sm:text-lg">
-          Kirimkan kartu ucapan digital yang hangat, estetik, dan penuh makna untuk orang
-          tersayang—pilih momen spesialmu, atur lagu MP3 &amp; foto sendiri, lalu bagikan lewat satu
-          tautan elegan atau QR Code Love.
+          Kirimkan kartu ucapan &amp; undangan digital yang hangat dan unik untuk orang tersayang—mulai
+          dari <strong className="text-cream-main">Undangan Diantar Gojek</strong>,{' '}
+          <strong className="text-cream-main">Spotify Wrapped</strong> (khusus Anniversary),{' '}
+          <strong className="text-cream-main">Surat Elegan</strong>, hingga{' '}
+          <strong className="text-cream-main">Scrapbook</strong> lengkap dengan foto &amp; lagu MP3.
         </p>
 
         {/* Tombol Aksi Hero */}
@@ -84,10 +86,10 @@ export default function HeroSection({
           </div>
           <div>
             <p className="font-display text-2xl font-extrabold text-rosegold-end sm:text-3xl">
-              3 Gaya
+              4 Gaya
             </p>
             <p className="mt-1 text-xs text-cream-soft sm:text-sm">
-              Spotify Wrapped, Surat &amp; Scrapbook
+              Gojek, Spotify Wrapped, Surat &amp; Scrapbook
             </p>
           </div>
           <div>

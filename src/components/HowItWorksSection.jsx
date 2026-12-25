@@ -22,7 +22,7 @@ const SIMPLE_STEPS = [
 ]
 
 const INCLUDED_FEATURES = [
-  'Semua 3 gaya desain: Spotify Wrapped (6 Slide), Surat Elegan & Scrapbook',
+  'Semua gaya desain: Diantar Gojek, Spotify Wrapped (Anniversary), Surat Elegan & Scrapbook',
   'Upload foto kenangan & lagu MP3/audio sendiri',
   'Tautan kartu khusus & QR Code Bentuk Love siap scan',
   'Kartu Balasan PNG & ringkasan klaim voucher ke WhatsApp',
@@ -36,7 +36,7 @@ const SIMPLE_FAQS = [
   },
   {
     q: 'Bagaimana cara mengganti kategori & gaya desain kartu?',
-    a: 'Pilih kategori acaramu dulu (seperti Anniversary atau Wedding), lalu klik gaya desain yang diinginkan — Gaya Spotify Wrapped, Surat & Undangan Elegan, atau Scrapbook Polaroid.',
+    a: 'Pilih kategori acaramu dulu. Untuk kategori Anniversary tersedia Gaya Spotify Wrapped (6 Slide), Diantar Driver Gojek, Surat Elegan, dan Scrapbook Polaroid. Untuk Wedding, Ulang Tahun, Wisuda, Confess & Apresiasi tersedia Gaya Diantar Driver Gojek, Surat Elegan, dan Scrapbook Polaroid.',
   },
   {
     q: 'Bagaimana cara memakai lagu sendiri?',

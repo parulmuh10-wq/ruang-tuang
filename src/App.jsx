@@ -13,6 +13,8 @@ import Footer from './components/Footer'
 import {
   MOMENT_CARDS,
   TEMPLATES,
+  OJOL_PRESETS,
+  getTemplatesForCategory,
   buildCardDataForCategoryAndStyle,
 } from './data/templates'
 import { parseCardFromHash, parseSlugFromHash } from './utils/shareLink'
@@ -154,12 +156,19 @@ export default function App() {
 
   const handleSelectCategory = useCallback(
     (categoryCard, scrollDown = true) => {
+      audioEngine.stop()
       setActiveCategoryId(categoryCard.id)
+      const allowed = getTemplatesForCategory(categoryCard.id)
+      const nextTpl = allowed.some((t) => t.id === selectedTemplate.id)
+        ? selectedTemplate
+        : allowed[0]
+      setSelectedTemplate(nextTpl)
+      setCardData(buildCardDataForCategoryAndStyle(categoryCard, nextTpl))
       if (scrollDown) {
         scrollToSection('katalog')
       }
     },
-    [scrollToSection]
+    [scrollToSection, selectedTemplate]
   )
 
   const handleUseCategoryAndStyle = useCallback(
@@ -174,22 +183,30 @@ export default function App() {
     [scrollToSection]
   )
 
-  const handleSwitchStyleInStudio = useCallback((tpl) => {
-    audioEngine.stop()
-    setSelectedTemplate(tpl)
-    setCardData((prev) => ({
-      ...prev,
-      templateId: tpl.id,
-      themeId:
-        tpl.layout === 'editorial'
-          ? prev.themeId === 'spotify-dark'
-            ? 'obsidian-gold'
-            : prev.themeId
-          : tpl.layout === 'scrapbook'
-            ? 'ivory-paper'
-            : 'spotify-dark',
-    }))
-  }, [])
+  const handleSwitchStyleInStudio = useCallback(
+    (tpl) => {
+      audioEngine.stop()
+      setSelectedTemplate(tpl)
+      const ojolPreset = OJOL_PRESETS[activeCategoryId] || OJOL_PRESETS.Wedding
+      setCardData((prev) => ({
+        ...prev,
+        templateId: tpl.id,
+        themeId:
+          tpl.layout === 'editorial'
+            ? prev.themeId === 'spotify-dark'
+              ? 'obsidian-gold'
+              : prev.themeId
+            : tpl.layout === 'scrapbook' || tpl.layout === 'ojol'
+              ? 'ivory-paper'
+              : 'spotify-dark',
+        extra: {
+          ...ojolPreset,
+          ...(prev.extra || {}),
+        },
+      }))
+    },
+    [activeCategoryId]
+  )
 
   const handleSelectTemplateKeepOrReset = useCallback((tpl) => {
     audioEngine.stop()
@@ -262,7 +279,10 @@ export default function App() {
             <HeroSection
               onExploreCategories={() => scrollToSection('momen')}
               onOpenStudio={() => scrollToSection('studio')}
-              onNavigateTutorial={() => scrollToSection('tutorial')}
+              onNavigateTutorial={() => {
+                handleSelectCategory(MOMENT_CARDS[0], false)
+                setTimeout(() => scrollToSection('tutorial'), 80)
+              }}
             />
 
             <MomentSection

@@ -21,9 +21,9 @@ import {
 import PillButton from './ui/PillButton'
 import CardRenderer from './CardRenderer'
 import {
-  TEMPLATES,
   MOOD_THEMES,
   MESSAGE_INSPIRATIONS,
+  getTemplatesForCategory,
 } from '../data/templates'
 import {
   compressImageFile,
@@ -86,6 +86,7 @@ export default function StudioSection({
   const quickTrackPhotoIdxRef = useRef(0)
   const quickTrackPhotoInputRef = useRef(null)
   const extra = cardData.extra || {}
+  const visibleTemplates = getTemplatesForCategory(activeCategory?.id || 'Anniversary')
 
   const updateSpotifyTrack = (idx, field, value) => {
     onChangeCardData((prev) => {
@@ -500,7 +501,7 @@ export default function StudioSection({
               </div>
 
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ganti gaya kartu">
-                {TEMPLATES.map((tpl) => {
+                {visibleTemplates.map((tpl) => {
                   const isCurrent = tpl.id === selectedTemplate.id
                   return (
                     <button
@@ -1078,6 +1079,118 @@ export default function StudioSection({
                           </div>
                         </div>
                       )}
+                    </div>
+                  )}
+
+                  {/* Pengaturan Khusus Gaya Undangan Diantar Gojek */}
+                  {selectedTemplate.layout === 'ojol' && (
+                    <div className="space-y-3.5 rounded-2xl border border-[#CBEBD0] bg-[#F4FBF5] p-4">
+                      <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#00880F]">
+                        Pengaturan Cerita Driver Gojek
+                      </p>
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="field-driver-name" className={labelClass}>
+                            Nama Driver
+                          </label>
+                          <input
+                            id="field-driver-name"
+                            type="text"
+                            value={extra.driverName || ''}
+                            onChange={(e) => updateExtraField('driverName', e.target.value)}
+                            placeholder="Bang Jek"
+                            className={inputClass}
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="field-driver-plate" className={labelClass}>
+                            Plat Nomor Lucu
+                          </label>
+                          <input
+                            id="field-driver-plate"
+                            type="text"
+                            value={extra.driverPlate || ''}
+                            onChange={(e) => updateExtraField('driverPlate', e.target.value)}
+                            placeholder="B 2026 NKH"
+                            className={inputClass}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="field-driver-chat1" className={labelClass}>
+                          Chat Driver 1 (Saat Tiba)
+                        </label>
+                        <textarea
+                          id="field-driver-chat1"
+                          rows={2}
+                          value={extra.driverChat1 || ''}
+                          onChange={(e) => updateExtraField('driverChat1', e.target.value)}
+                          placeholder="Permisi Kak, saya udah di depan rumah ya 👋"
+                          className={`${inputClass} resize-y`}
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="field-driver-chat2" className={labelClass}>
+                          Chat Driver 2 (Titipan Pesan)
+                        </label>
+                        <textarea
+                          id="field-driver-chat2"
+                          rows={2}
+                          value={extra.driverChat2 || ''}
+                          onChange={(e) => updateExtraField('driverChat2', e.target.value)}
+                          placeholder="Katanya pengirim wajib datang & doain selalu 🛵💌"
+                          className={`${inputClass} resize-y`}
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="field-ojol-loc" className={labelClass}>
+                            Waktu / Lokasi Acara
+                          </label>
+                          <input
+                            id="field-ojol-loc"
+                            type="text"
+                            value={extra.eventLocation || ''}
+                            onChange={(e) => updateExtraField('eventLocation', e.target.value)}
+                            placeholder="Sabtu, 24 Des · 10.00 WIB"
+                            className={inputClass}
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="field-ojol-fee" className={labelClass}>
+                            Catatan Ongkir Resi
+                          </label>
+                          <input
+                            id="field-ojol-fee"
+                            type="text"
+                            value={extra.deliveryFeeNote || ''}
+                            onChange={(e) => updateExtraField('deliveryFeeNote', e.target.value)}
+                            placeholder="Gratis Ongkir · Dibayar Doa"
+                            className={inputClass}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="field-ojol-wa" className={labelClass}>
+                          Nomor WhatsApp RSVP / Balasan
+                        </label>
+                        <input
+                          id="field-ojol-wa"
+                          type="text"
+                          value={extra.whatsappNumber || ''}
+                          onChange={(e) => updateExtraField('whatsappNumber', e.target.value)}
+                          placeholder="Contoh: 081234567890"
+                          className={inputClass}
+                        />
+                        <p className="mt-1 text-[11px] text-[#526957]">
+                          Isi nomor WA kamu agar penerima bisa kirim konfirmasi hadir / balasan langsung.
+                        </p>
+                      </div>
                     </div>
                   )}
                 </>

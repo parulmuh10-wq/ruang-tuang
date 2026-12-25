@@ -135,13 +135,14 @@ export const TEMPLATES = [
     id: 'our-soundtrack-spotify',
     name: 'Gaya Spotify Wrapped',
     shortName: 'Spotify Wrapped',
-    category: 'Semua Momen',
+    category: 'Anniversary',
+    onlyCategories: ['Anniversary'],
     surface: 'dark',
     layout: 'spotify',
     price: 15000,
-    tag: 'Terpopuler · 6 Slide Story',
+    tag: 'Khusus Anniversary · 6 Slide Story',
     summary:
-      'Pengalaman story interaktif ala Spotify Wrapped: hitung hari kebersamaan, Soundtrack & lirik, Top 4 momen & foto, Audio Aura, klaim Voucher Kencan, plus Kartu Balasan.',
+      'Khusus momen Anniversary: pengalaman story interaktif ala Spotify Wrapped — hitung hari jadian, Soundtrack & lirik, Top 4 momen & foto, Audio Aura, klaim Voucher Kencan, plus Kartu Balasan.',
     image: './images/tpl-anniversary.jpg',
     defaults: {
       sender: 'Raka',
@@ -303,7 +304,111 @@ export const TEMPLATES = [
       photoUrl: './images/tpl-confess.jpg',
     },
   },
+  {
+    id: 'ojol-delivery',
+    name: 'Gaya Undangan Diantar Gojek',
+    shortName: 'Diantar Gojek',
+    category: 'Semua Momen',
+    surface: 'light',
+    layout: 'ojol',
+    price: 15000,
+    tag: 'Baru · Cerita Driver Ojol',
+    summary:
+      'Cerita seru saat undangan atau ucapanmu dititipkan lewat abang driver Gojek—ada notifikasi paket tiba, chat driver kocak, bintang 5, foto bukti pengiriman, musik MP3 & RSVP WhatsApp.',
+    image: './images/tpl-wedding.jpg',
+    defaults: {
+      sender: 'Raka & Nadia',
+      recipient: 'Kamu & Partner',
+      title: 'Undangan Spesial Untukmu',
+      date: '2026-12-24',
+      dateLabel: 'Titipan GoSend • Spesial',
+      coverNote:
+        'Permisi Kak, ini ada titipan amplop penting dari pengirim. Buka paketnya sekarang ya!',
+      closingQuote: 'Kehadiran dan doa hangatmu jadi kado paling berharga buat kami.',
+      photoCaption: 'Foto Bukti Paket & Undangan Sudah Tiba',
+      message:
+        'Halo!\n\nKarena saking spesialnya acara ini, undangannya sengaja kami titipin ke Bang Jek biar langsung mendarat ke HP kamu tanpa nyasar.\n\nJangan lupa hadir atau kirim doa terbaikmu lewat tombol konfirmasi di bawah ya!',
+      themeId: 'ivory-paper',
+      musicId: 'custom',
+      customMusicName: '',
+      photoUrl: './images/tpl-wedding.jpg',
+      extra: {
+        driverName: 'Bang Jek',
+        driverPlate: 'B 2026 LUV',
+        driverChat1:
+          'Permisi Kak, saya udah di depan rumah nih 👋 Bawa titipan amplop undangan resmi!',
+        driverChat2:
+          'Kata pengirimnya wajib banget dibuka sekarang, nggak boleh lupa datang ya Kak 🛵💌',
+        deliveryFeeNote: 'Gratis Ongkir · Dibayar Doa',
+        eventLocation: 'Sabtu, 24 Des 2026 · Pukul 10.00 WIB',
+        whatsappNumber: '',
+      },
+    },
+  },
 ]
+
+export const OJOL_PRESETS = {
+  Anniversary: {
+    driverName: 'Bang Jek',
+    driverPlate: 'B 1402 LUV',
+    driverChat1:
+      'Permisi Kak, ada kiriman paket Anniversary & kenangan manis yang barusan nyampe depan pagar! 🛵',
+    driverChat2:
+      'Kata pengirimnya tolong dibuka pelan-pelan sambil dengerin lagunya, dan kasih bintang 5 ya! 💚',
+    deliveryFeeNote: 'Gratis Ongkir · Dibayar Rindu',
+    eventLocation: 'Hari Jadi Kita · 2026',
+  },
+  Wedding: {
+    driverName: 'Bang Jek',
+    driverPlate: 'B 2026 NKH',
+    driverChat1:
+      'Permisi Kak, saya udah di depan rumah ya 👋 Bawa titipan UNDANGAN PERNIKAHAN resmi!',
+    driverChat2:
+      'Kata mempelai jangan lupa datang & doain biar sakinah, mawaddah, warahmah ya Kak 🛵💍',
+    deliveryFeeNote: 'Gratis Ongkir · Titipan Mempelai',
+    eventLocation: 'Akad & Resepsi · Pukul 10.00 WIB',
+  },
+  'Ulang Tahun': {
+    driverName: 'Bang Jek',
+    driverPlate: 'B 0001 HBD',
+    driverChat1:
+      'Halo Kak! Ada paket kejutan Ulang Tahun nih, barusan langsung saya pickup dari pengirim 🎂🛵',
+    driverChat2:
+      'Katanya awas senyum-senyum sendiri pas buka paketnya, selamat bertambah usia ya Kak!',
+    deliveryFeeNote: 'Gratis Ongkir · Paket Kejutan',
+    eventLocation: 'Edisi Spesial Hari Ulang Tahunmu',
+  },
+  Wisuda: {
+    driverName: 'Bang Jek',
+    driverPlate: 'B 2026 GRD',
+    driverChat1:
+      'Selamat siang Kak! Ada paket apresiasi kelulusan nih, mendarat mulus tanpa nyasar 🎓🛵',
+    driverChat2:
+      'Pengirimnya nitip salam bangga banget sama semua perjuangan Kakak sampai hari ini!',
+    deliveryFeeNote: 'Gratis Ongkir · Paket Kebanggaan',
+    eventLocation: 'Selebrasi Kelulusan · 2026',
+  },
+  Confess: {
+    driverName: 'Bang Jek',
+    driverPlate: 'B 0999 LVU',
+    driverChat1:
+      'Permisi Kak, saya disuruh antar surat rahasia diam-diam ke halaman Kakak 🤫🛵',
+    driverChat2:
+      'Pengirimnya grogi kalau ngasih langsung, jadi nitip GoSend Cinta dulu katanya 😅💚',
+    deliveryFeeNote: 'Ongkir: 100% Keberanian Pengirim',
+    eventLocation: 'Catatan Rahasia Untukmu',
+  },
+  Apresiasi: {
+    driverName: 'Bang Jek',
+    driverPlate: 'B 5555 THX',
+    driverChat1:
+      'Permisi Kak, ada kiriman paket terima kasih & mood booster buat hari ini! 🙌🛵',
+    driverChat2:
+      'Pengirimnya nitip pesan jangan lupa istirahat & tetap sehat selalu ya Kak!',
+    deliveryFeeNote: 'Gratis Ongkir · Salam Hangat',
+    eventLocation: 'Apresiasi Spesial · 2026',
+  },
+}
 
 export const MESSAGE_INSPIRATIONS = {
   Anniversary: [
@@ -424,7 +529,7 @@ export const MOMENT_CARDS = [
   {
     id: 'Anniversary',
     label: 'Anniversary',
-    subtitle: '3 Gaya · Hari Jadian',
+    subtitle: '4 Gaya · Spotify Wrapped & Lainnya',
     image: './images/tpl-anniversary.jpg',
     eyebrow: 'Happy Anniversary • 2026',
     introTitle: 'Happy Anniversary',
@@ -434,7 +539,7 @@ export const MOMENT_CARDS = [
   {
     id: 'Wedding',
     label: 'Wedding',
-    subtitle: '3 Gaya · Pernikahan',
+    subtitle: '3 Gaya · Gojek, Surat & Scrapbook',
     image: './images/tpl-wedding.jpg',
     eyebrow: 'Happy Wedding • 2026',
     introTitle: 'Selamat Menempuh Hidup Baru',
@@ -444,17 +549,17 @@ export const MOMENT_CARDS = [
   {
     id: 'Ulang Tahun',
     label: 'Ulang Tahun',
-    subtitle: '3 Gaya · Pertambahan Usia',
+    subtitle: '3 Gaya · Gojek, Surat & Scrapbook',
     image: './images/tpl-birthday.jpg',
     eyebrow: 'Happy Birthday • 2026',
     introTitle: 'Selamat Ulang Tahun',
     playlistTitle: 'Birthday Soundtrack',
-    recommendedTheme: 'spotify-dark',
+    recommendedTheme: 'obsidian-gold',
   },
   {
     id: 'Wisuda',
     label: 'Wisuda',
-    subtitle: '3 Gaya · Kelulusan',
+    subtitle: '3 Gaya · Gojek, Surat & Scrapbook',
     image: './images/tpl-graduation.jpg',
     eyebrow: 'Happy Graduation • 2026',
     introTitle: 'Selamat Wisuda!',
@@ -464,7 +569,7 @@ export const MOMENT_CARDS = [
   {
     id: 'Confess',
     label: 'Confess',
-    subtitle: '3 Gaya · Ungkap Rasa',
+    subtitle: '3 Gaya · Gojek, Surat & Scrapbook',
     image: './images/tpl-confess.jpg',
     eyebrow: 'Buat Kamu • 2026',
     introTitle: 'Ada yang Mau Kusampaikan',
@@ -474,7 +579,7 @@ export const MOMENT_CARDS = [
   {
     id: 'Apresiasi',
     label: 'Apresiasi',
-    subtitle: '3 Gaya · Terima Kasih',
+    subtitle: '3 Gaya · Gojek, Surat & Scrapbook',
     image: './images/tpl-apresiasi.jpg',
     eyebrow: 'Terima Kasih • 2026',
     introTitle: 'Untukmu yang Selalu Ada',
@@ -483,10 +588,17 @@ export const MOMENT_CARDS = [
   },
 ]
 
+export function getTemplatesForCategory(categoryId = 'Anniversary') {
+  return TEMPLATES.filter(
+    (tpl) => !Array.isArray(tpl.onlyCategories) || tpl.onlyCategories.includes(categoryId)
+  )
+}
+
 export function buildCardDataForCategoryAndStyle(categoryCard, template) {
   const spotifyDefaults = TEMPLATES[0].defaults
   const baseDefaults = template?.defaults || spotifyDefaults
   const insp = MESSAGE_INSPIRATIONS[categoryCard?.id]?.[0]
+  const ojolPreset = OJOL_PRESETS[categoryCard?.id] || OJOL_PRESETS.Wedding
   const baseExtra = spotifyDefaults.extra
 
   const clonedTracks = Array.isArray(baseExtra.tracks)
@@ -512,7 +624,7 @@ export function buildCardDataForCategoryAndStyle(categoryCard, template) {
       ? categoryCard?.recommendedTheme === 'ivory-paper'
         ? 'ivory-paper'
         : 'obsidian-gold'
-      : layout === 'scrapbook'
+      : layout === 'scrapbook' || layout === 'ojol'
         ? 'ivory-paper'
         : baseDefaults.themeId || 'spotify-dark'
 
@@ -537,6 +649,7 @@ export function buildCardDataForCategoryAndStyle(categoryCard, template) {
     customMusicName: '',
     extra: {
       ...baseExtra,
+      ...ojolPreset,
       playlistTitle: categoryCard?.playlistTitle || baseExtra.playlistTitle,
       introEyebrow: categoryCard?.eyebrow || baseExtra.introEyebrow,
       introTitle: categoryCard?.introTitle || baseExtra.introTitle,

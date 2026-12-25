@@ -1,6 +1,7 @@
 import SpotifyCard from './templates/SpotifyCard'
 import EditorialLetterCard from './templates/EditorialLetterCard'
 import ScrapbookCard from './templates/ScrapbookCard'
+import OjolDeliveryCard from './templates/OjolDeliveryCard'
 
 export default function CardRenderer({
   data,
@@ -11,6 +12,19 @@ export default function CardRenderer({
   isShareLink = false,
 }) {
   const layout = template?.layout || 'spotify'
+
+  if (layout === 'ojol') {
+    return (
+      <OjolDeliveryCard
+        data={data}
+        template={template}
+        compact={compact}
+        fullApp={fullApp}
+        onExit={onExit}
+        isShareLink={isShareLink}
+      />
+    )
+  }
 
   if (layout === 'editorial') {
     return (
