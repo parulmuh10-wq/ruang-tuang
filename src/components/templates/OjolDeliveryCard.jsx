@@ -4,7 +4,6 @@ import {
   Bike,
   Camera,
   CheckCheck,
-  MapPin,
   MessageCircle,
   Music2,
   PackageCheck,
@@ -16,6 +15,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { audioEngine } from '../../utils/audioEngine'
+import OjolDeliveryAnimation from './OjolDeliveryAnimation'
 
 function cleanWhatsAppDigits(raw = '') {
   const digits = String(raw || '').replace(/[^0-9]/g, '')
@@ -168,6 +168,14 @@ export default function OjolDeliveryCard({
             Spesial Nih
           </h1>
 
+          <div className="mt-4">
+            <OjolDeliveryAnimation
+              sender={data.sender || 'Pengirim'}
+              recipient={data.recipient || 'Kamu'}
+              driverName={driverName}
+            />
+          </div>
+
           <div className="mt-4 rounded-2xl rounded-tl-sm border border-[#DCEADF] bg-[#F4FBF5] p-3.5 text-left text-xs leading-relaxed text-[#223C27] sm:text-sm">
             “{chat1}”
           </div>
@@ -216,7 +224,7 @@ export default function OjolDeliveryCard({
             )}
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.1em] text-white">
               <PackageCheck size={12} />
-              GoSend Spesial · Selesai Diantar
+              GoSend Spesial · {deliveryFeeNote}
             </span>
           </div>
 
@@ -245,27 +253,15 @@ export default function OjolDeliveryCard({
           </div>
         </div>
 
-        {/* Route Visualization */}
-        <div className="mx-auto mt-5 max-w-2xl rounded-2xl bg-white/15 p-3.5 backdrop-blur-xs">
-          <div className="flex items-center justify-between gap-2 text-xs font-bold">
-            <span className="inline-flex max-w-[40%] items-center gap-1 truncate">
-              <MapPin size={13} className="shrink-0 text-[#FFF099]" />
-              {data.sender || 'Pengirim'}
-            </span>
-            <span className="text-[10px] font-semibold text-white/85">{deliveryFeeNote}</span>
-            <span className="inline-flex max-w-[40%] items-center gap-1 truncate text-right">
-              {data.recipient || 'Penerima'}
-            </span>
-          </div>
-          <div className="relative mt-2.5 flex items-center">
-            <span className="size-2.5 shrink-0 rounded-full bg-[#FFF099]" />
-            <div className="mx-1.5 h-1 flex-1 rounded-full bg-white/30">
-              <div className="h-full w-full rounded-full bg-white" />
-            </div>
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-[#008A10] shadow">
-              <Bike size={14} />
-            </span>
-          </div>
+        {/* Animated Driver Pickup & Delivery Route Scene */}
+        <div className="mx-auto mt-4 max-w-2xl">
+          <OjolDeliveryAnimation
+            sender={data.sender || 'Pengirim'}
+            recipient={data.recipient || 'Penerima'}
+            driverName={driverName}
+            compact
+            autoLoop={!fullApp}
+          />
         </div>
       </div>
 

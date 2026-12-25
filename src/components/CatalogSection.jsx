@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ArrowRight, Bike, Eye, Heart, MapPin, PenLine, QrCode, Volume2, X } from 'lucide-react'
+import { ArrowRight, Bike, Eye, Heart, PenLine, QrCode, Volume2, X } from 'lucide-react'
 import {
   MOMENT_CARDS,
   OJOL_PRESETS,
@@ -8,6 +8,7 @@ import {
 } from '../data/templates'
 import { formatIDR } from '../utils/shareLink'
 import CardRenderer from './CardRenderer'
+import OjolDeliveryAnimation from './templates/OjolDeliveryAnimation'
 
 export default function CatalogSection({
   activeCategoryId,
@@ -155,32 +156,24 @@ export default function CatalogSection({
           ) : (
             ojolTpl && (
               <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[#D4EBD7] bg-[#F4FBF5] p-6 shadow-[0_6px_24px_rgba(0,136,15,0.06)] sm:p-8 lg:col-span-6">
-                {/* Interactive Mini Parcel Mockup */}
-                <div className="overflow-hidden rounded-2xl border border-[#CEE8D1] bg-white shadow-sm">
-                  <div className="flex items-center justify-between bg-gradient-to-r from-[#007D0E] to-[#00AA13] px-4 py-3 text-white">
+                {/* Interactive Mini Parcel Animation Showcase */}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#007D0E] to-[#00AA13] px-4 py-2.5 text-white shadow-xs">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em]">
                       <Bike size={14} />
                       {ojolPreset.driverName} · {ojolPreset.driverPlate}
                     </span>
                     <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold">
-                      Di Depan Pagar
+                      Animasi Pengantaran
                     </span>
                   </div>
-                  <div className="space-y-2.5 p-4 text-left">
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-[#526957]">
-                      <span className="inline-flex items-center gap-1 text-[#00880F]">
-                        <MapPin size={12} />
-                        Pengirim
-                      </span>
-                      <span className="h-0.5 flex-1 mx-2 bg-[#DCEADF]" />
-                      <span className="rounded-full bg-[#E8F8EA] px-2 py-0.5 text-[10px] font-bold text-[#00880F]">
-                        🛵 Titipan {activeCategory.label}
-                      </span>
-                    </div>
-                    <div className="rounded-xl rounded-tl-sm bg-[#F2F7F3] px-3 py-2 text-xs leading-relaxed text-[#1B3320]">
-                      “{ojolPreset.driverChat1}”
-                    </div>
-                  </div>
+                  <OjolDeliveryAnimation
+                    sender="Pengirim"
+                    recipient={activeCategory.label}
+                    driverName={ojolPreset.driverName}
+                    compact
+                    autoLoop
+                  />
                 </div>
 
                 <div className="space-y-4">
